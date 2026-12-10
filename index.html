@@ -9,7 +9,6 @@
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#101216);--panel:light-dark(#f2f4f7,#1b1e24);--ink:light-dark(#15181d,#eef0f3);--soft:light-dark(#5d6470,#a0a7b2);--line:light-dark(#e1e4e9,#2a2e35);--red:#e3350d;--yel:#ffcb05;--blue:light-dark(#2a75bb,#5aa2e6);--ok:light-dark(#12804b,#3ccf86);--bad:light-dark(#c42b2b,#ff6b6b)}
 *{box-sizing:border-box;min-width:0}
-html{overflow-x:hidden}
 :root{--pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' fill='none' stroke='%2315181d' stroke-opacity='.05' stroke-width='2'%3E%3Crect x='14' y='18' width='26' height='36' rx='4' transform='rotate(-12 27 36)'/%3E%3Cpath d='M104 22l3 8 8 3-8 3-3 8-3-8-8-3 8-3z'/%3E%3Ccircle cx='96' cy='104' r='9'/%3E%3Cpath d='M30 104l3 7 7 3-7 3-3 7-3-7-7-3 7-3z'/%3E%3C/svg%3E");--pat-d:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' fill='none' stroke='%23ffffff' stroke-opacity='.06' stroke-width='2'%3E%3Crect x='14' y='18' width='26' height='36' rx='4' transform='rotate(-12 27 36)'/%3E%3Cpath d='M104 22l3 8 8 3-8 3-3 8-3-8-8-3 8-3z'/%3E%3Ccircle cx='96' cy='104' r='9'/%3E%3Cpath d='M30 104l3 7 7 3-7 3-3 7-3-7-7-3 7-3z'/%3E%3C/svg%3E")}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--pat:var(--pat-d)}}
 :root[data-theme=dark]{--pat:var(--pat-d)}
@@ -119,7 +118,7 @@ h2.sec{font-size:22px;margin:28px 0 4px}
 .pool{display:flex;justify-content:space-between;align-items:center;margin:18px 0 12px;gap:10px}
 .badge{background:var(--blue);color:#fff;font:700 14px Sora,sans-serif;padding:7px 12px;border-radius:999px;white-space:nowrap}
 .mine{font-size:13px;color:var(--soft);text-align:right}.mine b{display:block;color:var(--ink);font-size:14px}
-.deck{position:relative;height:min(115vw,500px)}
+.deck{position:relative;height:clamp(250px,calc(100svh - 370px),500px);max-height:115vw}
 .card{position:absolute;inset:0 6% 0;border-radius:20px;background:#1c2028;color:#fff;overflow:hidden;touch-action:none;user-select:none;box-shadow:0 18px 36px -14px rgba(0,0,0,.5);border:8px solid var(--yel);transition:transform .25s ease}
 .card.drag{transition:none}
 .face{position:absolute;inset:0;background:radial-gradient(circle at 50% 38%,var(--c) 0 28%,transparent 29%),linear-gradient(160deg,var(--c2),#14171d 70%)}
