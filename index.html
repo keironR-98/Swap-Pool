@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#e3350d">
+<title>Swap Pool</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101216);--panel:light-dark(#f2f4f7,#1b1e24);--ink:light-dark(#15181d,#eef0f3);--soft:light-dark(#5d6470,#a0a7b2);--line:light-dark(#e1e4e9,#2a2e35);--red:#e3350d;--yel:#ffcb05;--blue:light-dark(#2a75bb,#5aa2e6);--ok:light-dark(#12804b,#3ccf86);--bad:light-dark(#c42b2b,#ff6b6b)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.1;margin:0}
+button,input,select{font:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.app{max-width:480px;margin:0 auto;padding:0 16px calc(96px + env(safe-area-inset-bottom))}
+.view{display:none}.view.on{display:block}
+.top{background:var(--red);color:#fff;box-shadow:0 0 0 100vmax var(--red),0 6px 0 100vmax var(--yel);clip-path:inset(0 -100vmax -6px);display:flex;justify-content:space-between;align-items:center;padding:calc(12px + env(safe-area-inset-top)) 0 12px}
+.logo{font:800 21px Sora,sans-serif;display:flex;align-items:center;gap:9px}
+.logo i{width:24px;height:24px;border-radius:7px;background:var(--yel);transform:rotate(-12deg);box-shadow:6px 3px 0 -1px #fff}
+.ghost{background:none;border:1px solid rgba(255,255,255,.7);color:#fff;border-radius:999px;padding:6px 12px;font-size:13px;min-height:36px}
+h1.big{font-size:clamp(28px,8vw,34px);margin:26px 0 8px}
+.lead{color:var(--soft);margin:0 0 18px}
+.f{display:grid;gap:6px;margin-bottom:14px}
+.f span{font-size:14px;font-weight:600}
+.f input,.f select{padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px;font-size:16px;width:100%}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin:4px 0 16px}
+.check input{width:22px;height:22px;flex:none;margin-top:1px}
+.go{width:100%;min-height:54px;border:0;border-radius:14px;background:var(--red);color:#fff;font:700 17px Sora,sans-serif;box-shadow:inset 0 -5px 0 var(--yel)}
+.go:disabled{opacity:.5}
+.link{background:none;border:0;color:var(--blue);font-weight:600;padding:10px 0;min-height:44px}
+.msg{font-size:14px;margin:10px 0;padding:10px 12px;border-radius:10px;display:none}
+.msg.err{display:block;background:light-dark(#fdecec,#3a1a1a);color:var(--bad)}
+.msg.ok{display:block;background:light-dark(#e8f6ee,#13301f);color:var(--ok)}
+.tiers{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 16px}
+.tiers b{font-size:13px;font-weight:600;padding:6px 10px;border-radius:999px;background:var(--panel);color:var(--soft)}
+.tiers b.hit{background:var(--blue);color:#fff}
+.row{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.row .t{flex:1}.row .t b{display:block;overflow-wrap:anywhere}.row .t small{color:var(--soft);font-size:13px}
+.mini{width:46px;height:64px;border-radius:7px;flex:none;border:3px solid var(--yel);background:radial-gradient(circle at 50% 40%,var(--c) 0 30%,transparent 31%),linear-gradient(160deg,var(--c2),#14171d 75%)}
+.sm{min-height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:14px;font-weight:600;white-space:nowrap}
+.sm.p{background:var(--red);border-color:var(--red);color:#fff}
+.sm.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.pill{font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;white-space:nowrap;background:var(--panel);color:var(--soft)}
+.pill.m{background:var(--ok);color:#fff}
+.none{color:var(--soft);text-align:center;padding:24px 0}
+h2.sec{font-size:22px;margin:26px 0 4px}
+.sub{color:var(--soft);margin:0 0 10px;font-size:14px}
+.pool{display:flex;justify-content:space-between;align-items:center;margin:18px 0 12px;gap:10px}
+.badge{background:var(--blue);color:#fff;font:700 14px Sora,sans-serif;padding:7px 12px;border-radius:999px;white-space:nowrap}
+.mine{font-size:13px;color:var(--soft);text-align:right}.mine b{display:block;color:var(--ink);font-size:14px}
+.deck{position:relative;height:min(115vw,500px)}
+.card{position:absolute;inset:0 6% 0;border-radius:20px;background:#1c2028;color:#fff;overflow:hidden;touch-action:none;user-select:none;box-shadow:0 18px 36px -14px rgba(0,0,0,.5);border:8px solid var(--yel);transition:transform .25s ease}
+.card.drag{transition:none}
+.face{position:absolute;inset:0;background:radial-gradient(circle at 50% 38%,var(--c) 0 28%,transparent 29%),linear-gradient(160deg,var(--c2),#14171d 70%)}
+.face::after{content:"";position:absolute;inset:-30%;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.35) 45%,rgba(140,220,255,.25) 50%,transparent 60%);animation:sh 4s ease-in-out infinite alternate}
+@keyframes sh{from{transform:translateX(-25%)}to{transform:translateX(25%)}}
+.cval{position:absolute;top:12px;right:14px;font:800 22px Sora,sans-serif}
+.cinfo{position:absolute;left:0;right:0;bottom:0;padding:16px;background:linear-gradient(transparent,rgba(0,0,0,.8) 35%)}
+.cinfo h3{font-size:24px;overflow-wrap:anywhere}.cinfo p{margin:4px 0 0;font-size:14px;opacity:.85}
+.stamp{position:absolute;top:60px;font:800 28px Sora,sans-serif;padding:4px 14px;border:4px solid;border-radius:10px;opacity:0}
+.stamp.y{left:18px;color:#3ccf86;transform:rotate(-14deg)}.stamp.n{right:18px;color:#ff6b6b;transform:rotate(14deg)}
+.empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--soft);padding:20px}
+.acts{display:flex;justify-content:center;gap:28px;margin-top:18px}
+.round{width:68px;height:68px;border-radius:50%;border:3px solid var(--line);background:var(--bg);display:grid;place-items:center}
+.round svg{width:28px;height:28px}.round.no{color:#e04848}.round.yes{color:#fff;background:var(--ok);border-color:var(--ok)}
+.hint{text-align:center;font-size:13px;color:var(--soft);margin-top:10px}
+.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);display:none;justify-content:center;padding-bottom:env(safe-area-inset-bottom)}
+.tabs.on{display:flex}
+.tabs div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;max-width:480px}
+.tab{background:none;border:0;color:var(--soft);min-height:62px;font-size:13px;font-weight:600;display:grid;place-items:center;gap:2px;position:relative}
+.tab svg{width:22px;height:22px}.tab[aria-current=true]{color:var(--red)}
+.tab .n{position:absolute;top:8px;right:calc(50% - 22px);background:var(--red);color:#fff;font-size:11px;min-width:18px;height:18px;border-radius:9px;display:none;place-items:center;padding:0 5px}
+.modal{position:fixed;inset:0;background:rgba(10,12,16,.82);display:none;place-items:center;z-index:20;padding:20px}
+.mbox{background:var(--bg);border-radius:22px;padding:24px;max-width:380px;width:100%;text-align:center;border-top:8px solid var(--yel)}
+.mbox h2{font-size:32px;color:var(--red)}.mbox p{color:var(--soft);margin:8px 0 18px}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:30;max-width:90vw;text-align:center}
+.foot{font-size:12px;color:var(--soft);text-align:center;margin-top:30px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top"><div class="logo"><i aria-hidden="true"></i>Swap Pool</div><button class="ghost" id="outBtn" hidden>Log out</button></header>
+
+<section class="view on" id="vAuth">
+  <h1 class="big" id="authTitle">Swap cards fairly</h1>
+  <p class="lead">Add a card, swipe through cards worth about the same, and swap when you both want each other's.</p>
+  <label class="f" id="unWrap" hidden><span>Username</span><input id="aUser" maxlength="24" autocomplete="username" placeholder="3 to 24 characters"></label>
+  <label class="f"><span>Email</span><input id="aEmail" type="email" autocomplete="email"></label>
+  <label class="f"><span>Password</span><input id="aPass" type="password" minlength="8" autocomplete="current-password" placeholder="At least 8 characters"></label>
+  <label class="check" id="ageWrap" hidden><input type="checkbox" id="aAge"><span>I'm 18 or over</span></label>
+  <div class="msg" id="authMsg"></div>
+  <button class="go" id="authGo">Log in</button>
+  <button class="link" id="authSwap">New here? Create an account</button>
+</section>
+
+<section class="view" id="vCards">
+  <h1 class="big">Your cards</h1>
+  <p class="lead">Add the cards you're happy to swap. Pick one to use in the swipe pool.</p>
+  <div id="cardList"></div>
+  <h2 class="sec">Add a card</h2>
+  <label class="f"><span>Card name</span><input id="cName" maxlength="60" placeholder="e.g. Grimmsnarl V 114/189"></label>
+  <div class="two">
+    <label class="f"><span>Value £</span><input id="cVal" type="number" min="0" step="0.5" inputmode="decimal"></label>
+    <label class="f"><span>Condition</span><select id="cCond"><option>Near mint</option><option>Lightly played</option><option>Played</option></select></label>
+  </div>
+  <div class="tiers" id="tierChips"></div>
+  <div class="msg" id="cardMsg"></div>
+  <button class="go" id="cAdd" disabled>Add card</button>
+  <p class="foot">Be honest about value and condition. Check recent sold prices before adding.</p>
+</section>
+
+<section class="view" id="vSwipe">
+  <div class="pool"><span class="badge" id="poolBadge"></span><div class="mine" id="mineBox"></div></div>
+  <div class="deck" id="deck" aria-live="polite"></div>
+  <div class="acts">
+    <button class="round no" id="bNo" aria-label="Pass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <button class="round yes" id="bYes" aria-label="Want this card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+  </div>
+  <p class="hint">Swipe right if you want it, left to pass.</p>
+</section>
+
+<section class="view" id="vSwaps">
+  <h2 class="sec">Matches</h2><p class="sub">You both want each other's card.</p>
+  <div id="matchList"></div>
+  <h2 class="sec">Want your card</h2><p class="sub">Swipe back to match.</p>
+  <div id="inList"></div>
+  <p class="foot">Only meet in public places, like a card shop. Never send money first.</p>
+</section>
+</div>
+
+<nav class="tabs" id="tabs"><div>
+  <button class="tab" data-v="vSwipe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="3" width="12" height="17" rx="2"/><path d="M3 7v12M21 7v12"/></svg>Swipe</button>
+  <button class="tab" data-v="vSwaps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg>Swaps<span class="n" id="nBadge"></span></button>
+  <button class="tab" data-v="vCards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M12 9v6M9 12h6"/></svg>My cards</button>
+</div></nav>
+<div class="modal" id="modal" role="dialog" aria-label="It's a swap"><div class="mbox"><h2>It's a swap!</h2><p id="mText"></p><button class="go" id="mOk">See my swaps</button></div></div>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script>
+{
+const SB_URL='https://yphmvlrvzwkyupeythmm.supabase.co';
+const SB_KEY='sb_publishable__p72RqL1MPKIWpCqnHu_5A_HvRv25TE';
+const sb=supabase.createClient(SB_URL,SB_KEY);
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TIERS=[[0,5],[5,15],[15,40],[40,100],[100,null]];
+const tLabel=i=>TIERS[i][1]===null?`£${TIERS[i][0]}+`:`£${TIERS[i][0]}–${TIERS[i][1]}`;
+const tierOf=v=>v<5?0:v<15?1:v<40?2:v<100?3:4;
+const PAL=[['#ff7a3d','#7a1f0a'],['#4fb3ff','#0d3a6b'],['#5be38a','#0f4d2a'],['#ffd84a','#6b5200'],['#c08bff','#3d1a6b'],['#8a93a6','#1c2028'],['#e09a5a','#5a2e0f']];
+const face=id=>{let h=0;for(const ch of String(id))h=(h*31+ch.charCodeAt(0))>>>0;const p=PAL[h%PAL.length];return `--c:${p[0]};--c2:${p[1]}`};
+const money=v=>'£'+Number(v).toFixed(Number(v)%1?2:0);
+let user=null,myCards=[],active=null,deck=[],names={},signup=false;
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.style.opacity=1;clearTimeout(tt);tt=setTimeout(()=>t.style.opacity=0,2600)}
+function msg(el,text,ok){el.textContent=text||'';el.className='msg'+(text?(ok?' ok':' err'):'')}
+
+function go(v){for(const s of document.querySelectorAll('.view'))s.classList.toggle('on',s.id===v);for(const t of document.querySelectorAll('.tab'))t.setAttribute('aria-current',t.dataset.v===v);window.scrollTo(0,0);
+ if(v==='vSwipe')loadDeck();if(v==='vSwaps')loadSwaps();if(v==='vCards')renderCards()}
+$('#tabs').addEventListener('click',e=>{const t=e.target.closest('.tab');if(!t)return;if(t.dataset.v!=='vCards'&&!active){toast('Add a card first');go('vCards');return}go(t.dataset.v)});
+
+// AUTH
+function authMode(s){signup=s;$('#unWrap').hidden=!s;$('#ageWrap').hidden=!s;$('#authGo').textContent=s?'Create account':'Log in';$('#authSwap').textContent=s?'Already have an account? Log in':'New here? Create an account';$('#aPass').autocomplete=s?'new-password':'current-password';msg($('#authMsg'))}
+$('#authSwap').addEventListener('click',()=>authMode(!signup));
+$('#authGo').addEventListener('click',async()=>{const email=$('#aEmail').value.trim(),password=$('#aPass').value,m=$('#authMsg');
+ if(!email||password.length<8)return msg(m,'Enter your email and a password of at least 8 characters.');
+ $('#authGo').disabled=true;
+ try{
+  if(signup){const username=$('#aUser').value.trim();
+   if(!/^[A-Za-z0-9_.]{3,24}$/.test(username))return msg(m,'Username: 3 to 24 letters, numbers, dots or underscores.');
+   if(!$('#aAge').checked)return msg(m,'Swap Pool is for people aged 18 and over for now.');
+   const {data,error}=await sb.auth.signUp({email,password,options:{data:{username},emailRedirectTo:location.origin+location.pathname}});
+   if(error)return msg(m,error.message);
+   if(!data.session)msg(m,'Nearly there. Check your email and tap the link to confirm your account, then log in.',true);
+  }else{const {error}=await sb.auth.signInWithPassword({email,password});if(error)msg(m,error.message==='Email not confirmed'?'Please confirm your email first. Check your inbox.':error.message)}
+ }finally{$('#authGo').disabled=false}});
+$('#outBtn').addEventListener('click',()=>sb.auth.signOut());
+
+async function setUser(u){if((u&&u.id)===(user&&user.id))return;user=u||null;$('#outBtn').hidden=!user;$('#tabs').classList.toggle('on',!!user);
+ if(!user){myCards=[];active=null;for(const s of document.querySelectorAll('.view'))s.classList.toggle('on',s.id==='vAuth');return}
+ await loadCards();go(active?'vSwipe':'vCards');refreshBadge()}
+
+// CARDS
+async function loadCards(){const {data,error}=await sb.from('cards').select('*').eq('owner',user.id).eq('status','active').order('created_at',{ascending:false});
+ if(error){toast('Could not load your cards');return}myCards=data;const saved=store.get('sp.active');active=myCards.find(c=>c.id===saved)||myCards[0]||null}
+function renderCards(){$('#cardList').innerHTML=myCards.length?myCards.map(c=>`<div class="row"><div class="mini" style="${face(c.id)}"></div><div class="t"><b>${esc(c.name)}</b><small>${money(c.value)} · ${esc(c.condition)} · ${tLabel(c.tier)} pool</small></div>${active&&active.id===c.id?'<span class="sm on">Swiping</span>':`<button class="sm" data-use="${c.id}">Use</button>`}<button class="sm" data-del="${c.id}" aria-label="Remove">✕</button></div>`).join(''):'<p class="none">No cards yet. Add your first one below.</p>'}
+$('#cardList').addEventListener('click',async e=>{const u=e.target.dataset.use,d=e.target.dataset.del;
+ if(u){active=myCards.find(c=>c.id===u);store.set('sp.active',u);renderCards();toast(`Swiping with ${active.name}`)}
+ if(d){const {error}=await sb.from('cards').update({status:'removed'}).eq('id',d);if(error)return toast('Could not remove it');myCards=myCards.filter(c=>c.id!==d);if(active&&active.id===d)active=myCards[0]||null;renderCards();toast('Card removed')}});
+$('#tierChips').innerHTML=TIERS.map((t,i)=>`<b data-i="${i}">${tLabel(i)}</b>`).join('');
+function checkAdd(){const v=parseFloat($('#cVal').value),n=$('#cName').value.trim();for(const b of document.querySelectorAll('#tierChips b'))b.classList.toggle('hit',!isNaN(v)&&+b.dataset.i===tierOf(v));$('#cAdd').disabled=!(n.length>=2&&v>=0)}
+$('#cName').addEventListener('input',checkAdd);$('#cVal').addEventListener('input',checkAdd);
+$('#cAdd').addEventListener('click',async()=>{const m=$('#cardMsg');$('#cAdd').disabled=true;
+ const {data,error}=await sb.from('cards').insert({name:$('#cName').value.trim(),value:parseFloat($('#cVal').value),condition:$('#cCond').value}).select().single();
+ if(error){msg(m,'Could not add the card: '+error.message);checkAdd();return}
+ msg(m);myCards.unshift(data);if(!active){active=data;store.set('sp.active',data.id)}$('#cName').value='';$('#cVal').value='';checkAdd();renderCards();toast(`Added to the ${tLabel(data.tier)} pool`)});
+
+// SWIPE
+async function namesFor(ids){const need=[...new Set(ids)].filter(i=>!names[i]);if(need.length){const {data}=await sb.from('profiles').select('id,username').in('id',need);(data||[]).forEach(p=>names[p.id]=p.username)}}
+async function loadDeck(){if(!active)return;$('#poolBadge').textContent=`${tLabel(active.tier)} pool`;$('#mineBox').innerHTML=`Swiping with<b>${esc(active.name)}</b>`;
+ $('#deck').innerHTML='<div class="empty">Loading the pool…</div>';
+ const [{data:sw},{data:cards,error}]=await Promise.all([sb.from('swipes').select('target_card').eq('my_card',active.id),sb.from('cards').select('id,name,value,condition,owner,tier').eq('tier',active.tier).eq('status','active').neq('owner',user.id).order('created_at',{ascending:false}).limit(100)]);
+ if(error){$('#deck').innerHTML='<div class="empty">Could not load the pool. Check your connection.</div>';return}
+ const seen=new Set((sw||[]).map(s=>s.target_card));deck=(cards||[]).filter(c=>!seen.has(c.id));await namesFor(deck.map(c=>c.owner));renderDeck()}
+function cardHTML(c){return `<div class="card" style="${face(c.id)}"><div class="face"></div><span class="cval">${money(c.value)}</span><span class="stamp y">WANT</span><span class="stamp n">PASS</span><div class="cinfo"><h3>${esc(c.name)}</h3><p>${esc(c.condition)} · @${esc(names[c.owner]||'trader')}</p></div></div>`}
+function renderDeck(){const d=$('#deck');d.innerHTML=deck.length?deck.slice(0,3).reverse().map(cardHTML).join(''):'<div class="empty"><div><h3 style="color:var(--ink)">No more cards in this pool</h3><p>Check back later as more people join, or invite friends to add their cards.</p></div></div>';
+ const kids=[...d.querySelectorAll('.card')];kids.forEach((k,i)=>{const depth=kids.length-1-i;k.style.transform=`translateY(${depth*10}px) scale(${1-depth*.04})`});if(kids.length)drag(kids[kids.length-1])}
+function drag(el){let x0=0,dx=0,on=false;
+ el.addEventListener('pointerdown',e=>{on=true;x0=e.clientX;el.classList.add('drag');el.setPointerCapture(e.pointerId)});
+ el.addEventListener('pointermove',e=>{if(!on)return;dx=e.clientX-x0;el.style.transform=`translateX(${dx}px) rotate(${dx/18}deg)`;el.querySelector('.y').style.opacity=Math.max(0,dx/100);el.querySelector('.n').style.opacity=Math.max(0,-dx/100)});
+ const end=()=>{if(!on)return;on=false;el.classList.remove('drag');if(Math.abs(dx)>100)decide(dx>0);else{el.style.transform='';el.querySelectorAll('.stamp').forEach(s=>s.style.opacity=0)}dx=0};
+ el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end)}
+let busy=false;
+async function decide(want){const c=deck[0];if(!c||busy)return;busy=true;const el=$('#deck .card:last-child');
+ if(el){el.style.transform=`translateX(${want?600:-600}px) rotate(${want?30:-30}deg)`;el.querySelector(want?'.y':'.n').style.opacity=1}
+ const {error}=await sb.from('swipes').insert({my_card:active.id,target_card:c.id,liked:want});
+ deck.shift();busy=false;
+ if(error&&!/duplicate/i.test(error.message)){toast('That card is no longer available');renderDeck();return}
+ if(want){const {data:m}=await sb.from('matches').select('id').or(`and(card_a.eq.${active.id},card_b.eq.${c.id}),and(card_a.eq.${c.id},card_b.eq.${active.id})`).limit(1);
+  if(m&&m.length)showMatch(`You and @${names[c.owner]||'trader'} want each other's cards: your ${active.name} for their ${c.name}.`);else toast(`Request sent to @${names[c.owner]||'trader'}`)}
+ setTimeout(renderDeck,200);refreshBadge()}
+$('#bYes').addEventListener('click',()=>decide(true));$('#bNo').addEventListener('click',()=>decide(false));
+function showMatch(t){$('#mText').textContent=t;$('#modal').style.display='grid'}
+$('#mOk').addEventListener('click',()=>{$('#modal').style.display='none';go('vSwaps')});
+
+// SWAPS
+async function swapData(){const mine=myCards.map(c=>c.id);if(!mine.length)return{matches:[],incoming:[]};
+ const [{data:ms},{data:likes},{data:mySw}]=await Promise.all([sb.from('matches').select('*').in('status',['matched','arranged','done']).order('created_at',{ascending:false}),sb.from('swipes').select('my_card,target_card,swiper').eq('liked',true).in('target_card',mine),sb.from('swipes').select('my_card,target_card').in('my_card',mine)]);
+ const answered=new Set((mySw||[]).map(s=>s.my_card+'>'+s.target_card));
+ const incoming=(likes||[]).filter(l=>!answered.has(l.target_card+'>'+l.my_card));
+ const otherIds=[...(ms||[]).map(m=>mine.includes(m.card_a)?m.card_b:m.card_a),...incoming.map(l=>l.my_card)];
+ const {data:cs}=otherIds.length?await sb.from('cards').select('id,name,value,condition,owner,tier,status').in('id',otherIds):{data:[]};
+ const byId={};(cs||[]).forEach(c=>byId[c.id]=c);await namesFor((cs||[]).map(c=>c.owner));
+ const mineById={};myCards.forEach(c=>mineById[c.id]=c);
+ return{matches:(ms||[]).map(m=>{const myId=mine.includes(m.card_a)?m.card_a:m.card_b;return{...m,mine:mineById[myId],theirs:byId[myId===m.card_a?m.card_b:m.card_a]}}).filter(m=>m.mine&&m.theirs),
+  incoming:incoming.map(l=>({...l,mine:mineById[l.target_card],theirs:byId[l.my_card]})).filter(l=>l.mine&&l.theirs&&l.theirs.status==='active')}}
+async function loadSwaps(){$('#matchList').innerHTML='<p class="none">Loading…</p>';$('#inList').innerHTML='';const {matches,incoming}=await swapData();
+ $('#matchList').innerHTML=matches.length?matches.map(m=>`<div class="row"><div class="mini" style="${face(m.theirs.id)}"></div><div class="t"><b>${esc(m.theirs.name)}</b><small>@${esc(names[m.theirs.owner]||'trader')} · ${money(m.theirs.value)} · for your ${esc(m.mine.name)}</small></div><button class="sm p" data-done="${m.id}" data-card="${m.mine.id}">Swapped</button><button class="sm" data-cancel="${m.id}" aria-label="Cancel">✕</button></div>`).join(''):'<p class="none">No matches yet. Keep swiping.</p>';
+ $('#inList').innerHTML=incoming.length?incoming.map(l=>`<div class="row"><div class="mini" style="${face(l.theirs.id)}"></div><div class="t"><b>@${esc(names[l.theirs.owner]||'trader')}</b><small>Offers ${esc(l.theirs.name)} (${money(l.theirs.value)}) for your ${esc(l.mine.name)}</small></div><button class="sm p" data-yes="${l.target_card}|${l.my_card}">Swap</button><button class="sm" data-no="${l.target_card}|${l.my_card}">No</button></div>`).join(''):'<p class="none">Nobody yet.</p>';
+ setBadge(matches.filter(m=>m.status==='matched').length+incoming.length)}
+$('#vSwaps').addEventListener('click',async e=>{const d=e.target.dataset;
+ if(d.yes||d.no){const [mineId,theirId]=(d.yes||d.no).split('|');const {error}=await sb.from('swipes').insert({my_card:mineId,target_card:theirId,liked:!!d.yes});if(error)return toast('Could not do that: '+error.message);if(d.yes)showMatch("It's a match! Arrange the swap with them somewhere public, like a card shop.");else toast('Declined');loadSwaps()}
+ if(d.done){await sb.from('matches').update({status:'done'}).eq('id',d.done);await sb.from('cards').update({status:'swapped'}).eq('id',d.card);myCards=myCards.filter(c=>c.id!==d.card);if(active&&active.id===d.card)active=myCards[0]||null;toast('Swap complete. Enjoy your new card!');loadSwaps()}
+ if(d.cancel){await sb.from('matches').update({status:'cancelled'}).eq('id',d.cancel);toast('Match cancelled');loadSwaps()}});
+function setBadge(n){const b=$('#nBadge');b.textContent=n;b.style.display=n?'grid':'none'}
+async function refreshBadge(){if(!user)return;const {matches,incoming}=await swapData();setBadge(matches.filter(m=>m.status==='matched').length+incoming.length)}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&user)refreshBadge()});
+
+sb.auth.onAuthStateChange((_e,s)=>{setTimeout(()=>setUser(s&&s.user),0)});
+sb.auth.getSession().then(({data})=>setUser(data.session&&data.session.user));
+}
+</script>
+</body>
+</html>
