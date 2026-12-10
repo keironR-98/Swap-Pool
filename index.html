@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#e3350d">
+<title>Swap Pool</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101216);--panel:light-dark(#f2f4f7,#1b1e24);--ink:light-dark(#15181d,#eef0f3);--soft:light-dark(#5d6470,#a0a7b2);--line:light-dark(#e1e4e9,#2a2e35);--red:#e3350d;--yel:#ffcb05;--blue:light-dark(#2a75bb,#5aa2e6);--ok:light-dark(#12804b,#3ccf86);--bad:light-dark(#c42b2b,#ff6b6b)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.1;margin:0}
+button,input,select{font:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.app{max-width:480px;margin:0 auto;padding:0 16px calc(96px + env(safe-area-inset-bottom))}
+.view{display:none}.view.on{display:block}
+.top{background:var(--red);color:#fff;box-shadow:0 0 0 100vmax var(--red),0 6px 0 100vmax var(--yel);clip-path:inset(0 -100vmax -6px);display:flex;justify-content:space-between;align-items:center;padding:calc(12px + env(safe-area-inset-top)) 0 12px}
+.logo{font:800 21px Sora,sans-serif;display:flex;align-items:center;gap:9px}
+.logo i{width:24px;height:24px;border-radius:7px;background:var(--yel);transform:rotate(-12deg);box-shadow:6px 3px 0 -1px #fff}
+.ghost{background:none;border:1px solid rgba(255,255,255,.7);color:#fff;border-radius:999px;padding:6px 12px;font-size:13px;min-height:36px}
+h1.big{font-size:clamp(28px,8vw,34px);margin:26px 0 8px}
+.lead{color:var(--soft);margin:0 0 18px}
+.f{display:grid;gap:6px;margin-bottom:14px}
+.f span{font-size:14px;font-weight:600}
+.f input,.f select,.f textarea{padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px;font-size:16px;width:100%}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin:4px 0 16px}
+.check input{width:22px;height:22px;flex:none;margin-top:1px}
+.go{width:100%;min-height:54px;border:0;border-radius:14px;background:var(--red);color:#fff;font:700 17px Sora,sans-serif;box-shadow:inset 0 -5px 0 var(--yel)}
+.go:disabled{opacity:.5}
+.link{background:none;border:0;color:var(--blue);font-weight:600;padding:10px 0;min-height:44px}
+.msg{font-size:14px;margin:10px 0;padding:10px 12px;border-radius:10px;display:none}
+.msg.err{display:block;background:light-dark(#fdecec,#3a1a1a);color:var(--bad)}
+.msg.ok{display:block;background:light-dark(#e8f6ee,#13301f);color:var(--ok)}
+.tiers{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 16px}
+.tiers b{font-size:13px;font-weight:600;padding:6px 10px;border-radius:999px;background:var(--panel);color:var(--soft)}
+.tiers b.hit{background:var(--blue);color:#fff}
+.pics{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-bottom:14px}
+.pick{position:relative;aspect-ratio:63/88;border:2px dashed var(--line);border-radius:12px;display:grid;place-items:center;text-align:center;font-size:14px;color:var(--soft);cursor:pointer;overflow:hidden;padding:8px}
+.pick input{position:absolute;opacity:0;width:1px;height:1px}
+.pick img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pick b{display:block;color:var(--ink)}
+.row{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.row .t{flex:1}.row .t b{display:block;overflow-wrap:anywhere}.row .t small{color:var(--soft);font-size:13px}
+.mini{width:46px;height:64px;border-radius:7px;flex:none;border:3px solid var(--yel);background:radial-gradient(circle at 50% 40%,var(--c) 0 30%,transparent 31%),linear-gradient(160deg,var(--c2),#14171d 75%);overflow:hidden;padding:0;position:relative}
+.mini img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sm{min-height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:14px;font-weight:600;white-space:nowrap}
+.sm.p{background:var(--red);border-color:var(--red);color:#fff}
+.sm.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.sm:disabled{opacity:.5}
+.pill{font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;white-space:nowrap;background:var(--panel);color:var(--soft)}
+.pill.m{background:var(--ok);color:#fff}.pill.y{background:var(--yel);color:#3a2e00}.pill.b{background:var(--blue);color:#fff}
+.none{color:var(--soft);text-align:center;padding:24px 0}
+h2.sec{font-size:22px;margin:28px 0 4px}
+.sub{color:var(--soft);margin:0 0 10px;font-size:14px}
+.pool{display:flex;justify-content:space-between;align-items:center;margin:18px 0 12px;gap:10px}
+.badge{background:var(--blue);color:#fff;font:700 14px Sora,sans-serif;padding:7px 12px;border-radius:999px;white-space:nowrap}
+.mine{font-size:13px;color:var(--soft);text-align:right}.mine b{display:block;color:var(--ink);font-size:14px}
+.deck{position:relative;height:min(115vw,500px)}
+.card{position:absolute;inset:0 6% 0;border-radius:20px;background:#1c2028;color:#fff;overflow:hidden;touch-action:none;user-select:none;box-shadow:0 18px 36px -14px rgba(0,0,0,.5);border:8px solid var(--yel);transition:transform .25s ease}
+.card.drag{transition:none}
+.face{position:absolute;inset:0;background:radial-gradient(circle at 50% 38%,var(--c) 0 28%,transparent 29%),linear-gradient(160deg,var(--c2),#14171d 70%)}
+.card img.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.cval{position:absolute;top:12px;right:12px;font:800 20px Sora,sans-serif;background:rgba(0,0,0,.55);padding:2px 10px;border-radius:10px}
+.zoom{position:absolute;top:12px;left:12px;font-size:12px;font-weight:600;background:rgba(0,0,0,.55);padding:4px 10px;border-radius:999px}
+.cinfo{position:absolute;left:0;right:0;bottom:0;padding:16px;background:linear-gradient(transparent,rgba(0,0,0,.85) 35%)}
+.cinfo h3{font-size:24px;overflow-wrap:anywhere}.cinfo p{margin:4px 0 0;font-size:14px;opacity:.9}
+.stamp{position:absolute;top:60px;font:800 28px Sora,sans-serif;padding:4px 14px;border:4px solid;border-radius:10px;opacity:0;background:rgba(0,0,0,.4)}
+.stamp.y{left:18px;color:#3ccf86;transform:rotate(-14deg)}.stamp.n{right:18px;color:#ff6b6b;transform:rotate(14deg)}
+.empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--soft);padding:20px}
+.acts{display:flex;justify-content:center;gap:28px;margin-top:18px}
+.round{width:68px;height:68px;border-radius:50%;border:3px solid var(--line);background:var(--bg);display:grid;place-items:center}
+.round svg{width:28px;height:28px}.round.no{color:#e04848}.round.yes{color:#fff;background:var(--ok);border-color:var(--ok)}
+.hint{text-align:center;font-size:13px;color:var(--soft);margin-top:10px}
+.swap{border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.swap .row{border:0;padding:0 0 10px}
+.steps{display:flex;gap:4px;margin:4px 0 12px}.steps i{flex:1;height:5px;border-radius:3px;background:var(--line)}.steps i.d{background:var(--ok)}
+.note{font-size:14px;color:var(--soft);margin:0 0 10px}
+.addr{background:var(--panel);border-radius:12px;padding:12px;font-size:15px;margin:0 0 10px;white-space:pre-line}
+.addr b{display:block;font-size:13px;color:var(--soft);margin-bottom:4px}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.track{display:flex;gap:8px;margin-bottom:10px}.track input{flex:1;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px;font-size:16px}
+.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);display:none;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:5}
+.tabs.on{display:flex}
+.tabs div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;max-width:480px}
+.tab{background:none;border:0;color:var(--soft);min-height:62px;font-size:13px;font-weight:600;display:grid;place-items:center;gap:2px;position:relative}
+.tab svg{width:22px;height:22px}.tab[aria-current=true]{color:var(--red)}
+.tab .n{position:absolute;top:8px;right:calc(50% - 22px);background:var(--red);color:#fff;font-size:11px;min-width:18px;height:18px;border-radius:9px;display:none;place-items:center;padding:0 5px}
+.modal{position:fixed;inset:0;background:rgba(10,12,16,.88);display:none;place-items:center;z-index:20;padding:20px}
+.mbox{background:var(--bg);border-radius:22px;padding:24px;max-width:380px;width:100%;text-align:center;border-top:8px solid var(--yel)}
+.mbox h2{font-size:32px;color:var(--red)}.mbox p{color:var(--soft);margin:8px 0 18px}
+.viewer{display:grid;gap:12px;width:100%;max-width:420px;max-height:100%}
+.viewer img{width:100%;max-height:70vh;object-fit:contain;border-radius:14px;background:#000}
+.viewer .vt{color:#fff;text-align:center}.viewer .vt b{display:block;font:700 18px Sora,sans-serif}.viewer .vt small{opacity:.8}
+.viewer .btns{justify-content:center}
+.viewer .noimg{color:#ccc;text-align:center;padding:60px 0;border:2px dashed #444;border-radius:14px}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:30;max-width:90vw;text-align:center}
+.foot{font-size:12px;color:var(--soft);text-align:center;margin-top:24px}
+.foot a,.legal a{color:var(--blue)}
+.legal{font-size:13px;color:var(--soft);margin:-6px 0 14px}
+.trust{display:inline-block;font-size:12px;font-weight:600;background:rgba(0,0,0,.55);padding:2px 8px;border-radius:999px;margin-top:6px}
+.rate{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.rate input{flex:1 1 160px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px;font-size:16px}
+.f textarea{font:16px/1.4 Inter,sans-serif;resize:vertical}
+.mbox.left{text-align:left}.mbox.left h2{font-size:26px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top"><div class="logo"><i aria-hidden="true"></i>Swap Pool</div><button class="ghost" id="outBtn" hidden>Log out</button></header>
+
+<section class="view on" id="vAuth">
+  <h1 class="big">Swap cards fairly</h1>
+  <p class="lead">Add a card, swipe through cards worth about the same, and swap when you both want each other's.</p>
+  <label class="f" id="unWrap" hidden><span>Username</span><input id="aUser" maxlength="24" autocomplete="username" placeholder="3 to 24 characters"></label>
+  <label class="f"><span>Email</span><input id="aEmail" type="email" autocomplete="email"></label>
+  <label class="f"><span>Password</span><input id="aPass" type="password" minlength="8" autocomplete="current-password" placeholder="At least 8 characters"></label>
+  <label class="check" id="ageWrap" hidden><input type="checkbox" id="aAge"><span>I'm 18 or over</span></label>
+  <p class="legal" id="legalNote" hidden>By creating an account you agree to the <a href="terms.html">Terms</a> and <a href="privacy.html">Privacy policy</a>.</p>
+  <div class="msg" id="authMsg"></div>
+  <button class="go" id="authGo">Log in</button>
+  <button class="link" id="authSwap">New here? Create an account</button>
+</section>
+
+<section class="view" id="vCards">
+  <h1 class="big">Your cards</h1>
+  <p class="lead">Add the cards you're happy to swap. Pick one to use in the swipe pool.</p>
+  <div id="cardList"></div>
+  <h2 class="sec">Add a card</h2>
+  <p class="sub">Clear photos help people trust the swap. Take them in good light, out of the sleeve.</p>
+  <div class="pics">
+    <label class="pick" id="pFront"><input type="file" id="fFront" accept="image/*"><span><b>Front photo</b>Required</span></label>
+    <label class="pick" id="pBack"><input type="file" id="fBack" accept="image/*"><span><b>Back photo</b>Recommended</span></label>
+  </div>
+  <label class="f"><span>Card name</span><input id="cName" maxlength="60" placeholder="e.g. Grimmsnarl V 114/189"></label>
+  <div class="two">
+    <label class="f"><span>Value £</span><input id="cVal" type="number" min="0" step="0.5" inputmode="decimal"></label>
+    <label class="f"><span>Condition</span><select id="cCond"><option>Near mint</option><option>Lightly played</option><option>Played</option></select></label>
+  </div>
+  <div class="tiers" id="tierChips"></div>
+  <div class="msg" id="cardMsg"></div>
+  <button class="go" id="cAdd" disabled>Add card</button>
+
+  <h2 class="sec">Postal address</h2>
+  <p class="sub">Needed to approve a swap. It's only shown to your swap partner after you've both approved, and never to anyone else.</p>
+  <label class="f"><span>Full name</span><input id="adName" maxlength="80" autocomplete="name"></label>
+  <label class="f"><span>Address line 1</span><input id="adL1" maxlength="100" autocomplete="address-line1"></label>
+  <label class="f"><span>Address line 2 (optional)</span><input id="adL2" maxlength="100" autocomplete="address-line2"></label>
+  <div class="two">
+    <label class="f"><span>Town or city</span><input id="adCity" maxlength="60" autocomplete="address-level2"></label>
+    <label class="f"><span>Postcode</span><input id="adPost" maxlength="10" autocomplete="postal-code"></label>
+  </div>
+  <div class="msg" id="adMsg"></div>
+  <button class="go" id="adSave">Save address</button>
+  <p class="foot">Be honest about value and condition. Check recent sold prices before adding a card.<br>New traders can add cards up to £40 until they've completed 3 swaps.<br><a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a></p>
+</section>
+
+<section class="view" id="vSwipe">
+  <div class="pool"><span class="badge" id="poolBadge"></span><div class="mine" id="mineBox"></div></div>
+  <div class="deck" id="deck" aria-live="polite"></div>
+  <div class="acts">
+    <button class="round no" id="bNo" aria-label="Pass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <button class="round yes" id="bYes" aria-label="Want this card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+  </div>
+  <p class="hint">Tap a card to see its photos. Swipe right if you want it, left to pass.</p>
+</section>
+
+<section class="view" id="vSwaps">
+  <h2 class="sec">Your swaps</h2><p class="sub">Inspect, approve, post with tracking, then confirm when it arrives.</p>
+  <div id="matchList"></div>
+  <h2 class="sec">Want your card</h2><p class="sub">Swipe back to match.</p>
+  <div id="inList"></div>
+  <p class="foot">Always use tracked postage and keep your receipt. Never send money to another user. Swaps are between users: see the <a href="terms.html">Terms</a>.</p>
+</section>
+</div>
+
+<nav class="tabs" id="tabs"><div>
+  <button class="tab" data-v="vSwipe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="3" width="12" height="17" rx="2"/><path d="M3 7v12M21 7v12"/></svg>Swipe</button>
+  <button class="tab" data-v="vSwaps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg>Swaps<span class="n" id="nBadge"></span></button>
+  <button class="tab" data-v="vCards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M12 9v6M9 12h6"/></svg>My cards</button>
+</div></nav>
+<div class="modal" id="matchModal" role="dialog" aria-label="It's a swap"><div class="mbox"><h2>It's a match!</h2><p id="mText"></p><button class="go" id="mOk">Inspect and approve</button></div></div>
+<div class="modal" id="viewModal" role="dialog" aria-label="Card photos"><div class="viewer"><div class="vt" id="vTitle"></div><div id="vImg"></div><div class="btns"><button class="sm on" id="vFront">Front</button><button class="sm" id="vBack">Back</button><button class="sm" id="vClose">Close</button></div></div></div>
+<div class="modal" id="repModal" role="dialog" aria-label="Report a problem"><div class="mbox left">
+  <h2>Report a problem</h2>
+  <p>This pauses the swap so we can look at both sides. Add as much detail as you can.</p>
+  <label class="f"><span>What went wrong?</span><select id="repReason"><option value="not_arrived">Their card hasn't arrived</option><option value="not_as_pictured">It's not as pictured</option><option value="damaged">It arrived damaged</option><option value="fake">I think it's fake</option><option value="other">Something else</option></select></label>
+  <label class="f"><span>Details</span><textarea id="repText" rows="4" maxlength="1000" placeholder="What happened? Include dates and tracking info."></textarea></label>
+  <label class="pick" id="pRep" style="aspect-ratio:auto;min-height:64px;margin-bottom:14px"><input type="file" id="fRep" accept="image/*"><span><b>Add a photo</b>Optional, e.g. the card you received</span></label>
+  <div class="msg" id="repMsg"></div>
+  <button class="go" id="repGo">Send report</button>
+  <button class="link" id="repX" style="width:100%">Cancel</button>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script>
+{
+const sb=supabase.createClient('https://yphmvlrvzwkyupeythmm.supabase.co','sb_publishable__p72RqL1MPKIWpCqnHu_5A_HvRv25TE');
+const BUCKET='card-photos';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TIERS=[[0,5],[5,15],[15,40],[40,100],[100,null]];
+const tLabel=i=>TIERS[i][1]===null?`£${TIERS[i][0]}+`:`£${TIERS[i][0]}–${TIERS[i][1]}`;
+const tierOf=v=>v<5?0:v<15?1:v<40?2:v<100?3:4;
+const PAL=[['#ff7a3d','#7a1f0a'],['#4fb3ff','#0d3a6b'],['#5be38a','#0f4d2a'],['#ffd84a','#6b5200'],['#c08bff','#3d1a6b'],['#8a93a6','#1c2028'],['#e09a5a','#5a2e0f']];
+const face=id=>{let h=0;for(const ch of String(id))h=(h*31+ch.charCodeAt(0))>>>0;const p=PAL[h%PAL.length];return `--c:${p[0]};--c2:${p[1]}`};
+const safeUrl=u=>/^https:\/\/[a-z0-9]+\.supabase\.co\//.test(u||'')?u:'';
+const money=v=>'£'+Number(v).toFixed(Number(v)%1?2:0);
+const mini=c=>`<button class="mini" style="${face(c.id)}" data-view="${c.id}" aria-label="See photos of ${esc(c.name)}">${safeUrl(c.photo_url)?`<img src="${esc(c.photo_url)}" alt="">`:''}</button>`;
+let user=null,myCards=[],active=null,deck=[],names={},stats={},signup=false,cardCache={},front=null,back=null,rated=new Set();
+const NEW_LIMIT=40,NEW_SWAPS=3;
+const trust=id=>{const s=stats[id];if(!s||!s.swaps)return 'New trader';return `${s.swaps} swap${s.swaps===1?'':'s'}`+(s.total?` · ${Math.round(s.positive/s.total*100)}% positive`:'')};
+async function statsFor(ids){const need=[...new Set(ids)].filter(Boolean);if(!need.length)return;const {data}=await sb.rpc('trader_stats',{p_ids:need});(data||[]).forEach(r=>stats[r.user_id]=r)}
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.style.opacity=1;clearTimeout(tt);tt=setTimeout(()=>t.style.opacity=0,2800)}
+function msg(el,text,ok){el.textContent=text||'';el.className='msg'+(text?(ok?' ok':' err'):'')}
+const remember=cs=>(cs||[]).forEach(c=>cardCache[c.id]=c);
+
+function go(v){for(const s of document.querySelectorAll('.view'))s.classList.toggle('on',s.id===v);for(const t of document.querySelectorAll('.tab'))t.setAttribute('aria-current',t.dataset.v===v);window.scrollTo(0,0);
+ if(v==='vSwipe')loadDeck();if(v==='vSwaps')loadSwaps();if(v==='vCards')renderCards()}
+$('#tabs').addEventListener('click',e=>{const t=e.target.closest('.tab');if(!t)return;if(t.dataset.v==='vSwipe'&&!active){toast('Add a card first');go('vCards');return}go(t.dataset.v)});
+
+// PHOTO VIEWER
+let vCard=null;
+function view(c,side){if(!c)return;vCard=c;const u=safeUrl(side==='back'?c.back_url:c.photo_url);
+ $('#vTitle').innerHTML=`<b>${esc(c.name)}</b><small>${money(c.value)} · ${esc(c.condition)}${names[c.owner]?' · @'+esc(names[c.owner]):''}</small>`;
+ $('#vImg').innerHTML=u?`<img src="${esc(u)}" alt="${side==='back'?'Back':'Front'} of ${esc(c.name)}">`:`<div class="noimg">No ${side==='back'?'back':'front'} photo added</div>`;
+ $('#vFront').classList.toggle('on',side!=='back');$('#vBack').classList.toggle('on',side==='back');$('#viewModal').style.display='grid'}
+$('#vFront').addEventListener('click',()=>view(vCard,'front'));$('#vBack').addEventListener('click',()=>view(vCard,'back'));
+$('#vClose').addEventListener('click',()=>$('#viewModal').style.display='none');
+document.addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(b)view(cardCache[b.dataset.view],'front')});
+
+// AUTH
+function authMode(s){signup=s;$('#unWrap').hidden=!s;$('#ageWrap').hidden=!s;$('#legalNote').hidden=!s;$('#authGo').textContent=s?'Create account':'Log in';$('#authSwap').textContent=s?'Already have an account? Log in':'New here? Create an account';$('#aPass').autocomplete=s?'new-password':'current-password';msg($('#authMsg'))}
+$('#authSwap').addEventListener('click',()=>authMode(!signup));
+$('#authGo').addEventListener('click',async()=>{const email=$('#aEmail').value.trim(),password=$('#aPass').value,m=$('#authMsg');
+ if(!email||password.length<8)return msg(m,'Enter your email and a password of at least 8 characters.');
+ $('#authGo').disabled=true;
+ try{
+  if(signup){const username=$('#aUser').value.trim();
+   if(!/^[A-Za-z0-9_.]{3,24}$/.test(username))return msg(m,'Username: 3 to 24 letters, numbers, dots or underscores.');
+   if(!$('#aAge').checked)return msg(m,'Swap Pool is for people aged 18 and over for now.');
+   const {data,error}=await sb.auth.signUp({email,password,options:{data:{username},emailRedirectTo:location.origin+location.pathname}});
+   if(error)return msg(m,error.message);
+   if(!data.session)msg(m,'Nearly there. Check your email and tap the link to confirm your account, then log in.',true);
+  }else{const {error}=await sb.auth.signInWithPassword({email,password});if(error)msg(m,error.message==='Email not confirmed'?'Please confirm your email first. Check your inbox.':error.message)}
+ }finally{$('#authGo').disabled=false}});
+$('#outBtn').addEventListener('click',()=>sb.auth.signOut());
+
+async function setUser(u){if((u&&u.id)===(user&&user.id))return;user=u||null;$('#outBtn').hidden=!user;$('#tabs').classList.toggle('on',!!user);
+ if(!user){myCards=[];active=null;for(const s of document.querySelectorAll('.view'))s.classList.toggle('on',s.id==='vAuth');return}
+ await Promise.all([loadCards(),loadAddress(),statsFor([user.id])]);go(active?'vSwipe':'vCards');refreshBadge()}
+
+// CARDS
+async function loadCards(){const {data,error}=await sb.from('cards').select('*').eq('owner',user.id).in('status',['active','locked']).order('created_at',{ascending:false});
+ if(error){toast('Could not load your cards');return}myCards=data;remember(data);const saved=store.get('sp.active');const act=myCards.filter(c=>c.status==='active');active=act.find(c=>c.id===saved)||act[0]||null}
+function renderCards(){$('#cardList').innerHTML=myCards.length?myCards.map(c=>`<div class="row">${mini(c)}<div class="t"><b>${esc(c.name)}</b><small>${money(c.value)} · ${esc(c.condition)} · ${tLabel(c.tier)} pool</small></div>${c.status==='locked'?'<span class="pill y">In a swap</span>':active&&active.id===c.id?'<span class="sm on">Swiping</span>':`<button class="sm" data-use="${c.id}">Use</button>`}${c.status==='locked'?'':`<button class="sm" data-del="${c.id}" aria-label="Remove ${esc(c.name)}">✕</button>`}</div>`).join(''):'<p class="none">No cards yet. Add your first one below.</p>'}
+$('#cardList').addEventListener('click',async e=>{const u=e.target.dataset.use,d=e.target.dataset.del;
+ if(u){active=myCards.find(c=>c.id===u);store.set('sp.active',u);renderCards();toast(`Swiping with ${active.name}`)}
+ if(d){const {error}=await sb.from('cards').update({status:'removed'}).eq('id',d);if(error)return toast('Could not remove it');myCards=myCards.filter(c=>c.id!==d);if(active&&active.id===d)active=myCards.find(c=>c.status==='active')||null;renderCards();toast('Card removed')}});
+$('#tierChips').innerHTML=TIERS.map((t,i)=>`<b data-i="${i}">${tLabel(i)}</b>`).join('');
+function checkAdd(){const v=parseFloat($('#cVal').value),n=$('#cName').value.trim();for(const b of document.querySelectorAll('#tierChips b'))b.classList.toggle('hit',!isNaN(v)&&+b.dataset.i===tierOf(v));$('#cAdd').disabled=!(n.length>=2&&v>=0&&front)}
+$('#cName').addEventListener('input',checkAdd);$('#cVal').addEventListener('input',checkAdd);
+async function shrink(file){const bmp=await createImageBitmap(file);const s=Math.min(1,1400/Math.max(bmp.width,bmp.height));const cv=document.createElement('canvas');cv.width=Math.round(bmp.width*s);cv.height=Math.round(bmp.height*s);cv.getContext('2d').drawImage(bmp,0,0,cv.width,cv.height);return await new Promise(r=>cv.toBlob(r,'image/jpeg',.85))}
+function pickPhoto(input,box,label,set){input.addEventListener('change',async()=>{const f=input.files[0];if(!f)return;try{const b=await shrink(f);set(b);box.querySelector('span').innerHTML=`<img src="${URL.createObjectURL(b)}" alt="${label} photo preview">`;checkAdd()}catch(err){toast('Could not read that photo. Try another.')}})}
+pickPhoto($('#fFront'),$('#pFront'),'Front',b=>front=b);pickPhoto($('#fBack'),$('#pBack'),'Back',b=>back=b);
+async function upload(blob,tag){const path=`${user.id}/${crypto.randomUUID()}-${tag}.jpg`;const {error}=await sb.storage.from(BUCKET).upload(path,blob,{contentType:'image/jpeg'});if(error)throw error;return sb.storage.from(BUCKET).getPublicUrl(path).data.publicUrl}
+$('#cAdd').addEventListener('click',async()=>{const m=$('#cardMsg');
+ const mySwaps=(stats[user.id]||{}).swaps||0;
+ if(parseFloat($('#cVal').value)>=NEW_LIMIT&&mySwaps<NEW_SWAPS)return msg(m,`New traders can add cards worth up to £${NEW_LIMIT} until they've completed ${NEW_SWAPS} swaps. You've completed ${mySwaps}. This helps keep everyone safe from scams.`);
+ $('#cAdd').disabled=true;$('#cAdd').textContent='Uploading…';
+ try{const photo_url=await upload(front,'front');const back_url=back?await upload(back,'back'):null;
+  const {data,error}=await sb.from('cards').insert({name:$('#cName').value.trim(),value:parseFloat($('#cVal').value),condition:$('#cCond').value,photo_url,back_url}).select().single();
+  if(error)throw error;
+  msg(m);myCards.unshift(data);remember([data]);if(!active){active=data;store.set('sp.active',data.id)}
+  $('#cName').value='';$('#cVal').value='';front=back=null;$('#pFront span').innerHTML='<b>Front photo</b>Required';$('#pBack span').innerHTML='<b>Back photo</b>Recommended';renderCards();toast(`Added to the ${tLabel(data.tier)} pool`)}
+ catch(err){msg(m,'Could not add the card: '+(err.message||err))}
+ finally{$('#cAdd').textContent='Add card';checkAdd()}});
+
+// ADDRESS
+async function loadAddress(){const {data}=await sb.from('addresses').select('*').maybeSingle();if(data){$('#adName').value=data.full_name;$('#adL1').value=data.line1;$('#adL2').value=data.line2||'';$('#adCity').value=data.city;$('#adPost').value=data.postcode}}
+$('#adSave').addEventListener('click',async()=>{const m=$('#adMsg');const row={user_id:user.id,full_name:$('#adName').value.trim(),line1:$('#adL1').value.trim(),line2:$('#adL2').value.trim()||null,city:$('#adCity').value.trim(),postcode:$('#adPost').value.trim().toUpperCase(),updated_at:new Date().toISOString()};
+ if(row.full_name.length<2||row.line1.length<2||row.city.length<2||row.postcode.length<4)return msg(m,'Please fill in your name, address line 1, town and postcode.');
+ const {error}=await sb.from('addresses').upsert(row);msg(m,error?'Could not save: '+error.message:'Address saved.',!error)});
+
+// SWIPE
+async function namesFor(ids){const need=[...new Set(ids)].filter(i=>i&&!names[i]);await Promise.all([need.length?sb.from('profiles').select('id,username').in('id',need).then(({data})=>(data||[]).forEach(p=>names[p.id]=p.username)):null,statsFor(ids)])}
+async function loadDeck(){if(!active)return;$('#poolBadge').textContent=`${tLabel(active.tier)} pool`;$('#mineBox').innerHTML=`Swiping with<b>${esc(active.name)}</b>`;
+ $('#deck').innerHTML='<div class="empty">Loading the pool…</div>';
+ const [{data:sw},{data:cards,error}]=await Promise.all([sb.from('swipes').select('target_card').eq('my_card',active.id),sb.from('cards').select('*').eq('tier',active.tier).eq('status','active').neq('owner',user.id).order('created_at',{ascending:false}).limit(100)]);
+ if(error){$('#deck').innerHTML='<div class="empty">Could not load the pool. Check your connection.</div>';return}
+ const seen=new Set((sw||[]).map(s=>s.target_card));deck=(cards||[]).filter(c=>!seen.has(c.id));remember(deck);await namesFor(deck.map(c=>c.owner));renderDeck()}
+function cardHTML(c){const u=safeUrl(c.photo_url);return `<div class="card" style="${face(c.id)}"><div class="face"></div>${u?`<img class="ph" src="${esc(u)}" alt="">`:''}<span class="zoom">Tap for photos</span><span class="cval">${money(c.value)}</span><span class="stamp y">WANT</span><span class="stamp n">PASS</span><div class="cinfo"><h3>${esc(c.name)}</h3><p>${esc(c.condition)} · @${esc(names[c.owner]||'trader')}</p><span class="trust">${esc(trust(c.owner))}</span></div></div>`}
+function renderDeck(){const d=$('#deck');d.innerHTML=deck.length?deck.slice(0,3).reverse().map(cardHTML).join(''):'<div class="empty"><div><h3 style="color:var(--ink)">No more cards in this pool</h3><p>Check back later as more people join, or invite friends to add their cards.</p></div></div>';
+ const kids=[...d.querySelectorAll('.card')];kids.forEach((k,i)=>{const depth=kids.length-1-i;k.style.transform=`translateY(${depth*10}px) scale(${1-depth*.04})`});if(kids.length)drag(kids[kids.length-1],deck[0])}
+function drag(el,c){let x0=0,dx=0,on=false;
+ el.addEventListener('pointerdown',e=>{on=true;x0=e.clientX;dx=0;el.classList.add('drag');el.setPointerCapture(e.pointerId)});
+ el.addEventListener('pointermove',e=>{if(!on)return;dx=e.clientX-x0;el.style.transform=`translateX(${dx}px) rotate(${dx/18}deg)`;el.querySelector('.y').style.opacity=Math.max(0,dx/100);el.querySelector('.n').style.opacity=Math.max(0,-dx/100)});
+ const end=()=>{if(!on)return;on=false;el.classList.remove('drag');if(Math.abs(dx)>100)decide(dx>0);else{el.style.transform='';el.querySelectorAll('.stamp').forEach(s=>s.style.opacity=0);if(Math.abs(dx)<6)view(c,'front')}dx=0};
+ el.addEventListener('pointerup',end);el.addEventListener('pointercancel',()=>{on=false;el.classList.remove('drag');el.style.transform=''})}
+let busy=false;
+async function decide(want){const c=deck[0];if(!c||busy)return;busy=true;const el=$('#deck .card:last-child');
+ if(el){el.style.transform=`translateX(${want?600:-600}px) rotate(${want?30:-30}deg)`;el.querySelector(want?'.y':'.n').style.opacity=1}
+ const {error}=await sb.from('swipes').insert({my_card:active.id,target_card:c.id,liked:want});
+ deck.shift();busy=false;
+ if(error&&!/duplicate/i.test(error.message)){toast('That card is no longer available');renderDeck();return}
+ if(want){const {data:m}=await sb.from('matches').select('id').or(`and(card_a.eq.${active.id},card_b.eq.${c.id}),and(card_a.eq.${c.id},card_b.eq.${active.id})`).limit(1);
+  if(m&&m.length)showMatch(`You and @${names[c.owner]||'trader'} want each other's cards: your ${active.name} for their ${c.name}. Check their photos, then approve.`);else toast(`Request sent to @${names[c.owner]||'trader'}`)}
+ setTimeout(renderDeck,200);refreshBadge()}
+$('#bYes').addEventListener('click',()=>decide(true));$('#bNo').addEventListener('click',()=>decide(false));
+document.addEventListener('keydown',e=>{if(!$('#vSwipe').classList.contains('on'))return;if(e.key==='ArrowRight')decide(true);if(e.key==='ArrowLeft')decide(false)});
+function showMatch(t){$('#mText').textContent=t;$('#matchModal').style.display='grid'}
+$('#mOk').addEventListener('click',()=>{$('#matchModal').style.display='none';go('vSwaps')});
+
+// SWAPS
+async function swapData(){const mine=myCards.map(c=>c.id);if(!mine.length)return{matches:[],incoming:[]};
+ const [{data:ms},{data:likes},{data:mySw},{data:myRt}]=await Promise.all([
+  sb.from('matches').select('*').in('status',['matched','locked','posting','disputed','done']).order('created_at',{ascending:false}).limit(50),
+  sb.from('swipes').select('my_card,target_card').eq('liked',true).in('target_card',mine),
+  sb.from('swipes').select('my_card,target_card').in('my_card',mine),
+  sb.from('ratings').select('match_id').eq('rater',user.id)]);
+ rated=new Set((myRt||[]).map(r=>r.match_id));
+ const answered=new Set((mySw||[]).map(s=>s.my_card+'>'+s.target_card));
+ const incoming=(likes||[]).filter(l=>!answered.has(l.target_card+'>'+l.my_card));
+ const otherIds=[...(ms||[]).map(m=>mine.includes(m.card_a)?m.card_b:m.card_a),...incoming.map(l=>l.my_card)];
+ const {data:cs}=otherIds.length?await sb.from('cards').select('*').in('id',otherIds):{data:[]};
+ remember(cs);await namesFor((cs||[]).map(c=>c.owner));
+ const by=id=>cardCache[id];
+ return{matches:(ms||[]).map(m=>{const side=mine.includes(m.card_a)?'a':'b';const myId=side==='a'?m.card_a:m.card_b;return{...m,side,mine:by(myId),theirs:by(side==='a'?m.card_b:m.card_a)}}).filter(m=>m.mine&&m.theirs),
+  incoming:incoming.map(l=>({...l,mine:by(l.target_card),theirs:by(l.my_card)})).filter(l=>l.mine&&l.theirs&&l.theirs.status==='active'&&l.mine.status==='active')}}
+function stepCount(m,me,them){return m.status==='done'?4:m.status==='disputed'?2:m.status==='posting'?(m[me+'_tracking']&&m[them+'_tracking']?3:2):m.status==='locked'?2:(m[me+'_ok']?1:0)}
+async function swapHTML(m){const me=m.side,them=me==='a'?'b':'a',who='@'+esc(names[m.theirs.owner]||'trader');
+ const myOk=m[me+'_ok'],theirOk=m[them+'_ok'],myTr=m[me+'_tracking'],theirTr=m[them+'_tracking'],myRec=m[me+'_received'];
+ const n=stepCount(m,me,them);let pill,body='';
+ if(m.status==='matched'){pill=myOk?'<span class="pill">Waiting</span>':'<span class="pill y">Your turn</span>';
+  body=myOk?`<p class="note">You approved. Waiting for ${who} to inspect your card and approve.</p><div class="btns"><button class="sm" data-view="${m.theirs.id}">See their photos</button><button class="sm" data-act="cancel" data-m="${m.id}">Cancel</button></div>`
+   :`<p class="note">Check their photos carefully: condition, edges, and that it's the right card. ${theirOk?who+' has already approved.':''}</p><div class="btns"><button class="sm" data-view="${m.theirs.id}">See their photos</button><button class="sm p" data-act="approve" data-m="${m.id}">Looks good, approve</button><button class="sm" data-act="cancel" data-m="${m.id}">Cancel</button></div>`}
+ else if(m.status==='disputed'){const {data:ad}=await sb.rpc('partner_address',{p_match:m.id});const a=ad&&ad[0];
+  pill='<span class="pill" style="background:var(--bad);color:#fff">Under review</span>';
+  body=`<p class="note">A problem has been reported on this swap, so it's paused while we look at both sides. We'll be in touch by email. Please keep your postage receipt and any photos.</p>`
+   +(myTr?`<p class="note">Your tracking: <b>${esc(myTr)}</b></p>`:'')+(theirTr?`<p class="note">Their tracking: <b>${esc(theirTr)}</b></p>`:'')
+   +(a?`<div class="addr"><b>Their address, in case a card needs returning</b>${esc(a.full_name)}\n${esc(a.line1)}${a.line2?'\n'+esc(a.line2):''}\n${esc(a.city)}\n${esc(a.postcode)}</div>`:'')
+   +`<div class="btns"><button class="sm" data-view="${m.theirs.id}">See their photos</button><button class="sm" data-report="${m.id}">Add more details</button></div>`}
+ else if(m.status==='locked'||m.status==='posting'){const {data:ad}=await sb.rpc('partner_address',{p_match:m.id});const a=ad&&ad[0];
+  pill=myTr?(theirTr&&!myRec?'<span class="pill y">Your turn</span>':'<span class="pill b">Posting</span>'):'<span class="pill y">Post it</span>';
+  body=(a?`<div class="addr"><b>Post your ${esc(m.mine.name)} to</b>${esc(a.full_name)}\n${esc(a.line1)}${a.line2?'\n'+esc(a.line2):''}\n${esc(a.city)}\n${esc(a.postcode)}</div>`:'<p class="note">Address not available.</p>')
+   +(myTr?`<p class="note">You posted it. Tracking: <b>${esc(myTr)}</b></p>`:`<div class="track"><input id="tr-${m.id}" maxlength="40" placeholder="Tracking number" autocomplete="off"><button class="sm p" data-act="posted" data-m="${m.id}">I've posted it</button></div>`)
+   +(theirTr?`<p class="note">${who} posted yours. Tracking: <b>${esc(theirTr)}</b></p>${myRec?'<p class="note">You confirmed it arrived. Waiting for them to confirm.</p>':`<div class="btns"><button class="sm p" data-act="received" data-m="${m.id}">I've received their card</button></div>`}`:`<p class="note">Waiting for ${who} to post your new card.</p>`)
+   +`<div class="btns" style="margin-top:8px">${m.status==='locked'&&!myTr?`<button class="sm" data-act="cancel" data-m="${m.id}">Cancel swap</button>`:''}${myRec?'':`<button class="sm" data-report="${m.id}">Report a problem</button>`}</div>`}
+ else{pill='<span class="pill m">Complete</span>';
+  body=rated.has(m.id)?'<p class="note">Swap complete. Thanks for rating. Enjoy your new card!</p>'
+   :`<p class="note">Swap complete! How was swapping with ${who}? Your rating helps other traders.</p><div class="rate"><input id="rc-${m.id}" maxlength="200" placeholder="Comment (optional)"><button class="sm p" data-rate="1" data-m="${m.id}">Good</button><button class="sm" data-rate="0" data-m="${m.id}">Bad</button></div>`}
+ return `<div class="swap"><div class="row">${mini(m.theirs)}<div class="t"><b>${esc(m.theirs.name)}</b><small>${who} · ${money(m.theirs.value)} · for your ${esc(m.mine.name)}</small></div>${pill}</div><div class="steps">${[0,1,2,3].map(i=>`<i class="${i<n?'d':''}"></i>`).join('')}</div>${body}</div>`}
+async function loadSwaps(){$('#matchList').innerHTML='<p class="none">Loading…</p>';$('#inList').innerHTML='';const {matches,incoming}=await swapData();
+ $('#matchList').innerHTML=matches.length?(await Promise.all(matches.map(swapHTML))).join(''):'<p class="none">No matches yet. Keep swiping.</p>';
+ $('#inList').innerHTML=incoming.length?incoming.map(l=>`<div class="row">${mini(l.theirs)}<div class="t"><b>@${esc(names[l.theirs.owner]||'trader')}</b><small>Offers ${esc(l.theirs.name)} (${money(l.theirs.value)}) for your ${esc(l.mine.name)}</small></div><button class="sm p" data-yes="${l.target_card}|${l.my_card}">Swap</button><button class="sm" data-no="${l.target_card}|${l.my_card}">No</button></div>`).join(''):'<p class="none">Nobody yet.</p>';
+ setBadge(countTodo(matches)+incoming.length)}
+function countTodo(ms){return ms.filter(m=>{const me=m.side,t=me==='a'?'b':'a';return(m.status==='matched'&&!m[me+'_ok'])||(['locked','posting'].includes(m.status)&&(!m[me+'_tracking']||(m[t+'_tracking']&&!m[me+'_received'])))}).length}
+$('#vSwaps').addEventListener('click',async e=>{const d=e.target.dataset;if(e.target.closest('[data-view]'))return;
+ if(d.report){openReport(d.report);return}
+ if(d.rate){e.target.disabled=true;const comment=($('#rc-'+d.m)||{}).value||null;const {error}=await sb.rpc('rate_swap',{p_match:d.m,p_positive:d.rate==='1',p_comment:comment});
+  if(error){e.target.disabled=false;return toast(error.message)}toast('Thanks for rating!');loadSwaps();return}
+ if(d.yes||d.no){const [mineId,theirId]=(d.yes||d.no).split('|');const {error}=await sb.from('swipes').insert({my_card:mineId,target_card:theirId,liked:!!d.yes});if(error)return toast('Could not do that: '+error.message);if(d.yes)toast("It's a match! Inspect their photos, then approve.");else toast('Declined');loadSwaps();return}
+ if(d.act){let tracking=null;if(d.act==='posted'){tracking=($('#tr-'+d.m)||{}).value||'';if(tracking.trim().length<5)return toast('Enter the tracking number from your receipt')}
+  if(d.act==='cancel'&&e.target.dataset.sure!=='1'){e.target.dataset.sure='1';e.target.textContent='Tap again to cancel';return}
+  e.target.disabled=true;const {error}=await sb.rpc('match_action',{p_match:d.m,p_action:d.act,p_tracking:tracking});
+  if(error){e.target.disabled=false;return toast(error.message)}
+  toast({approve:'Approved',posted:'Marked as posted',received:'Thanks! Marked as received',cancel:'Swap cancelled'}[d.act]);await Promise.all([loadCards(),statsFor([user.id])]);loadSwaps()}});
+// REPORTS
+let repMatch=null,repPhoto=null;
+function openReport(id){repMatch=id;repPhoto=null;$('#repText').value='';$('#repReason').value='not_arrived';$('#pRep span').innerHTML='<b>Add a photo</b>Optional, e.g. the card you received';msg($('#repMsg'));$('#repModal').style.display='grid'}
+$('#repX').addEventListener('click',()=>$('#repModal').style.display='none');
+$('#fRep').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{repPhoto=await shrink(f);$('#pRep span').innerHTML='<b>Photo added</b>Tap to change'}catch(err){toast('Could not read that photo')}});
+$('#repGo').addEventListener('click',async()=>{const m=$('#repMsg'),details=$('#repText').value.trim();
+ if(details.length<10)return msg(m,'Please describe what happened (at least a sentence).');
+ $('#repGo').disabled=true;$('#repGo').textContent='Sending…';
+ try{const photo=repPhoto?await upload(repPhoto,'report'):null;
+  const {error}=await sb.rpc('report_problem',{p_match:repMatch,p_reason:$('#repReason').value,p_details:details,p_photo:photo});
+  if(error)throw error;$('#repModal').style.display='none';toast('Report sent. The swap is paused while we review it.');loadSwaps()}
+ catch(err){msg(m,'Could not send: '+(err.message||err))}
+ finally{$('#repGo').disabled=false;$('#repGo').textContent='Send report'}});
+function setBadge(n){const b=$('#nBadge');b.textContent=n;b.style.display=n?'grid':'none'}
+async function refreshBadge(){if(!user)return;const {matches,incoming}=await swapData();setBadge(countTodo(matches)+incoming.length)}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&user)refreshBadge()});
+
+sb.auth.onAuthStateChange((_e,s)=>{setTimeout(()=>setUser(s&&s.user),0)});
+sb.auth.getSession().then(({data})=>setUser(data.session&&data.session.user));
+}
+</script>
+</body>
+</html>
