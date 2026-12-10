@@ -1,0 +1,16 @@
+{
+  "name": "BinderSwap",
+  "short_name": "BinderSwap",
+  "description": "Swap trading cards fairly with collectors near your price.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#2a75bb",
+  "theme_color": "#2a75bb",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
