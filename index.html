@@ -358,6 +358,8 @@ header.top,.top{background:var(--bg)!important;animation:none!important;color:va
 .sc3 .wt{background:light-dark(#fff4d6,#3a2f10)!important;color:light-dark(#7a5400,#f3cf72)!important}.sc3 .me{background:var(--acc)!important}
 .three{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1.1fr);gap:8px}.three .f select{padding:12px 8px}
 .pm{border:1px solid var(--line);background:var(--card-bg);border-radius:14px;padding:12px;margin-bottom:10px}.pm .pmr{display:flex;align-items:center;gap:10px}.pm .pmr .t{flex:1;min-width:0;font-size:14px}.pm .pmr .t b{display:block}.pm .arr{color:var(--soft);font-weight:700}.pm .btns{margin-top:10px}.exb{display:inline-block;font:700 11px Inter,sans-serif;border-radius:999px;padding:2px 8px;background:light-dark(#e3f5ea,#123222);color:var(--ok);margin-left:6px}
+.adslot:empty{display:none}.adslot{margin:12px 0;min-height:60px;text-align:center}.adslot small{display:block;font-size:10px;color:var(--soft)}
+.phist{margin:8px 0}.phist .vchart{margin:4px 0}
 .swtools{gap:6px}.swtools button{padding:7px 12px}
 .gpill,.gradeb{background:light-dark(#eef3ff,#1b2744)!important;color:var(--acc)!important}
 </style>
@@ -390,13 +392,11 @@ header.top,.top{background:var(--bg)!important;animation:none!important;color:va
 
 <section class="view" id="vCards">
   <h1 class="big">Your cards</h1>
-  <p class="lead">Add cards to swap, or keep track of ones you're keeping in your collection. Tap ★ to put up to 3 in your showcase.</p>
-  <div id="colBox"></div>
+    <div id="colBox"></div>
   <div class="show" id="showcase" aria-label="Your top 3 cards"></div>
   <div id="cardList"></div>
   <h2 class="sec">Add a card</h2>
-  <p class="sub">Just tracking your collection? <button class="lnk" id="qaBtn">Quick add without photos</button>. You can add photos later if you want to swap it.</p>
-  <p class="sub">Clear photos help people trust the swap. Take them in good light, out of the sleeve.</p>
+  <p class="sub"><button class="lnk" id="qaBtn">Quick add without photos</button></p>
   <div class="pics">
     <div class="pick" id="pFront"><span class="pv"><b>Front photo</b>Required. We'll try to fill in the name for you.</span><div class="pbtn"><button type="button" class="sm p" data-cam="front">Camera</button><label class="sm">Gallery<input type="file" id="fFront" accept="image/*"></label></div></div>
     <div class="pick" id="pBack"><span class="pv"><b>Back photo</b>Recommended</span><div class="pbtn"><button type="button" class="sm p" data-cam="back">Camera</button><label class="sm">Gallery<input type="file" id="fBack" accept="image/*"></label></div></div>
@@ -416,7 +416,7 @@ header.top,.top{background:var(--bg)!important;animation:none!important;color:va
   <button class="go" id="cAdd" disabled>Add card</button>
 
   <h2 class="sec">Postal address</h2>
-  <p class="sub">Needed to approve a swap. It's only shown to your swap partner after you've both approved, and never to anyone else.</p>
+  <p class="sub">Only shown to your swap partner, after you both approve.</p>
   <label class="f"><span>Full name</span><input id="adName" maxlength="80" autocomplete="name"></label>
   <label class="f"><span>Address line 1</span><input id="adL1" maxlength="100" autocomplete="address-line1"></label>
   <label class="f"><span>Address line 2 (optional)</span><input id="adL2" maxlength="100" autocomplete="address-line2"></label>
@@ -426,7 +426,7 @@ header.top,.top{background:var(--bg)!important;animation:none!important;color:va
   </div>
   <div class="msg" id="adMsg"></div>
   <button class="go" id="adSave">Save address</button>
-  <p class="foot">Be honest about value and condition. Check recent sold prices before adding a card.<br>Card value limits: New traders up to £40, Trusted (3+ swaps) up to £150, Pro (25+ swaps) no limit.<br><a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a></p>
+  <p class="foot">Card value limits: New traders up to £40, Trusted (3+ swaps) up to £150, Pro (25+ swaps) no limit.<br><a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a></p>
 </section>
 
 <section class="view" id="vSwipe">
@@ -441,37 +441,39 @@ header.top,.top{background:var(--bg)!important;animation:none!important;color:va
     <button class="round undo save" id="bSave" aria-label="Save for later"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button>
   </div>
   <div class="swtools"><button id="swSort">Best match</button><button id="swHist">History</button><button id="swSaved">Saved <b id="savedN"></b></button><button id="swSets">Sets</button></div>
-  <p class="hint" id="swHint">Tap a card to see its photos. Swipe right if you want it, left to pass.</p>
+  <div class="adslot"></div>
+  <p class="hint" id="swHint">Swipe right to want, left to pass.</p>
 </section>
 
 <section class="view" id="vSwaps">
   <div class="remind" id="remind2" hidden></div>
   <div id="pmBox"></div>
-  <h2 class="sec">Your swaps</h2><p class="sub">Inspect, approve, post with tracking, then confirm when it arrives.</p>
+  <h2 class="sec">Your swaps</h2>
   <div id="matchList"></div>
   <div id="offerBox"></div>
-  <h2 class="sec">Want your card</h2><p class="sub">Swipe back to match.</p>
+  <h2 class="sec">Want your card</h2>
   <div id="inList"></div>
-  <h2 class="sec">Swap history</h2><p class="sub">Every swap you've finished.</p>
+  <h2 class="sec">Swap history</h2>
   <div id="histList"></div>
   <p class="foot">Always use tracked postage and keep your receipt. Never send money to another user. Swaps are between users: see the <a href="terms.html">Terms</a>.</p>
 </section>
 
 <section class="view" id="vWish">
   <h1 class="big">Wishlist</h1>
-  <p class="lead">Add the cards you're hunting for. We'll show you when one turns up in any pool.</p>
+  
   <button class="sm" id="wSets" style="margin:0 0 12px">Browse cards by set</button>
   <div class="addwish"><input id="wName" maxlength="60" placeholder="e.g. Umbreon VMAX" aria-label="Card you want"><button class="sm p" id="wAdd">Add</button></div>
   <div class="chips" id="wList"></div>
-  <h2 class="sec">Found in the pool</h2><p class="sub">Cards that match your wishlist right now.</p>
+  <div class="adslot"></div>
+  <h2 class="sec">Found in the pool</h2>
   <div id="wHits"></div>
 </section>
 
 <section class="view" id="vSets">
   <button class="link" id="sbBack" hidden>‹ All sets</button>
   <h1 class="big" id="sbTitle">Browse by set</h1>
-  <p class="lead">See what's up for swap and what traders want in each set. Offer any of your cards, from any set.</p>
-  <div class="addwish"><input id="sbQ" placeholder="Search sets, e.g. Evolving Skies" aria-label="Search sets"></div>
+    <div class="addwish"><input id="sbQ" placeholder="Search sets, e.g. Evolving Skies" aria-label="Search sets"></div>
+  <div class="adslot"></div>
   <div id="sbBody"></div>
 </section>
 
@@ -480,13 +482,15 @@ header.top,.top{background:var(--bg)!important;animation:none!important;color:va
 </section>
 
 <section class="view" id="vPlus">
-  <div class="plushero"><span class="pluslogo">BinderSwap <b>Plus</b></span><p>More cards, more reach, more shine. Swapping always stays free.</p></div>
+  <div class="plushero"><span class="pluslogo">BinderSwap <b>Plus</b></span><p>Swapping is always free.</p></div>
   <ul class="plist">
-    <li><b>Unlimited cards</b><span>Free accounts list up to 10 at once</span></li>
-    <li><b>Unlimited undos</b><span>Free accounts get 1 a day</span></li>
-    <li><b>A free boost every week</b><span>Your card shows first in its pool for 24 hours</span></li>
-    <li><b>Plus badge</b><span>Shows on your profile and cards</span></li>
-    <li><b>Early access</b><span>Try new features first</span></li>
+    <li><b>Unlimited swap cards</b><span>Free: 10 at once</span></li>
+    <li><b>60 AI scans and grades a day</b><span>Free: 10 a day</span></li>
+    <li><b>Price history charts</b><span>See where any card's price is heading</span></li>
+    <li><b>Wishlist price targets</b><span>Only get pinged when it's listed at your price</span></li>
+    <li><b>No ads</b></li>
+    <li><b>A free boost every week</b><span>Show first in your pool for 24 hours</span></li>
+    <li><b>Plus badge</b></li>
   </ul>
   <div id="plusBox"></div>
   <p class="foot">Safety features like reports, blocking, ratings and tracking are free for everyone, always.</p>
@@ -503,6 +507,9 @@ header.top,.top{background:var(--bg)!important;animation:none!important;color:va
   <p class="sub" id="aPlusStat">Loading…</p>
   <div class="btns" style="margin-bottom:10px"><button class="sm p" id="aPlusOn">Switch Plus on</button><button class="sm" id="aPlusOff">Switch Plus off</button></div>
   <label class="f"><span>Payment link (from Stripe, starts with https://)</span><div class="addwish"><input id="aLink" placeholder="https://buy.stripe.com/..." autocomplete="off"><button class="sm" id="aLinkSave">Save</button></div></label>
+  <label class="f"><span>Plus price shown</span><div class="addwish"><input id="aPrice" placeholder="£3.49 a month" maxlength="40"><button class="sm" id="aPriceSave">Save</button></div></label>
+  <label class="f"><span>eBay Partner Network campaign ID</span><div class="addwish"><input id="aEbay" placeholder="e.g. 5338000000" inputmode="numeric"><button class="sm" id="aEbaySave">Save</button></div></label>
+  <label class="f"><span>AdSense publisher ID and ad unit ID</span><div class="addwish"><input id="aAdC" placeholder="ca-pub-…"><input id="aAdS" placeholder="Ad unit ID" inputmode="numeric" style="max-width:40%"><button class="sm" id="aAdSave">Save</button></div></label>
   <label class="f"><span>Give Plus to a trader</span><div class="addwish"><input id="aGrantUser" placeholder="username" maxlength="24"><select id="aGrantDays" style="min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 8px"><option value="7">7 days</option><option value="30" selected>30 days</option><option value="365">1 year</option></select><button class="sm p" id="aGrant">Give</button><button class="sm" id="aRemove">Remove</button></div></label>
   <h2 class="sec">Ban or unban a trader</h2>
   <div class="addwish"><input id="aUser" maxlength="24" placeholder="username" aria-label="Username"><button class="sm" id="aBan" style="background:#8a1c1c;color:#fff;border-color:#8a1c1c">Ban</button><button class="sm" id="aUnban">Unban</button></div>
@@ -519,7 +526,7 @@ header.top,.top{background:var(--bg)!important;animation:none!important;color:va
   <p class="sub" id="pushHelp"></p>
   <h2 class="sec">Region</h2>
   <div class="set"><span>Where you post from</span><select id="regSel" class="regsel"><option value="UK">UK (£)</option><option value="IE">Ireland (€)</option><option value="EU">Europe (€)</option><option value="US">USA ($)</option><option value="WW">Worldwide (£)</option></select></div>
-  <p class="sub">You only see cards from traders in the same region, so postage stays cheap. Worldwide sees everyone (and everyone sees you).</p>
+  <p class="sub">You only see traders in your region.</p>
   <h2 class="sec">Look and feel</h2>
   <div class="set"><span>Theme</span><div class="seg" data-set="theme"><button data-v="auto">Phone</button><button data-v="light">Light</button><button data-v="dark">Dark</button></div></div>
   <div class="set"><span>Animations</span><div class="seg" data-set="motion"><button data-v="on">On</button><button data-v="off">Off</button></div></div>
@@ -532,10 +539,10 @@ header.top,.top{background:var(--bg)!important;animation:none!important;color:va
   <p class="sub">Your postal address is under My cards.</p>
   <div class="btns" style="margin:8px 0 0"><button class="sm p" id="sPlus">BinderSwap Plus</button><button class="sm p" id="sAdmin" hidden>Admin dashboard</button><button class="sm" id="sOut">Log out</button><a class="sm" href="terms.html" style="display:grid;place-items:center;text-decoration:none">Terms</a><a class="sm" href="privacy.html" style="display:grid;place-items:center;text-decoration:none">Privacy</a></div>
   <h2 class="sec">Your data</h2>
-  <p class="sub">Download a copy of everything BinderSwap holds about you: profile, address, cards, swaps, ratings and more.</p>
+  
   <button class="sm" id="sExport">Download my data</button>
   <h2 class="sec">Delete account</h2>
-  <p class="sub">This permanently deletes your account, cards, wishlist, ratings and address. Finish or cancel any swaps in progress first.</p>
+  <p class="sub">Permanent. Finish any swaps first.</p>
   <label class="f"><span>Type DELETE to confirm</span><input id="sDelTxt" autocomplete="off"></label>
   <div class="msg" id="sDelMsg"></div>
   <button class="go" id="sDel" style="background:#8a1c1c" disabled>Delete my account</button>
@@ -549,9 +556,10 @@ header.top,.top{background:var(--bg)!important;animation:none!important;color:va
   <button class="tab" data-v="vCards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M12 9v6M9 12h6"/></svg>My cards</button>
   <button class="tab" data-v="vProfile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Profile</button>
 </div></nav>
-<div class="modal" id="photoModal" role="dialog" aria-label="Add photos"><div class="mbox left"><h3>Photos for <span id="phTitle"></span></h3><p class="sub">Clear photos out of the sleeve, in good light. Traders need these before you can put the card up for swap.</p><div class="pics"><label class="pick" id="phF"><input type="file" accept="image/*" id="phFront"><span class="pv"><b>Front photo</b>Required</span></label><label class="pick" id="phB"><input type="file" accept="image/*" id="phBack"><span class="pv"><b>Back photo</b>Recommended</span></label></div><p class="msg" id="phMsg"></p><button class="go" id="phSave" disabled>Save photos</button><button class="link" id="phX" style="width:100%">Cancel</button></div></div>
-<div class="modal" id="varModal" role="dialog" aria-label="Card version"><div class="mbox left"><h3>Which version is <span id="varTitle"></span>?</h3><p class="sub">Reverse holos and 1st editions are worth different amounts, so this keeps prices and matches accurate.</p><div class="mvopts" id="varOpts"></div><button class="link" id="varX" style="width:100%">Cancel</button></div></div>
-<div class="modal" id="costModal" role="dialog" aria-label="What you paid"><div class="mbox left"><h3>What did you pay for <span id="costTitle"></span>?</h3><p class="sub">Only you can see this. We use it to work out your profit and loss.</p><label class="f"><span>Price paid <span class="cursym">£</span></span><input id="costIn" type="number" min="0" step="0.01" inputmode="decimal"></label><p class="msg err" id="costMsg"></p><button class="go" id="costSave">Save</button><button class="link" id="costClear" style="width:100%">Clear price paid</button><button class="link" id="costX" style="width:100%">Cancel</button></div></div>
+<div class="modal" id="tgtModal" role="dialog" aria-label="Price target"><div class="mbox left"><h3>Price target for <span id="tgtTitle"></span></h3><p class="sub">Only alert me when it's listed at or under:</p><label class="f"><span>Max value <span class="cursym">£</span></span><input id="tgtIn" type="number" min="0" step="0.5" inputmode="decimal"></label><button class="go" id="tgtSave">Save</button><button class="link" id="tgtClear" style="width:100%">No target</button><button class="link" id="tgtX" style="width:100%">Cancel</button></div></div>
+<div class="modal" id="photoModal" role="dialog" aria-label="Add photos"><div class="mbox left"><h3>Photos for <span id="phTitle"></span></h3><p class="sub">Out of the sleeve, in good light.</p><div class="pics"><label class="pick" id="phF"><input type="file" accept="image/*" id="phFront"><span class="pv"><b>Front photo</b>Required</span></label><label class="pick" id="phB"><input type="file" accept="image/*" id="phBack"><span class="pv"><b>Back photo</b>Recommended</span></label></div><p class="msg" id="phMsg"></p><button class="go" id="phSave" disabled>Save photos</button><button class="link" id="phX" style="width:100%">Cancel</button></div></div>
+<div class="modal" id="varModal" role="dialog" aria-label="Card version"><div class="mbox left"><h3>Which version is <span id="varTitle"></span>?</h3><div class="mvopts" id="varOpts"></div><button class="link" id="varX" style="width:100%">Cancel</button></div></div>
+<div class="modal" id="costModal" role="dialog" aria-label="What you paid"><div class="mbox left"><h3>What did you pay for <span id="costTitle"></span>?</h3><p class="sub">Only you can see this.</p><label class="f"><span>Price paid <span class="cursym">£</span></span><input id="costIn" type="number" min="0" step="0.01" inputmode="decimal"></label><p class="msg err" id="costMsg"></p><button class="go" id="costSave">Save</button><button class="link" id="costClear" style="width:100%">Clear price paid</button><button class="link" id="costX" style="width:100%">Cancel</button></div></div>
 <div class="modal" id="gradeModal" role="dialog" aria-label="AI grading insights"><div class="mbox left"><h3>AI grade: <span id="gradeTitle"></span></h3><div id="gradeBody"></div><button class="go" id="gradeGo">Get AI grade</button><button class="link" id="gradeX" style="width:100%">Close</button></div></div>
 <div class="modal" id="setsModal" role="dialog" aria-label="Set tracker"><div class="mbox left wide"><h3>Set tracker</h3><div id="setsBody" class="nlist"></div><button class="link" id="setsX" style="width:100%">Close</button></div></div>
 <div class="modal" id="matchModal" role="dialog" aria-label="It's a swap"><div class="mbox"><h2>It's a match!</h2><p id="mText"></p><button class="go" id="mOk">Inspect and approve</button></div></div>
@@ -603,6 +611,7 @@ const toLocal=v=>Number(v)*cur.rate,toGBP=v=>Number(v)/cur.rate;
 const rnd=v=>{const x=toLocal(v);return cur.rate===1?x:Math.round(x)};
 const tLabel=i=>TIERS[i][1]===null?`${cur.sym}${rnd(TIERS[i][0])}+`:`${cur.sym}${rnd(TIERS[i][0])}–${rnd(TIERS[i][1])}`;
 const tierOf=v=>v<5?0:v<15?1:v<40?2:v<100?3:4;
+const ebayUrl=(q,sold)=>{const u=new URL('https://www.ebay.co.uk/sch/i.html');u.searchParams.set('_nkw',q);if(sold){u.searchParams.set('LH_Sold','1');u.searchParams.set('LH_Complete','1');u.searchParams.set('_sop','13')}const c=typeof plan!=='undefined'&&plan.ebay;if(c&&/^\d+$/.test(c)){u.searchParams.set('mkcid','1');u.searchParams.set('mkrid','710-53481-19255-0');u.searchParams.set('siteid','3');u.searchParams.set('campid',c);u.searchParams.set('toolid','10001');u.searchParams.set('mkevt','1')}return u.toString()};
 const PAL=[['#ff7a3d','#7a1f0a'],['#4fb3ff','#0d3a6b'],['#5be38a','#0f4d2a'],['#ffd84a','#6b5200'],['#c08bff','#3d1a6b'],['#8a93a6','#1c2028'],['#e09a5a','#5a2e0f']];
 const face=id=>{let h=0;for(const ch of String(id))h=(h*31+ch.charCodeAt(0))>>>0;const p=PAL[h%PAL.length];return `--c:${p[0]};--c2:${p[1]}`};
 const safeUrl=u=>/^https:\/\/[a-z0-9]+\.supabase\.co\//.test(u||'')?u:'';
@@ -620,7 +629,7 @@ function msg(el,text,ok){el.textContent=text||'';el.className='msg'+(text?(ok?' 
 const remember=cs=>(cs||[]).forEach(c=>cardCache[c.id]=c);
 
 function go(v){for(const s of document.querySelectorAll('.view'))s.classList.toggle('on',s.id===v);for(const t of document.querySelectorAll('.tab'))t.setAttribute('aria-current',t.dataset.v===v);window.scrollTo(0,0);
- if(v==='vSwipe')loadDeck();if(v==='vSwaps')loadSwaps();if(v==='vCards')renderCards();if(v==='vWish')loadWish();if(v==='vSettings'){loadSettings();pushUI()}if(v==='vAdmin'){loadAdmin();loadAdminPlus()}if(v==='vPlus')loadPlus();if(v==='vProfile'&&!profileOverride)showProfile(user&&names[user.id]);profileOverride=false}
+ if(v==='vSwipe')loadDeck();setTimeout(fillAds,50);if(v==='vSwaps')loadSwaps();if(v==='vCards')renderCards();if(v==='vWish')loadWish();if(v==='vSettings'){loadSettings();pushUI()}if(v==='vAdmin'){loadAdmin();loadAdminPlus()}if(v==='vPlus')loadPlus();if(v==='vProfile'&&!profileOverride)showProfile(user&&names[user.id]);profileOverride=false}
 $('#tabs').addEventListener('click',e=>{const t=e.target.closest('.tab');if(!t)return;go(t.dataset.v)});
 
 // PHOTO VIEWER
@@ -697,7 +706,7 @@ async function showProfile(name){const box=$('#profBody');if(!name){box.innerHTM
   fb.onclick=async()=>{const on=!!fb.dataset.on;const {error}=on?await sb.from('follows').delete().eq('followee',p.user_id):await sb.from('follows').insert({followee:p.user_id});if(error)return toast('Could not do that');set(!on);toast(on?'Unfollowed':`Following @${p.username}. You'll see their new cards in 🔔.`)}}
  renderFan($('#profShow'),cards,mine?'Tap ★ on a card in My cards':'No showcase yet');
  sb.rpc('user_badges',{p_username:p.username}).then(({data:b})=>{if(!b)return;const got=BADGES.filter(x=>x.test(b));$('#profBio').textContent=b.bio||'';if(mine)$('#profBio').insertAdjacentHTML('beforeend',` <button class="link" id="bioEdit">${b.bio?'Edit':'Add a short bio'}</button>`);if($('#bioEdit'))$('#bioEdit').onclick=async()=>{const v=prompt('Your bio (up to 160 characters). Say what you collect!',b.bio||'');if(v===null)return;const {error}=await sb.rpc('set_bio',{p_bio:v.slice(0,160)});if(error)return toast('Could not save');toast('Bio saved');showProfile(p.username)};
-  $('#profBadges').innerHTML=got.length?got.map(x=>`<span class="badge2" title="${esc(x.why)}"><i>${x.ic}</i>${esc(x.name)}</span>`).join(''):(mine?'<p class="tiny">Complete swaps to earn badges like First swap and Perfect packer.</p>':'');
+  $('#profBadges').innerHTML=got.length?got.map(x=>`<span class="badge2" title="${esc(x.why)}"><i>${x.ic}</i>${esc(x.name)}</span>`).join(''):(mine?'':'');
   if(mine&&$('#profInvite')){const link=location.origin+location.pathname+'?ref='+encodeURIComponent(p.username);$('#profInvite').innerHTML=`<b>Invite friends</b><p class="sub">Share your link. When ${b.invited?'they finish':'a friend finishes'} their first swap, it counts towards your Recruiter badge (3 friends).</p><div class="invl"><input readonly value="${esc(link)}"><button class="sm p" id="invShare">Share</button></div><p class="tiny">${b.invited} joined with your link · ${b.referrals} completed a swap</p>`;
    $('#invShare').onclick=async()=>{try{if(navigator.share){await navigator.share({title:'Join me on BinderSwap',text:'Swap trading cards fairly with people near your price. Use my link:',url:link});return}}catch(e){if(e&&e.name==='AbortError')return}try{await navigator.clipboard.writeText(link);toast('Invite link copied')}catch(e){toast('Press and hold the link to copy it')}}}});
  sb.rpc('trader_tags',{p_user:p.user_id}).then(({data})=>{const lab=Object.fromEntries(TAGS);if(data&&data.length)$('#profTags').innerHTML=data.map(t=>`<span class="tagb on">${esc(lab[t.tag]||t.tag)} · ${t.n}</span>`).join('')});
@@ -720,7 +729,7 @@ const wishTerms=()=>wishes.map(w=>w.name.toLowerCase());
 const wished=c=>{if(wishes.some(w=>w.tcg_id&&w.tcg_id===c.tcg_id&&(!w.variant||!c.variant||w.variant===c.variant)))return 1;const n=String(c.name||'').toLowerCase();return wishTerms().some(t=>n.includes(t))?1:0};
 const likeEsc=t=>t.replace(/[\\%_]/g,m=>'\\'+m);
 async function loadWishes(){const {data}=await sb.from('wishlist').select('*').order('created_at',{ascending:false});wishes=data||[]}
-function renderWishes(){$('#wList').innerHTML=wishes.length?wishes.map(w=>`<span class="chip">${esc(w.name)}${w.tcg_id?' ✓':''}<button type="button" data-unwish="${w.id}" aria-label="Remove ${esc(w.name)}">✕</button></span>`).join(''):'<p class="none" style="padding:6px 0">Nothing on your wishlist yet.</p>'}
+function renderWishes(){$('#wList').innerHTML=wishes.length?wishes.map(w=>`<span class="chip"><button class="lnk" data-wtgt="${w.id}" style="text-decoration:none;font-weight:600;color:var(--ink)">${esc(w.name)}${w.tcg_id?' ✓':''}${w.max_price?` · ≤${money(w.max_price)}`:''}</button><a class="lnk" href="${esc(ebayUrl(w.name+' pokemon card'))}" target="_blank" rel="noopener sponsored" style="font-size:12px">eBay</a><button type="button" data-unwish="${w.id}" aria-label="Remove ${esc(w.name)}">✕</button></span>`).join(''):'<p class="none" style="padding:6px 0">Nothing on your wishlist yet.</p>'}
 async function findWishHits(){if(!user||!wishes.length)return[];const res=await Promise.all(wishes.map(w=>sb.from('cards').select('*').ilike('name',`%${likeEsc(w.name)}%`).eq('status','active').neq('owner',user.id).order('created_at',{ascending:false}).limit(20)));
  const seen=new Set(),out=[];res.forEach(r=>(r.data||[]).forEach(c=>{if(!seen.has(c.id)){seen.add(c.id);out.push(c)}}));return out.sort((a,b)=>new Date(b.created_at)-new Date(a.created_at))}
 const wishSeen=()=>Number(store.get('sp.wishSeen')||0);
@@ -732,13 +741,13 @@ async function checkWishHits(){if(!user)return;wishHits=await findWishHits();con
 async function loadWish(){renderWishes();$('#wHits').innerHTML=wishes.length?'<p class="none">Searching the pools…</p>':'<p class="none">Add a card above and matches will show here.</p>';if(!wishes.length)return;
  wishHits=await findWishHits();remember(wishHits);await namesFor(wishHits.map(c=>c.owner));const seenAt=wishSeen();
  $('#wHits').innerHTML=wishHits.length?wishHits.map(c=>{const mineInTier=myCards.find(x=>x.status==='active'&&x.tier===c.tier);
-  return `<div class="row">${mini(c)}<div class="t"><b>${esc(c.name)}${new Date(c.created_at).getTime()>seenAt?'<span class="newb">New</span>':''}</b><small>${money(c.value)} · ${esc(c.condition)} · ${tLabel(c.tier)} pool · ${ulink(c.owner)}</small></div>${mineInTier?`<button class="sm p" data-wantit="${c.id}">Want it</button>`:`<button class="sm" data-offer="${c.id}">Offer cards</button>`}</div>`}).join(''):'<p class="none">No matches yet. We\'ll let you know when one appears.</p>';
+  return `<div class="row">${mini(c)}<div class="t"><b>${esc(c.name)}${new Date(c.created_at).getTime()>seenAt?'<span class="newb">New</span>':''}</b><small>${money(c.value)} · ${esc(c.condition)} · ${tLabel(c.tier)} pool · ${ulink(c.owner)}</small></div>${mineInTier?`<button class="sm p" data-wantit="${c.id}">Want it</button>`:`<button class="sm" data-offer="${c.id}">Offer cards</button>`}</div>`}).join(''):'<p class="none">No matches yet. We\'ll let you know.</p>';
  store.set('sp.wishSeen',String(Date.now()));$('#wBadge').style.display='none'}
 $('#wAdd').addEventListener('click',addWish);$('#wName').addEventListener('keydown',e=>{if(e.key==='Enter')addWish()});
 async function addWish(){const name=$('#wName').value.trim().replace(/\s+/g,' ');if(name.length<2)return toast('Type at least 2 letters');if(wishes.length>=50)return toast('Your wishlist is full (50 cards)');
  if(wishes.some(w=>w.name.toLowerCase()===name.toLowerCase()))return toast('Already on your wishlist');
  const {data,error}=await sb.from('wishlist').insert({name}).select().single();if(error)return toast('Could not add: '+error.message);wishes.unshift(data);$('#wName').value='';loadWish()}
-$('#vWish').addEventListener('click',async e=>{const u=e.target.dataset.unwish,w=e.target.dataset.wantit;if(e.target.dataset.offer){openOffer(cardCache[e.target.dataset.offer]);return}
+$('#vWish').addEventListener('click',async e=>{if(e.target.closest('[data-wtgt]')){openTarget(wishes.find(w=>w.id===e.target.closest('[data-wtgt]').dataset.wtgt));return}const u=e.target.dataset.unwish,w=e.target.dataset.wantit;if(e.target.dataset.offer){openOffer(cardCache[e.target.dataset.offer]);return}
  if(u){const {error}=await sb.from('wishlist').delete().eq('id',u);if(error)return toast('Could not remove it');wishes=wishes.filter(x=>x.id!==u);loadWish()}
  if(w){const c=cardCache[w];const mineC=(active&&active.status==='active'&&active.tier===c.tier)?active:myCards.find(x=>x.status==='active'&&x.tier===c.tier);if(!mineC)return toast('Add a card in the same price pool first');
   e.target.disabled=true;const {error}=await sb.from('swipes').insert({my_card:mineC.id,target_card:c.id,liked:true});
@@ -804,8 +813,8 @@ async function priceReport(id,name){const d=await tcgFull(id);const pr=d&&d.pric
  pts.sort((a,b)=>a-b);const mid=pts.length?pts[Math.floor(pts.length/2)]:null,sug=mid!=null?Math.max(0.5,Math.round(mid*2)/2):null;
  const q=encodeURIComponent(String(name||(d&&d.name)||'').replace(/\s+/g,' ').trim()+' pokemon card');
  return `<div class="pcheck"><b>Price check</b>${rows.length?`<table>${rows.map(r=>`<tr><th>${esc(r[0])}</th><td>${esc(r[1])}</td><td>${r[2]}</td></tr>`).join('')}</table>`:'<p class="sub">No market prices found for this card yet.</p>'}
-  <a class="sm" href="https://www.ebay.co.uk/sch/i.html?_nkw=${q}&LH_Sold=1&LH_Complete=1&_sop=13" target="_blank" rel="noopener">See recent eBay sold prices</a>
-  ${sug!=null?`<p class="sub">Suggested value: <b>${money(sug)}</b> (middle of the prices above). Check eBay sold prices for UK condition-matched sales too.</p>`:''}<p class="tiny">Prices are for near mint copies, converted to ${cur.code==='GBP'?'pounds':cur.code}. They change daily.</p></div>`+(sug!=null?`<!--sug:${sug}-->`:'')}
+  <a class="sm" href="${esc(ebayUrl(decodeURIComponent(q),true))}" target="_blank" rel="noopener">See recent eBay sold prices</a>
+  ${sug!=null?`<p class="sub">Suggested value: <b>${money(sug)}</b> (middle of the prices above). Check eBay sold prices for UK condition-matched sales too.</p>`:''}<p class="tiny">Near mint prices.</p></div>`+(sug!=null?`<!--sug:${sug}-->`:'')}
 const VARS={normal:'Normal',holo:'Holo',reverse:'Reverse holo',first:'1st edition'};
 const TPK={normal:['normal','unlimited','unlimitedNormal'],holo:['holofoil','holo','unlimitedHolofoil'],reverse:['reverseHolofoil','reverse-holofoil','reverse'],first:['1stEditionHolofoil','1stEditionNormal','1st-edition-holofoil','1st-edition-normal','1stEdition']};
 function pickPrice(d,variant,eur,usd){const pr=(d&&d.pricing)||{},cm=pr.cardmarket||{},tp=pr.tcgplayer||{};const g=(v,r)=>v&&r?Math.round(v*r*100)/100:null;
@@ -817,7 +826,7 @@ function pickPrice(d,variant,eur,usd){const pr=(d&&d.pricing)||{},cm=pr.cardmark
 async function marketPrice(id,variant){if(!id)return null;const k=id+'|'+(variant||'');if(k in priceCache)return priceCache[k];
  priceCache[k]=(async()=>{try{const [d,eur,usd]=await Promise.all([tcgFull(id),fx('EUR'),fx('USD')]);return pickPrice(d,variant,eur,usd)}catch(e){return null}})();return priceCache[k]}
 const priceText=p=>p?(p.gbp!=null?`Market ≈ ${money(p.gbp)}`:p.eur!=null?`Market ≈ €${p.eur.toFixed(2)}`:`Market ≈ $${p.usd.toFixed(2)}`):'';
-async function priceInto(el,c){el.textContent='';$('#vCheck').innerHTML='';if(!c)return;if(!c.tcg_id){el.innerHTML=`<button class="sm" id="vEbay">Check eBay sold prices</button>`;$('#vEbay').onclick=()=>open(`https://www.ebay.co.uk/sch/i.html?_nkw=${encodeURIComponent(c.name+' pokemon card')}&LH_Sold=1&LH_Complete=1&_sop=13`,'_blank','noopener');return}const p=await marketPrice(c.tcg_id,c.variant);if(vCard!==c)return;el.innerHTML=`${p?`<small>${esc(priceText(p))} on ${p.src}${c.variant?' ('+VARS[c.variant]+')':''}</small> `:''}<button class="sm" id="vPc">Price check</button>`;$('#vPc').onclick=async()=>{$('#vPc').disabled=true;$('#vCheck').innerHTML=await priceReport(c.tcg_id,c.name)}}
+async function priceInto(el,c){el.textContent='';$('#vCheck').innerHTML='';if(!c)return;if(!c.tcg_id){el.innerHTML=`<button class="sm" id="vEbay">Check eBay sold prices</button>`;$('#vEbay').onclick=()=>open(ebayUrl(c.name+' pokemon card',true),'_blank','noopener');return}const p=await marketPrice(c.tcg_id,c.variant);if(vCard!==c)return;el.innerHTML=`${p?`<small>${esc(priceText(p))} on ${p.src}${c.variant?' ('+VARS[c.variant]+')':''}</small> `:''}<button class="sm" id="vPc">Price check</button>`;$('#vPc').onclick=async()=>{$('#vPc').disabled=true;$('#vCheck').innerHTML=await priceReport(c.tcg_id,c.name)+await historyHTML(c.tcg_id,c.variant)};if(p&&p.gbp)recordPrice(c.tcg_id,c.variant,p.gbp)}
 async function fillMktBadges(){for(const b of document.querySelectorAll('.mktb[data-mkt]')){const p=await marketPrice(b.dataset.mkt,b.dataset.var||null);if(!p)continue;const v=Number(b.dataset.val);
  let t=priceText(p);if(p.gbp!=null&&p.gbp>0){const r=v/p.gbp;if(r<0.8)t+=' · good deal';else if(r>1.35)t+=' · priced high'}b.textContent=t}}
 async function showMarketHint(id){const html=await priceReport(id,$('#cName').value);if(chosenTcg!==id)return;const box=$('#scan');const m=html.match(/<!--sug:([\d.]+)-->/);
@@ -838,7 +847,7 @@ function renderOffers(inn,out){const row=(o,incoming)=>{const t=cardCache[o.targ
    <div class="minis">${cs.map(mini).join('')}<span>⇄</span>${mini(t)}</div>
    <small style="color:var(--soft)">${cs.map(c=>esc(c.name)).join(' + ')} · worth ${money(total)} together · their card ${money(t.value)}</small>
    <div class="btns" style="margin-top:8px">${incoming?`<button class="sm p" data-offa="accept" data-o="${o.id}">Accept</button><button class="sm" data-offa="decline" data-o="${o.id}">Decline</button>`:`<button class="sm" data-offa="withdraw" data-o="${o.id}">Withdraw</button>`}</div></div>`};
- $('#offerBox').innerHTML=(inn.length||out.length)?`<h2 class="sec">Offers</h2><p class="sub">Multi-card offers across pools. Accepting starts a normal swap: you both inspect photos and approve.</p>${inn.map(o=>row(o,true)).join('')}${out.map(o=>row(o,false)).join('')}`:''}
+ $('#offerBox').innerHTML=(inn.length||out.length)?`<h2 class="sec">Offers</h2>${inn.map(o=>row(o,true)).join('')}${out.map(o=>row(o,false)).join('')}`:''}
 $('#vSwaps').addEventListener('input',e=>{const id=e.target.dataset.trk;if(!id)return;const c=courier(e.target.value),el=$('#trk-'+id);if(el)el.textContent=c?`Looks like a ${c[0]} tracking number ✓`:e.target.value.replace(/\s/g,'').length>=8?'We don\'t recognise this format. Double-check it.':'Use tracked postage. We check the number looks real.'});
 $('#vSwaps').addEventListener('click',async e=>{const a=e.target.dataset.offa;if(!a)return;e.stopPropagation();
  if(a==='decline'||a==='withdraw'){if(e.target.dataset.sure!=='1'){e.target.dataset.sure='1';e.target.textContent='Tap again';return}}
@@ -906,22 +915,22 @@ $('#sAdmin').addEventListener('click',()=>go('vAdmin'));
 // BINDERSWAP PLUS
 let plan={live:false,plus:false};const plusSet=new Set();
 const boosted=c=>c&&c.boosted_until&&new Date(c.boosted_until)>new Date()?1:0;
-async function loadPlan(){if(!user)return;const {data}=await sb.rpc('my_plan');if(data)plan=data}
+async function loadPlan(){if(!user)return;const {data}=await sb.rpc('my_plan');if(data)plan=data;initAds()}
 async function plusFor(ids){const need=[...new Set(ids)].filter(Boolean);if(!need.length)return;const {data}=await sb.rpc('plus_badges',{p_ids:need});(data||[]).forEach(x=>plusSet.add(typeof x==='string'?x:x.plus_badges||x))}
-async function loadPlus(){await loadPlan();const box=$('#plusBox');const price=esc(plan.price||'£2.99 a month');
+async function loadPlus(){await loadPlan();const box=$('#plusBox');const price=esc(plan.price||'£3.49 a month');
  if(plan.plus){const until=plan.plus_until?new Date(plan.plus_until).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}):'';
   const nb=plan.next_boost&&new Date(plan.next_boost)>new Date()?new Date(plan.next_boost).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'}):null;
   box.innerHTML=`<div class="pcard"><b>You're a Plus member</b>${until?`<p class="sub">Until ${until}</p>`:''}<p class="sub">${nb?`Your next free boost is ready ${nb}.`:'Your weekly boost is ready. Tap Boost on a card in My cards.'}</p></div>`;return}
  if(!plan.live){box.innerHTML=`<div class="pcard"><b>Coming soon</b><p class="sub">Plus will be ${price}. Join the waitlist and we'll let you know when it launches.</p>${plan.on_waitlist?'<p><strong>You\'re on the waitlist ✓</strong></p><button class="sm" id="plusLeave">Leave waitlist</button>':'<button class="go" id="plusJoin">Join the waitlist</button>'}</div>`}
  else{const link=typeof plan.link==='string'&&/^https:\/\//.test(plan.link)?plan.link:'';
-  box.innerHTML=`<div class="pcard"><b>${price}</b><p class="sub">Cancel any time.</p>${link?`<a class="go" style="display:grid;place-items:center;text-decoration:none" href="${esc(link)}" target="_blank" rel="noopener">Get Plus</a><p class="sub" style="margin-top:8px">Use the same email as your BinderSwap account. Plus is switched on after payment.</p>`:'<p class="sub">Payments open soon.</p>'}</div>`}
+  box.innerHTML=`<div class="pcard"><b>${price}</b><p class="sub">Cancel any time.</p>${link?`<a class="go" style="display:grid;place-items:center;text-decoration:none" href="${esc(link)}" target="_blank" rel="noopener">Get Plus</a><p class="sub" style="margin-top:8px">Use your BinderSwap email.</p>`:'<p class="sub">Payments open soon.</p>'}</div>`}
  if($('#plusJoin'))$('#plusJoin').onclick=async()=>{const {error}=await sb.from('plus_waitlist').insert({});if(error&&!/duplicate/i.test(error.message))return toast('Could not join: '+error.message);toast("You're on the Plus waitlist");loadPlus()};
  if($('#plusLeave'))$('#plusLeave').onclick=async()=>{await sb.from('plus_waitlist').delete().eq('user_id',user.id);loadPlus()}}
 $('#sPlus').addEventListener('click',()=>go('vPlus'));
 async function loadAdminPlus(cmd,val,days){const {data,error}=await sb.rpc('admin_plus',{p_action:cmd||'status',p_value:val||null,p_days:days||30});
  if(error){toast(error.message);return}const live=data.live===true;
  $('#aPlusStat').textContent=`Plus is ${live?'ON':'OFF'} · ${data.members} member${data.members===1?'':'s'} · ${data.waitlist} on the waitlist${data.link?' · payment link set':' · no payment link yet'}`;
- if(typeof data.link==='string'&&document.activeElement!==$('#aLink'))$('#aLink').value=data.link;if(cmd)toast('Saved')}
+ if(typeof data.link==='string'&&document.activeElement!==$('#aLink'))$('#aLink').value=data.link;$('#aPrice').value=typeof data.price==='string'?data.price:'';$('#aEbay').value=data.ebay||'';$('#aAdC').value=data.ads_client||'';$('#aAdS').value=data.ads_slot||'';if(cmd)toast('Saved')}
 $('#aPlusOn').addEventListener('click',e=>{if(e.target.dataset.sure!=='1'){e.target.dataset.sure='1';e.target.textContent='Tap again to switch on';return}e.target.dataset.sure='';e.target.textContent='Switch Plus on';loadAdminPlus('live','on')});
 $('#aPlusOff').addEventListener('click',()=>loadAdminPlus('live','off'));
 $('#aLinkSave').addEventListener('click',()=>loadAdminPlus('link',$('#aLink').value.trim()));
@@ -962,7 +971,7 @@ async function setStatus(c,to){const {error}=await sb.rpc('set_card_status',{p_c
 function renderShowcase(){const by={};myCards.forEach(c=>{if(c.showcase)by[c.showcase]=c});
  $('#showcase').innerHTML=[1,2,3].map(n=>{const c=by[n],u=c&&safeUrl(c.photo_url);
   return c?`<button class="sc s${n}" data-view="${c.id}" aria-label="Showcase card ${n}: ${esc(c.name)}">${u?`<img src="${esc(u)}" alt="">`:`<span>${esc(c.name)}</span>`}<span class="fo"></span><span class="num">${n}</span></button>`
-   :`<div class="sc s${n} vacant">${n===2?'Your best card goes here. Tap ★ below':'Tap ★ on a card'}</div>`}).join('')}
+   :`<div class="sc s${n} vacant">${n===2?'★ Your top card':'★'}</div>`}).join('')}
 $('#cardList').addEventListener('click',async e=>{if(e.target.dataset.photo){openPhotos(myCards.find(x=>x.id===e.target.dataset.photo));return}if(e.target.dataset.var){openVar(myCards.find(x=>x.id===e.target.dataset.var));return}if(e.target.dataset.cost){openCost(myCards.find(x=>x.id===e.target.dataset.cost));return}if(e.target.dataset.grade){openGrade(myCards.find(x=>x.id===e.target.dataset.grade));return}if(e.target.id==='csvBtn'){const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const lab={active:'Up for swap',locked:'In a swap',collection:'Collection',paused:'Paused'};const rows=[['Name','Set','Rarity','Condition','Value (GBP)','Market now (GBP)','Paid (GBP)','AI grade','Where','Added'],...myCards.map(c=>[c.name,c.set_name,c.rarity,c.condition,Number(c.value).toFixed(2),c._now!=null?Number(c._now).toFixed(2):'',costs[c.id]!=null?costs[c.id].toFixed(2):'',c.grade&&c.grade.overall!=null?c.grade.overall:'',lab[c.status]||c.status,new Date(c.created_at).toLocaleDateString('en-GB')])];const blob=new Blob([rows.map(r=>r.map(q).join(',')).join('\n')],{type:'text/csv'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='binderswap-cards.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);return}const u=e.target.dataset.use,d=e.target.dataset.del,st=e.target.dataset.star;
  if(e.target.dataset.move){openMove(myCards.find(x=>x.id===e.target.dataset.move));return}
  if(d&&myCards.find(x=>x.id===d&&x.status!=='active')){if(await setStatus(myCards.find(x=>x.id===d),'removed'))toast('Card removed');return}
@@ -1064,7 +1073,7 @@ async function setVarOpts(id){const sel=$('#cVar');const d=await tcgFull(id);if(
  sel.value=hint&&has.reverse?'reverse':avail.length===1?avail[0]:(sel.value&&has[sel.value]?sel.value:'')}
 async function aiScan(blob){try{const bm=await createImageBitmap(blob);const k=Math.min(1,1600/Math.max(bm.width,bm.height));const c=document.createElement('canvas');c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);
  const image=c.toDataURL('image/jpeg',.88).split(',')[1];const {data,error}=await sb.functions.invoke('scan-card',{body:{image,mime:'image/jpeg'}});
- if(error){let msg=null;try{const j=await error.context.json();msg=j&&j.message}catch(e){}return{fail:true,msg}}return data&&data.ok?data.card:{fail:true}}catch(e){return{fail:true}}}
+ if(error){let msg=null,code=null;try{const j=await error.context.json();msg=j&&j.message;code=j&&j.error}catch(e){}if(code==='limit')msg=plan.plus?"You've used today's 60 scans. Type the card name, or try again tomorrow.":"You've used today's 10 free scans. Type the card name, or get 60 a day with Plus.";return{fail:true,msg}}return data&&data.ok?data.card:{fail:true}}catch(e){return{fail:true}}}
 async function scanCard(blob){const id=++scanId,box=$('#scan');box.hidden=false;box.innerHTML='<span class="spin"></span>Reading your card… (the first time can take a few seconds)';
  try{const setsReady=tcgSets();
   box.innerHTML='<span class="spin"></span>Scanning your card with AI…';const ai=await aiScan(blob);if(id!==scanId)return;
@@ -1090,7 +1099,7 @@ async function scanCard(blob){const id=++scanId,box=$('#scan');box.hidden=false;
   if(id!==scanId)return;
   const seen=new Set();const aiSet=window._ai&&window._ai.set_name?window._ai.set_name.toLowerCase():'';const opts=details.filter(d=>d&&!seen.has(d.id)&&seen.add(d.id)).map(d=>({d,s:nameSim(nameText,d.name)+(num&&String(parseInt(d.localId,10))===String(parseInt(num[1],10))?.5:0)+(aiSet&&d.set&&d.set.name&&d.set.name.toLowerCase()===aiSet?.4:0)})).sort((x,y)=>y.s-x.s);
   if(!opts.length&&window._ai){const a=window._ai;$('#cName').value=`${a.name}${a.number?' '+a.number+(a.set_total?'/'+a.set_total:''):''}`.slice(0,60);$('#cSet').value=(a.set_name||'').slice(0,60);$('#cRarity').value=(a.rarity||'').slice(0,40);chosenTcg=null;checkAdd();
-   box.innerHTML=`<b>Read it: ${esc($('#cName').value)}</b>${a.language&&!/english/i.test(a.language)?esc(a.language)+' card. ':''}We couldn't find it in the price database, so check the details below and look up eBay sold prices for the value. <a class="sm" style="display:inline-grid;place-items:center;text-decoration:none;margin-top:8px" target="_blank" rel="noopener" href="https://www.ebay.co.uk/sch/i.html?_nkw=${encodeURIComponent($('#cName').value+' pokemon card')}&LH_Sold=1&LH_Complete=1&_sop=13">eBay sold prices</a>`;return}
+   box.innerHTML=ebayUrl($('#cName').value+' pokemon card',true);return}
   if(!opts.length){box.innerHTML='<b>Couldn\'t recognise this card</b>Make sure the card fills the frame and the number in the bottom corner (like 114/189) is sharp. You can also type the name below. Non-English cards aren\'t supported yet.';return}
   const best=opts[0],sure=opts.length===1||(best.s>=.9&&best.s-opts[1].s>=.25)||(window._ai&&best.s>=1.3&&best.s-opts[1].s>=.3);
   const show=d=>`${esc(d.name)} ${esc(d.localId)}${d.set&&d.set.cardCount?'/'+esc(d.set.cardCount.official):''}`;
@@ -1214,10 +1223,10 @@ async function swapHTML(m){const me=m.side,them=me==='a'?'b':'a',who='@'+esc(nam
  const n=stepCount(m,me,them);let pill,body='';
  if(m.status==='matched'){pill=myOk?'<span class="pill">Waiting</span>':'<span class="pill y">Your turn</span>';
   body=myOk?`<p class="note">You approved. Waiting for ${who} to inspect your card and approve.</p><div class="btns"><button class="sm" data-view="${m.theirs.id}">See their photos</button><button class="sm" data-act="cancel" data-m="${m.id}">Cancel</button></div>`
-   :`<p class="note">Check their photos carefully: condition, edges, and that it's the right card. ${theirOk?who+' has already approved.':''}</p><div class="btns"><button class="sm" data-view="${m.theirs.id}">See their photos</button><button class="sm p" data-act="approve" data-m="${m.id}">Looks good, approve</button><button class="sm" data-act="cancel" data-m="${m.id}">Cancel</button></div>`}
+   :`<p class="note">Check their photos closely.${theirOk?' '+who+' has approved.':''}</p><div class="btns"><button class="sm" data-view="${m.theirs.id}">See their photos</button><button class="sm p" data-act="approve" data-m="${m.id}">Looks good, approve</button><button class="sm" data-act="cancel" data-m="${m.id}">Cancel</button></div>`}
  else if(m.status==='disputed'){const {data:ad}=await sb.rpc('partner_address',{p_match:m.id});const a=ad&&ad[0];
   pill='<span class="pill" style="background:var(--bad);color:#fff">Under review</span>';
-  body=(m.auto_note?`<p class="safe">${esc(m.auto_note)}</p>`:'')+`<p class="note">A problem has been reported on this swap, so it's paused while we look at both sides. We'll be in touch by email. Please keep your postage receipt and any photos.</p>`
+  body=(m.auto_note?`<p class="safe">${esc(m.auto_note)}</p>`:'')+`<p class="note">Paused: a problem was reported. We'll email you. Keep your receipt and photos.</p>`
    +(myTr?`<p class="note">Your tracking: <b>${esc(myTr)}</b></p>`:'')+(theirTr?`<p class="note">Their tracking: <b>${esc(theirTr)}</b></p>`:'')
    +(a?`<div class="addr"><b>Their address, in case a card needs returning</b>${esc(a.full_name)}\n${esc(a.line1)}${a.line2?'\n'+esc(a.line2):''}\n${esc(a.city)}\n${esc(a.postcode)}</div>`:'')
    +`<div class="btns"><button class="sm" data-view="${m.theirs.id}">See their photos</button><button class="sm" data-report="${m.id}">Add more details</button></div>`}
@@ -1226,7 +1235,7 @@ async function swapHTML(m){const me=m.side,them=me==='a'?'b':'a',who='@'+esc(nam
   const d=deadline(m);
   body=(!myTr&&!mustWait(m,me,them)?`<p class="due${d.late?' late':''}">${d.late?`Overdue: this should have been posted by ${d.label}. Post it today, or cancel if you can't.`:`Post by ${d.label} · ${d.left} day${d.left===1?'':'s'} left`}</p>`:'')+(a?`<div class="addr"><b>Post your ${esc(m.mine.name)} to</b>${esc(a.full_name)}\n${esc(a.line1)}${a.line2?'\n'+esc(a.line2):''}\n${esc(a.city)}\n${esc(a.postcode)}</div><div class="btns"><button class="sm" data-copy="${esc([a.full_name,a.line1,a.line2,a.city,a.postcode].filter(Boolean).join('\n'))}">Copy address</button><button class="sm" data-pack="1">How to pack it</button><button class="sm" data-label="${m.id}">🖨️ Print label</button></div>${myTr?'':`<p class="tip">${postTip(m.mine.value)}</p>`}`:'<p class="note">Address not available.</p>')
    +orderNote(m,me,them,who,myTr,theirTr)
-   +(myTr?`<p class="note">You posted it. Tracking: ${trackLink(myTr)}</p>`:mustWait(m,me,them)?'':`<div class="postbox"><p class="pstep"><b>1.</b> Photo of your sealed parcel or postage receipt</p>${m[me+'_proof']?`<div class="proofok"><img src="${esc(m[me+'_proof'])}" alt="Your proof photo"><span>Proof added ✓</span><button class="link" data-proof="${m.id}">Change</button></div>`:`<button class="sm" data-proof="${m.id}">📷 Add photo</button>`}<p class="pstep"><b>2.</b> Tracking number</p><div class="track"><input id="tr-${m.id}" maxlength="40" placeholder="e.g. AB123456789GB" autocomplete="off" data-trk="${m.id}"><button class="sm p" data-act="posted" data-m="${m.id}">I've posted it</button></div><p class="tiny" id="trk-${m.id}">Use tracked postage. We check the number looks real.</p></div>`)
+   +(myTr?`<p class="note">You posted it. Tracking: ${trackLink(myTr)}</p>`:mustWait(m,me,them)?'':`<div class="postbox"><p class="pstep"><b>1.</b> Photo of your sealed parcel or postage receipt</p>${m[me+'_proof']?`<div class="proofok"><img src="${esc(m[me+'_proof'])}" alt="Your proof photo"><span>Proof added ✓</span><button class="link" data-proof="${m.id}">Change</button></div>`:`<button class="sm" data-proof="${m.id}">📷 Add photo</button>`}<p class="pstep"><b>2.</b> Tracking number</p><div class="track"><input id="tr-${m.id}" maxlength="40" placeholder="e.g. AB123456789GB" autocomplete="off" data-trk="${m.id}"><button class="sm p" data-act="posted" data-m="${m.id}">I've posted it</button></div><p class="tiny" id="trk-${m.id}"></p></div>`)
    +(theirTr&&m[them+'_proof']?`<p class="note"><button class="link" data-seeproof="${esc(m[them+'_proof'])}">See ${who}'s proof of postage</button></p>`:'')
    +(theirTr?`<p class="note">${who} posted yours. Tracking: ${trackLink(theirTr)}</p>${myRec?'<p class="note">You confirmed it arrived. Waiting for them to confirm.</p>':`<div class="btns"><button class="sm p" data-act="received" data-m="${m.id}">I've received their card</button></div>`}`:`<p class="note">${d.late?`${who} is late posting your card (it was due ${d.label}). If you don't hear back, report it below.`:`Waiting for ${who} to post your new card. They have until ${d.label}.`}</p>`)
    +`<div class="btns" style="margin-top:8px">${m.status==='locked'&&!myTr?`<button class="sm" data-act="cancel" data-m="${m.id}">Cancel swap</button>`:''}${myRec?'':`<button class="sm" data-report="${m.id}">Report a problem</button>`}</div>`}
@@ -1367,10 +1376,10 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&user)refr
 let costs={},valHist=[],colBusy=0;
 async function loadCosts(){const {data}=await sb.from('card_costs').select('card_id,paid');costs={};(data||[]).forEach(r=>costs[r.card_id]=Number(r.paid))}
 const ownedCards=()=>myCards.filter(c=>['active','locked','collection','paused'].includes(c.status));
-async function nowValue(c){if(c.tcg_id){const m=await marketPrice(c.tcg_id,c.variant);if(m&&m.gbp)return{v:m.gbp,live:true}}return{v:Number(c.value||0),live:false}}
+async function nowValue(c){if(c.tcg_id){const m=await marketPrice(c.tcg_id,c.variant);if(m&&m.gbp){recordPrice(c.tcg_id,c.variant,m.gbp);}if(m&&m.gbp)return{v:m.gbp,live:true}}return{v:Number(c.value||0),live:false}}
 const signed=v=>(v>=0?'+':'−')+money(Math.abs(v));
 const pct=(a,b)=>b>0?` (${a>=0?'+':'−'}${Math.abs(a/b*100).toFixed(a/b*100>=10||a/b*100<=-10?0:1)}%)`:'';
-function chartSVG(pts){if(pts.length<2)return '<p class="tiny">Your value chart starts today. Come back tomorrow to see it move.</p>';
+function chartSVG(pts){if(pts.length<2)return '<p class="tiny">Your chart starts today.</p>';
  const W=320,H=110,P=6,ys=pts.map(p=>p.v),lo=Math.min(...ys),hi=Math.max(...ys),span=hi-lo||1,t0=pts[0].t,tn=pts[pts.length-1].t,ts=tn-t0||1;
  const xy=pts.map(p=>[P+(p.t-t0)/ts*(W-2*P),H-P-(p.v-lo)/span*(H-2*P)]);const line=xy.map((q,i)=>(i?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1)).join('');
  const up=ys[ys.length-1]>=ys[0],col=up?'var(--ok)':'var(--bad)';
@@ -1393,10 +1402,10 @@ async function renderCollection(){const box=$('#colBox');if(!box||!user)return;c
  box.innerHTML=`<div class="colv"><div class="colhd"><div><small>Collection value</small><b>${money(total)}</b>${pts.length>1?`<span class="${chg>=0?'gain':'loss'}">${signed(chg)}${pct(chg,first)} in ${colRange===7?'7 days':colRange===30?'30 days':'a year'}</span>`:''}</div><div class="mseg rng">${[7,30,365].map(n=>`<button data-rng="${n}" aria-selected="${colRange===n}">${n===365?'1Y':n+'D'}</button>`).join('')}</div></div>
  ${chartSVG(pts)}
  <div class="colstats"><div><small>Cards</small><b>${list.length}</b></div><div><small>Live prices</small><b>${live}/${list.length}</b></div><div><small>Profit / loss</small><b class="${pl==null?'':pl>=0?'gain':'loss'}">${pl==null?'–':signed(pl)}</b></div></div>
- ${pl==null?'<p class="tiny">Tap <b>Paid</b> on a card below to add what you paid and track your profit and loss.</p>':`<p class="tiny">Based on ${Object.keys(costs).filter(k=>list.some(c=>c.id===k)).length} card${Object.keys(costs).length===1?'':'s'} with a price paid (${money(paidTot)} spent, worth ${money(paidNow)} now)${pct(pl,paidTot)}.</p>`}
+ ${pl==null?'':`<p class="tiny">${money(paidTot)} spent · worth ${money(paidNow)} now${pct(pl,paidTot)}</p>`}
  ${movers.length?`<div class="movers">${movers.map(m=>`<span>${esc(m.c.name)} <b class="${m.d>=0?'gain':'loss'}">${signed(m.d)}</b></span>`).join('')}</div>`:''}
  <div class="btns"><button class="sm p" id="setsBtn">Set tracker</button></div>
- <p class="tiny">Uses live Cardmarket or TCGplayer prices where we know the exact card, otherwise the value you entered. Prices change daily.</p></div>`;renderCards(true)}
+ </div>`;renderCards(true)}
 document.addEventListener('click',e=>{const r=e.target.closest('[data-rng]');if(r){colRange=+r.dataset.rng;renderCollection()}});
 
 // Profit and loss: what you paid
@@ -1411,14 +1420,14 @@ $('#costClear').addEventListener('click',async()=>{const {error}=await sb.from('
 // AI grading insights
 const gradeLabel=g=>g&&g.overall!=null?`AI ${Number(g.overall).toFixed(g.overall%1?1:0)}`:'';
 function gradeHTML(g){if(!g)return '';const row=(l,v)=>v!=null&&v!==''?`<tr><th>${l}</th><td>${esc(String(v))}</td></tr>`:'';
- return `<div class="gbox"><div class="gbig"><b>${Number(g.overall).toFixed(g.overall%1?1:0)}</b><small>out of 10</small></div><table>${row('Centering',[g.centering_lr&&'L/R '+g.centering_lr,g.centering_tb&&'T/B '+g.centering_tb].filter(Boolean).join(' · '))}${row('Corners',g.corners)}${row('Edges',g.edges)}${row('Surface',g.surface)}${row('Suggested condition',g.condition)}${row('Confidence',g.confidence)}</table>${(g.notes||[]).length?`<ul>${g.notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul>`:''}<p class="tiny">An AI estimate from the listing photos${g.back?'':' (front only, no back photo)'}, not an official grade from PSA, CGC or similar. ${g.at?'Checked '+new Date(g.at).toLocaleDateString('en-GB'):''}</p></div>`}
+ return `<div class="gbox"><div class="gbig"><b>${Number(g.overall).toFixed(g.overall%1?1:0)}</b><small>out of 10</small></div><table>${row('Centering',[g.centering_lr&&'L/R '+g.centering_lr,g.centering_tb&&'T/B '+g.centering_tb].filter(Boolean).join(' · '))}${row('Corners',g.corners)}${row('Edges',g.edges)}${row('Surface',g.surface)}${row('Suggested condition',g.condition)}${row('Confidence',g.confidence)}</table>${(g.notes||[]).length?`<ul>${g.notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul>`:''}<p class="tiny">AI estimate, not an official grade.${g.back?'':' Front photo only.'}</p></div>`}
 let gradeCard=null;
-function openGrade(c){gradeCard=c;$('#gradeGo').hidden=false;$('#gradeTitle').textContent=c.name;$('#gradeBody').innerHTML=c.grade?gradeHTML(c.grade):`<p class="sub">We'll look at this card's photos and estimate its centering, corners, edges and surface, like a grading company would. ${c.back_url?'':'<b>Add a back photo for a better result.</b>'}</p><p class="tiny">Uses one of your daily scans. The result shows on your listing so traders can see it.</p>`;
+function openGrade(c){gradeCard=c;$('#gradeGo').hidden=false;$('#gradeTitle').textContent=c.name;$('#gradeBody').innerHTML=c.grade?gradeHTML(c.grade):`<p class="sub">Checks centering, corners, edges and surface from your photos.${c.back_url?'':' Add a back photo for a better result.'}</p>`;
  $('#gradeGo').textContent=c.grade?'Check again':'Get AI grade';$('#gradeGo').disabled=c.status==='locked';$('#gradeModal').style.display='grid'}
 $('#gradeX').addEventListener('click',()=>$('#gradeModal').style.display='none');
 $('#gradeGo').addEventListener('click',async()=>{const c=gradeCard,b=$('#gradeGo');b.disabled=true;$('#gradeBody').innerHTML='<p class="sub"><span class="spin"></span> Looking closely at the corners, edges and surface…</p>';
  const {data,error}=await sb.functions.invoke('grade-card',{body:{card:c.id}});b.disabled=false;
- if(error||!data||!data.ok){let m=data&&data.message;if(error){try{const j=await error.context.json();m=j&&j.message}catch(x){}}$('#gradeBody').innerHTML=`<p class="msg err">${esc(m||'Could not grade it. Try again in a minute.')}</p>`;return}
+ if(error||!data||!data.ok){let m=data&&data.message;if(error){try{const j=await error.context.json();m=j&&j.message;if(j&&j.error==='limit')m=plan.plus?"You've used today's 60 scans and grades.":"You've used today's 10 free scans and grades. Get 60 a day with Plus."}catch(x){}}$('#gradeBody').innerHTML=`<p class="msg err">${esc(m||'Could not grade it. Try again in a minute.')}</p>`;return}
  c.grade={...data.grade,at:new Date().toISOString()};$('#gradeBody').innerHTML=gradeHTML(c.grade);b.textContent='Check again';renderCards();
  if(c.grade.condition&&c.grade.condition!==c.condition)toast(`Heads up: the AI thinks this is ${c.grade.condition}, but it's listed as ${c.condition}.`,5000)});
 
@@ -1427,13 +1436,13 @@ const setCache={};function tcgSet(id){if(!setCache[id])setCache[id]=fetch(`https
 const setIdOf=t=>{const m=String(t||'').match(/^(.+)-[^-]+$/);return m?m[1]:null};
 async function openSets(){$('#setsModal').style.display='grid';const body=$('#setsBody');body.innerHTML='<p class="sub"><span class="spin"></span> Loading your sets…</p>';
  const by={};ownedCards().forEach(c=>{const s=setIdOf(c.tcg_id);if(s)(by[s]=by[s]||new Set()).add(c.tcg_id)});const ids=Object.keys(by);
- if(!ids.length){body.innerHTML='<p class="sub">Scan your cards with the camera when you add them, and we\'ll track which sets they\'re from here.</p>';return}
+ if(!ids.length){body.innerHTML='<p class="sub">Scan or quick-add cards to track sets.</p>';return}
  const sets=(await Promise.all(ids.map(tcgSet))).filter(Boolean);
  const rows=sets.map(s=>{const total=(s.cardCount&&s.cardCount.official)||(s.cards||[]).length||0,have=(s.cards||[]).filter(x=>by[s.id].has(x.id)).length;return{s,have,total}}).sort((a,b)=>b.have/(b.total||1)-a.have/(a.total||1));
- body.innerHTML=rows.map(r=>`<button class="setrow" data-set="${esc(r.s.id)}"><span class="t"><b>${esc(r.s.name)}</b><small>${r.have} of ${r.total} cards</small></span><span class="bar"><i style="width:${Math.min(100,r.have/(r.total||1)*100).toFixed(1)}%"></i></span></button>`).join('')+'<p class="tiny">Only cards you added by scanning or picking the exact card are counted.</p>'}
+ body.innerHTML=rows.map(r=>`<button class="setrow" data-set="${esc(r.s.id)}"><span class="t"><b>${esc(r.s.name)}</b><small>${r.have} of ${r.total} cards</small></span><span class="bar"><i style="width:${Math.min(100,r.have/(r.total||1)*100).toFixed(1)}%"></i></span></button>`).join('')}
 async function openSet(id){const body=$('#setsBody');body.innerHTML='<p class="sub"><span class="spin"></span> Loading…</p>';const s=await tcgSet(id);if(!s){body.innerHTML='<p class="msg err">Could not load this set.</p>';return}
  const own=new Set(ownedCards().map(c=>c.tcg_id)),cards=s.cards||[],miss=cards.filter(x=>!own.has(x.id));
- body.innerHTML=`<button class="link" id="setsBack">‹ All sets</button><h3 style="margin:4px 0">${esc(s.name)}</h3><p class="sub">You have ${cards.length-miss.length} of ${cards.length}. ${miss.length?'Missing cards can go on your wishlist, so matching cards show up in your swipes.':'Set complete!'}</p>
+ body.innerHTML=`<button class="link" id="setsBack">‹ All sets</button><h3 style="margin:4px 0">${esc(s.name)}</h3><p class="sub">You have ${cards.length-miss.length} of ${cards.length}.${miss.length?'':' Set complete!'}</p>
  ${miss.length?`<button class="sm p" id="setWish" data-set="${esc(id)}">Add missing to wishlist</button>`:''}
  <div class="setgrid">${cards.map(x=>`<div class="sc2${own.has(x.id)?' have':''}" title="${esc(x.name)}">${x.image?`<img loading="lazy" src="${esc(x.image)}/low.webp" alt="${esc(x.name)}">`:`<span>${esc(x.name)}</span>`}<small>${esc(x.localId)}</small></div>`).join('')}</div>`}
 $('#setsX').addEventListener('click',()=>$('#setsModal').style.display='none');
@@ -1469,7 +1478,7 @@ function renderSetCards(s){const cards=s.cards||[],own=new Set(ownedCards().map(
  $('#sbBody').innerHTML=`<p class="sub">${cards.length} cards · ${nSwap} up for swap · ${nWant} wanted by traders</p>
  <div class="lbtabs">${[['all','All'],['swap','Up for swap'],['wanted','Wanted'],['mine','Mine']].map(([k,l])=>`<button data-sbf="${k}" class="${sbFilter===k?'on':''}">${l}</button>`).join('')}</div>
  ${shown.length?`<div class="setgrid big">${shown.map(x=>{const n=(by[x.id]||[]).length,w=wantOf(x),m=own.has(x.id);return `<button class="sc3" data-sbc="${esc(x.id)}" aria-label="${esc(x.name)}${n?`, ${n} up for swap`:''}${w?`, wanted by ${w}`:''}">${x.image?`<img loading="lazy" src="${esc(x.image)}/low.webp" alt="">`:`<span>${esc(x.name)}</span>`}<small class="no">${esc(x.localId)}</small>${n?`<i class="b sw">${n} to swap</i>`:''}${w?`<i class="b wt">${w} want</i>`:''}${m?'<i class="b me">Yours</i>':''}</button>`}).join('')}</div>`:'<p class="none">No cards here yet.</p>'}
- <p class="tiny">"Want" counts traders with a matching card on their wishlist. Card images come from the TCGdex card database.</p>`}
+ `}
 async function openSetCard(cid){const s=await tcgSet(curSet);const x=(s.cards||[]).find(y=>y.id===cid);if(!x)return;const list=setPool.filter(c=>c.tcg_id===cid).sort((a,b)=>Number(a.value)-Number(b.value));
  const mineC=ownedCards().filter(c=>c.tcg_id===cid),w=wantOf(x),onWish=wishes.some(v=>v.tcg_id===x.id||(!v.tcg_id&&v.name.toLowerCase()===x.name.toLowerCase()));
  $('#listTitle').textContent=`${x.name} · ${x.localId}`;
@@ -1478,8 +1487,8 @@ async function openSetCard(cid){const s=await tcgSet(curSet);const x=(s.cards||[
  ${mineC.length?`<div class="safe">You have ${mineC.length===1?'this card':mineC.length+' of these'}.${w&&!mineC.some(c=>c.status==='active')?' Put it up for swap so they can find it.':''}${mineC.some(c=>c.status!=='active'&&c.status!=='locked')?` <button class="lnk" data-sblist="${mineC.find(c=>c.status!=='active'&&c.status!=='locked').id}">Put up for swap</button>`:''}</div>`:''}
  <h3 class="grp">Up for swap <span>${list.length}</span></h3>
  ${list.length?list.map(c=>`<div class="row">${mini(c)}<div class="t"><b>${money(c.value)} · ${esc(c.condition)}</b><small>${ulink(c.owner)} · ${esc(trust(c.owner))}${c.grade&&c.grade.overall!=null?` · AI grade ${esc(String(c.grade.overall))}`:''}</small></div><button class="sm p" data-sboffer="${c.id}">Offer a swap</button></div>`).join(''):'<p class="none" style="padding:10px 0">Nobody has this up for swap right now.</p>'}
- <button class="sm p" data-sbadd="${esc(x.id)}" style="margin-top:8px">${mineC.length?'Add another to my collection':'I have this: add to my collection'}</button><br>${onWish?'<p class="sub">✓ On your wishlist. We\'ll tell you when one appears.</p>':`<button class="sm" data-sbwish="${esc(x.name)}" data-sbid="${esc(x.id)}" style="margin-top:8px">Add to my wishlist</button>`}
- <p class="tiny">Offer any of your cards for it, from any set. The other trader sees your offer and can accept it.</p>`;
+ <button class="sm p" data-sbadd="${esc(x.id)}" style="margin-top:8px">${mineC.length?'Add another to my collection':'I have this: add to my collection'}</button><br><a class="sm" href="${esc(ebayUrl(x.name+' '+x.localId+' '+(s.name||'')+' pokemon card'))}" target="_blank" rel="noopener sponsored" style="display:inline-grid;place-items:center;text-decoration:none;margin:8px 0 0">Buy on eBay</a><br>${onWish?'<p class="sub">✓ On your wishlist. We\'ll tell you when one appears.</p>':`<button class="sm" data-sbwish="${esc(x.name)}" data-sbid="${esc(x.id)}" style="margin-top:8px">Add to my wishlist</button>`}
+ `;
  $('#listModal').style.display='grid';$('#listBody').onclick=async e=>{const o=e.target.dataset.sboffer,wn=e.target.dataset.sbwish,ls=e.target.dataset.sblist;
   if(e.target.dataset.sbadd){e.target.disabled=true;const ok=await quickAdd(s,x);e.target.disabled=false;if(ok){e.target.textContent='✓ Added. Add another?';tcgSet(curSet).then(renderSetCards)}return}
   if(o){$('#listModal').style.display='none';openOffer(cardCache[o]);return}
@@ -1489,6 +1498,27 @@ $('#sbBody').addEventListener('click',e=>{const r=e.target.closest('[data-sb]');
 $('#sbBack').addEventListener('click',()=>{curSet=null;sbFilter='all';$('#sbBack').hidden=true;$('#sbQ').hidden=false;$('#sbTitle').textContent='Browse by set';renderSetList()});
 $('#sbQ').addEventListener('input',()=>{if(allSets)renderSetList()});
 $('#swSets').addEventListener('click',openSetBrowser);$('#wSets').addEventListener('click',openSetBrowser);
+
+// MONEY: price history (Plus), wishlist price targets (Plus), ads for free users, admin settings
+const recorded=new Set();function recordPrice(id,v,gbp){const k=id+'|'+(v||'');if(!user||recorded.has(k)||!(gbp>0))return;recorded.add(k);const day=new Date().toISOString().slice(0,10),sk='sp.rp.'+k;if(store.get(sk)===day)return;store.set(sk,day);sb.rpc('record_price',{p_tcg:id,p_variant:v||'',p_gbp:gbp}).then(()=>{},()=>{})}
+async function historyHTML(id,v){if(!plan.plus)return `<div class="phist"><button class="sm" onclick="document.querySelector('#viewModal').style.display='none';document.querySelector('#sPlus').click()">📈 Price history with Plus</button></div>`;
+ const since=new Date(Date.now()-90*864e5).toISOString().slice(0,10);const {data}=await sb.from('price_points').select('day,gbp').eq('tcg_id',id).eq('variant',v||'').gte('day',since).order('day');
+ const pts=(data||[]).map(r=>({t:new Date(r.day+'T12:00:00').getTime(),v:Number(r.gbp)}));return `<div class="phist pcheck"><b>Price history</b>${pts.length>1?chartSVG(pts):'<p class="tiny">Collecting data. Check back in a few days.</p>'}</div>`}
+let tgtWish=null;
+function openTarget(w){if(!w)return;if(!plan.plus){toast('Price targets come with BinderSwap Plus');go('vPlus');return}tgtWish=w;$('#tgtTitle').textContent=w.name;$('#tgtIn').value=w.max_price?toLocal(w.max_price).toFixed(2):'';$('#tgtModal').style.display='grid'}
+$('#tgtX').addEventListener('click',()=>$('#tgtModal').style.display='none');
+async function saveTarget(v){const {error}=await sb.from('wishlist').update({max_price:v}).eq('id',tgtWish.id);if(error)return toast('Could not save: '+error.message);tgtWish.max_price=v;$('#tgtModal').style.display='none';renderWishes();toast(v?`Alerts only at ${money(v)} or less`:'Target removed')}
+$('#tgtSave').addEventListener('click',()=>{const v=parseFloat($('#tgtIn').value);if(isNaN(v)||v<=0)return toast('Enter a price');saveTarget(Math.round(toGBP(v)*100)/100)});
+$('#tgtClear').addEventListener('click',()=>saveTarget(null));
+let adsReady=false;
+function initAds(){const c=plan.ads_client,sl=plan.ads_slot;if(plan.plus||!c||!sl||!/^ca-pub-\d+$/.test(c)){document.querySelectorAll('.adslot').forEach(a=>a.innerHTML='');return}
+ if(!adsReady){adsReady=true;window.adsbygoogle=window.adsbygoogle||[];window.adsbygoogle.requestNonPersonalizedAds=1;const sc=document.createElement('script');sc.async=true;sc.crossOrigin='anonymous';sc.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client='+encodeURIComponent(c);document.head.appendChild(sc)}fillAds()}
+function fillAds(){if(!adsReady||plan.plus)return;for(const a of document.querySelectorAll('.view.on .adslot')){if(a.dataset.filled)continue;a.dataset.filled='1';a.innerHTML=`<small>Ad · <button class="lnk" style="font-size:10px" onclick="document.querySelector('#sPlus').click()">Remove ads</button></small><ins class="adsbygoogle" style="display:block" data-ad-client="${esc(plan.ads_client)}" data-ad-slot="${esc(plan.ads_slot)}" data-ad-format="auto" data-full-width-responsive="true"></ins>`;try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch(e){}}}
+document.getElementById('tabs').addEventListener('click',()=>setTimeout(fillAds,80));
+const adm=async(a,v)=>{const {data,error}=await sb.rpc('admin_plus',{p_action:a,p_value:v,p_days:30});if(error)return toast(error.message);toast('Saved');loadPlan();return data};
+$('#aPriceSave').addEventListener('click',()=>adm('price',$('#aPrice').value.trim()));
+$('#aEbaySave').addEventListener('click',()=>adm('ebay',$('#aEbay').value.trim()));
+$('#aAdSave').addEventListener('click',async()=>{await adm('ads_client',$('#aAdC').value.trim());await adm('ads_slot',$('#aAdS').value.trim())});
 
 // QUICK ADD (no photos) + ADD PHOTOS LATER
 async function quickAdd(set,x){if(!user)return false;const d=await tcgFull(x.id);const total=set&&set.cardCount?set.cardCount.official:'';
@@ -1517,7 +1547,7 @@ async function loadPerfect(){const box=$('#pmBox');if(!box||!user)return;const {
  const ids=[...new Set(data.flatMap(r=>[r.their_card,r.my_card]))];const {data:cs}=await sb.from('cards').select('*').in('id',ids);remember(cs||[]);await namesFor(data.map(r=>r.trader));await statsFor(data.map(r=>r.trader));
  const byTheir={};data.forEach(r=>{if(!cardCache[r.their_card]||!cardCache[r.my_card])return;(byTheir[r.their_card]=byTheir[r.their_card]||{c:cardCache[r.their_card],ex:r.exact,mine:[]}).mine.push(cardCache[r.my_card])});
  const rows=Object.values(byTheir).sort((a,b)=>b.ex-a.ex).slice(0,10);if(!rows.length){box.innerHTML='';return}
- box.innerHTML=`<h2 class="sec">Perfect matches <span class="exb">${rows.length}</span></h2><p class="sub">These traders have a card on your wishlist, and want one you're swapping.</p>`+rows.map(r=>{const m=r.mine.sort((a,b)=>Math.abs(a.value-r.c.value)-Math.abs(b.value-r.c.value))[0];
+ box.innerHTML=`<h2 class="sec">Perfect matches <span class="exb">${rows.length}</span></h2><p class="sub">They have what you want, and want what you have.</p>`+rows.map(r=>{const m=r.mine.sort((a,b)=>Math.abs(a.value-r.c.value)-Math.abs(b.value-r.c.value))[0];
   return `<div class="pm"><div class="pmr">${mini(r.c)}<div class="t"><b>${esc(r.c.name)}${r.ex?'<span class="exb">Exact</span>':''}</b><small>${money(r.c.value)} · ${esc(r.c.condition)}${r.c.variant?' · '+VARS[r.c.variant]:''} · ${ulink(r.c.owner)}</small></div></div><div class="pmr" style="margin-top:6px"><span class="arr">⇄</span>${mini(m)}<div class="t"><b>Your ${esc(m.name)}</b><small>${money(m.value)} · they want this${r.mine.length>1?` (+${r.mine.length-1} more of yours)`:''}</small></div></div><div class="btns"><button class="sm p" data-pmoffer="${r.c.id}" data-pmmine="${m.id}">Offer this swap</button></div></div>`}).join('')}
 $('#pmBox').addEventListener('click',e=>{const b=e.target.closest('[data-pmoffer]');if(!b)return;openOffer(cardCache[b.dataset.pmoffer]);const i=document.querySelector(`#offList input[value="${b.dataset.pmmine}"]`);if(i){i.checked=true;updOffer()}});
 
