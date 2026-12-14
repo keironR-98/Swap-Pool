@@ -1308,6 +1308,7 @@ async function swapData(){const mine=myCards.map(c=>c.id);
   sb.from('swipes').select('my_card,target_card,super').eq('liked',true).in('target_card',mine),
   sb.from('swipes').select('my_card,target_card').in('my_card',mine),
   sb.from('ratings').select('match_id').eq('rater',user.id)]);
+ {const {data:st}=await sb.from('cards').select('id,status').in('id',mine);for(const x of (st||[])){const c=myCards.find(y=>y.id===x.id);if(c)c.status=x.status;if(cardCache[x.id])cardCache[x.id].status=x.status}}
  rated=new Set((myRt||[]).map(r=>r.match_id));
  const answered=new Set((mySw||[]).map(s=>s.my_card+'>'+s.target_card));
  const incoming=(likes||[]).filter(l=>!answered.has(l.target_card+'>'+l.my_card)).sort((a,b)=>(b.super?1:0)-(a.super?1:0));
@@ -1384,7 +1385,7 @@ $('#vSwaps').addEventListener('click',async e=>{const d=e.target.dataset;if(e.ta
  if(d.tag){const on=e.target.getAttribute('aria-pressed')!=='true';e.target.setAttribute('aria-pressed',on);return}
  if(d.rate){e.target.disabled=true;const comment=($('#rc-'+d.m)||{}).value||null;const tags=[...document.querySelectorAll('#tg-'+d.m+' [aria-pressed=true]')].map(b=>b.dataset.tag);const {error}=await sb.rpc('rate_swap',{p_match:d.m,p_positive:d.rate==='1',p_comment:comment,p_tags:d.rate==='1'?tags:[]});
   if(error){e.target.disabled=false;return toast(error.message)}toast('Thanks for rating!');loadSwaps();return}
- if(d.yes||d.no){const [mineId,theirId]=(d.yes||d.no).split('|');const {error}=await sb.from('swipes').insert({my_card:mineId,target_card:theirId,liked:!!d.yes});if(error)return toast('Could not do that: '+error.message);if(d.yes)toast("It's a match! Inspect their photos, then approve.");else toast('Declined');loadSwaps();return}
+ if(d.yes||d.no){const [mineId,theirId]=(d.yes||d.no).split('|');const {error}=await sb.from('swipes').insert({my_card:mineId,target_card:theirId,liked:!!d.yes});if(error){toast(/row-level|duplicate/i.test(error.message)?'One of these cards is already in another swap, so this one has been cleared.':'Could not do that: '+error.message);loadSwaps();return}if(d.yes)toast("It's a match! Inspect their photos, then approve.");else toast('Declined');loadSwaps();return}
  if(d.note){e.target.disabled=true;const {error}=await sb.from('swap_notes').insert({match_id:d.m,code:d.note});if(error){e.target.disabled=false;return toast(error.message.includes('row-level')?'You have sent a lot of messages today. Try again tomorrow.':'Could not send that')}toast('Sent');(swapNotes[d.m]=swapNotes[d.m]||[]).push({match_id:d.m,code:d.note,sender:user.id,created_at:new Date().toISOString()});loadSwaps();return}
  if(d.seeproof){view({name:'Proof of postage',photo_url:d.seeproof,value:0,condition:'',owner:null},'front');$('#vTitle').innerHTML='<b>Proof of postage</b>';$('#vPrice').innerHTML='';return}
  if(d.proof){const i=document.createElement('input');i.type='file';i.accept='image/*';i.capture='environment';i.onchange=async()=>{const f=i.files[0];if(!f)return;toast('Uploading photo…');try{const blob=await shrink(f);const url=await upload(blob,'proof');const {error}=await sb.rpc('add_proof',{p_match:d.proof,p_url:url});if(error)throw error;toast('Proof added');loadSwaps()}catch(err){toast('Could not add the photo: '+(err.message||err))}};i.click();return}
