@@ -321,7 +321,7 @@ header.top,.top{background:var(--bg)!important;animation:none!important;color:va
 .logo .lt{background:none!important;color:var(--ink)!important;-webkit-text-fill-color:var(--ink);filter:none!important;animation:none!important}
 .logo i{width:30px;height:30px;border-radius:8px;background:var(--acc)}
 .logo i::before,.logo i::after{display:none}
-.logo i svg{left:6px;top:6px;width:18px;height:18px;transform:none;filter:none}
+.logo i{background:none!important}.logo i svg{left:0;top:0;width:30px;height:30px;transform:none;filter:none}
 .ghost,.bell{border:1px solid var(--line)!important;background:var(--card-bg)!important;color:var(--ink)!important}
 .bell b{border-color:var(--bg)}
 .ticker{background:var(--card-bg)!important;border-bottom:1px solid var(--line)}
@@ -370,7 +370,7 @@ header.top,.top{background:var(--bg)!important;animation:none!important;color:va
 </head>
 <body>
 <div class="app">
-<header class="top"><div class="logo"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4"/></svg></i><span class="lt">BinderSwap</span></div><div class="hbtns"><button class="bell" id="bellBtn" hidden aria-label="Notifications"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><b id="bellN"></b></button><button class="ghost" id="outBtn" hidden>Log out</button></div></header>
+<header class="top"><div class="logo"><i aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><rect width="24" height="24" rx="5.3" fill="#2563eb"/><g transform="translate(0.96 0.96) scale(0.92)"><g transform="rotate(-10 5.0 6.9)"><rect x="2.4" y="3.3" width="5.2" height="7.2" rx="1" fill="#fff"/><rect x="3.2" y="4.1" width="3.6" height="3.3" rx=".45" fill="#9dbbf7"/><rect x="3.2" y="8.1" width="3.6" height=".75" rx=".37" fill="#c9d8fb"/></g><g transform="rotate(10 19.0 17.1)"><rect x="16.4" y="13.5" width="5.2" height="7.2" rx="1" fill="#fff"/><rect x="17.2" y="14.3" width="3.6" height="3.3" rx=".45" fill="#9dbbf7"/><rect x="17.2" y="18.3" width="3.6" height=".75" rx=".37" fill="#c9d8fb"/></g><g fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M10.2 7h9.6M17 4.2l2.8 2.8-2.8 2.8"/><path d="M13.8 17.1H4.2M7 14.3l-2.8 2.8 2.8 2.8"/></g></g></svg></i><span class="lt">BinderSwap</span></div><div class="hbtns"><button class="bell" id="bellBtn" hidden aria-label="Notifications"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><b id="bellN"></b></button><button class="ghost" id="outBtn" hidden>Log out</button></div></header>
 <div class="instbar" id="instBar" hidden><span>Add BinderSwap to your home screen</span><button class="sm p" id="instGo">Install</button><button class="sm" id="instX" aria-label="Not now">✕</button></div>
 <div class="ticker" id="ticker" hidden aria-label="Live swaps"><span class="live">Live</span><div class="tkw"><div class="tk" id="tk"></div></div></div>
 
