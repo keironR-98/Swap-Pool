@@ -386,6 +386,7 @@ h2.sec{font-size:19px!important;margin-top:24px}
 .round.super{width:52px;height:52px;align-self:center;color:#e0a100;font-size:22px}#vSwipe .acts{gap:14px}
 .wantn{display:block;color:var(--ok);font-weight:700;font-size:12px}
 .filt{flex-wrap:wrap}.filt #poolQ{flex:1 1 100%}.filt select{flex:1 1 0;max-width:none!important}
+.opt2{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg)}.opt2 b{display:block}.opt2 small{color:var(--soft)}
 .swtools{gap:6px}.swtools button{padding:7px 12px}
 .gpill,.gradeb{background:light-dark(#eef3ff,#1b2744)!important;color:var(--acc)!important}
 
@@ -444,8 +445,9 @@ h2.sec{font-size:19px!important;margin-top:24px}
   <div class="three">
     <label class="f"><span>Value <span class="cursym">£</span></span><input id="cVal" type="number" min="0" step="0.5" inputmode="decimal"></label>
     <label class="f"><span>Version</span><select id="cVar"><option value="">Not sure</option><option value="normal">Normal</option><option value="holo">Holo</option><option value="reverse">Reverse holo</option><option value="first">1st edition</option></select></label>
-    <label class="f"><span>Condition</span><select id="cCond"><option>Near mint</option><option>Lightly played</option><option>Played</option></select></label>
+    <label class="f"><span>Condition <button type="button" class="lnk" id="condHelp" style="font-size:12px">guide</button></span><select id="cCond"><option>Near mint</option><option>Lightly played</option><option>Played</option></select></label>
   </div>
+  <p class="sub" id="bigTip" hidden>Worth over £50? Put a small paper note with your username next to the card in the photo. Traders trust it more.</p>
   <label class="f"><span>Notes (optional)</span><input id="cNotes" maxlength="200" placeholder="e.g. slight whitening on one back corner"></label>
   <div class="addas" role="radiogroup" aria-label="Add as"><label><input type="radio" name="addAs" value="active" checked> Up for swap</label><label><input type="radio" name="addAs" value="collection"> Collection only</label></div>
   <div class="tiers" id="tierChips"></div>
@@ -581,6 +583,9 @@ h2.sec{font-size:19px!important;margin-top:24px}
   <button class="go" id="adSave">Save address</button>
   </div></div>
   <div class="btns" style="margin:8px 0 0"><button class="sm p" id="sPlus">BinderSwap Plus</button><button class="sm p" id="sAdmin" hidden>Admin dashboard</button><button class="sm" id="sOut">Log out</button><a class="sm" href="help.html" style="display:grid;place-items:center;text-decoration:none">Help</a><a class="sm" href="terms.html" style="display:grid;place-items:center;text-decoration:none">Terms</a><a class="sm" href="privacy.html" style="display:grid;place-items:center;text-decoration:none">Privacy</a></div>
+  <h2 class="sec">Two-step login</h2>
+  <div class="set"><span id="mfaState">Add a code from an authenticator app when you log in</span><button class="sm p" id="mfaBtn">Turn on</button></div>
+  <div id="mfaSetup" hidden><p class="sub">Scan this with an authenticator app (like Google Authenticator), then type the 6-digit code.</p><div id="mfaQr" style="background:#fff;padding:10px;border-radius:12px;width:200px;margin:0 auto 8px"></div><p class="tiny" id="mfaSecret" style="text-align:center;word-break:break-all"></p><div class="addwish"><input id="mfaCode" inputmode="numeric" maxlength="6" placeholder="123456"><button class="sm p" id="mfaVerify">Confirm</button></div></div>
   <h2 class="sec">Your data</h2>
   
   <button class="sm" id="sExport">Download my data</button>
@@ -598,6 +603,8 @@ h2.sec{font-size:19px!important;margin-top:24px}
   <button class="tab" data-v="vCards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M12 9v6M9 12h6"/></svg>My cards<span class="n" id="wBadge"></span></button>
   <button class="tab" data-v="vProfile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Profile</button>
 </div></nav>
+<div class="modal" id="mfaModal" role="dialog" aria-label="Two-step login"><div class="mbox left"><h3>Enter your code</h3><p class="sub">Open your authenticator app and type the 6-digit code for BinderSwap.</p><div class="addwish"><input id="mfaLogin" inputmode="numeric" maxlength="6" placeholder="123456" autocomplete="one-time-code"></div><p class="msg" id="mfaMsg"></p><button class="go" id="mfaGo">Continue</button><button class="link" id="mfaOut" style="width:100%">Log out</button></div></div>
+<div class="modal" id="condModal" role="dialog" aria-label="Condition guide"><div class="mbox left"><h3>Condition guide</h3><div class="mvopts"><div class="opt2"><b>Near mint</b><small>Looks fresh from the pack. Maybe a tiny speck of whitening on the back. No scratches or bends.</small></div><div class="opt2"><b>Lightly played</b><small>Some whitening on edges or corners, light scratches. No creases or bends.</small></div><div class="opt2"><b>Played</b><small>Clear wear: heavy whitening, scuffs, a small crease or bend. Still in one piece.</small></div></div><p class="sub">If you're unsure, pick the lower one. Traders rate you on honesty.</p><button class="go" id="condX">Got it</button></div></div>
 <div class="modal" id="bulkModal" role="dialog" aria-label="Put several up for swap"><div class="mbox left"><h3>Put up for swap</h3><div id="bulkList" class="offlist"></div><p class="msg" id="bulkMsg"></p><button class="go" id="bulkGo">Put up for swap</button><button class="link" id="bulkX" style="width:100%">Cancel</button></div></div>
 <div class="modal" id="tipsModal" role="dialog" aria-label="Photo tips"><div class="mbox left"><h3>Photo tips</h3><ol class="steps2"><li>Take the card out of its sleeve.</li><li>Lay it on a plain dark surface.</li><li>Use daylight or a bright lamp from the side, so the holo doesn't glare.</li><li>Fill the frame with the card, straight on.</li><li>Take the back too: corners and edges show wear best there.</li></ol><button class="go" id="tipsX">Got it</button></div></div>
 <div class="modal" id="cardSheet" role="dialog" aria-label="Card options"><div class="mbox left"><div id="csHead"></div><div class="mvopts sheetopts" id="csOpts"></div><button class="link" id="csX" style="width:100%">Close</button></div></div>
@@ -669,7 +676,8 @@ let user=null,myCards=[],active=null,deck=[],names={},stats={},signup=false,card
 const NEW_LIMIT=40,NEW_SWAPS=3;
 const level=n=>n>=25?'Pro trader':n>=3?'Trusted':'New trader';
 const valueLimit=n=>n>=25?Infinity:n>=3?150:40;
-const trust=id=>{const s=stats[id];if(!s||!s.swaps)return 'New trader';return `${level(s.swaps)} · ${s.swaps} swap${s.swaps===1?'':'s'}`+(s.total?` · ${Math.round(s.positive/s.total*100)}% positive`:'')};
+const verified=s=>s&&s.swaps>=5&&s.total>=3&&s.positive/s.total>=0.9;
+const trust=id=>{const s=stats[id];if(!s||!s.swaps)return 'New trader';return `${verified(s)?'✓ Verified · ':''}${level(s.swaps)} · ${s.swaps} swap${s.swaps===1?'':'s'}`+(s.total?` · ${Math.round(s.positive/s.total*100)}% positive`:'')};
 async function statsFor(ids){const need=[...new Set(ids)].filter(Boolean);if(!need.length)return;const {data}=await sb.rpc('trader_stats',{p_ids:need});(data||[]).forEach(r=>stats[r.user_id]=r)}
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};region=store.get('sp.region')||'UK';
 let tt;function toast(m,ms){const tEl=$('#toast');if(tEl){tEl.style.transform='translate(-50%,0)';clearTimeout(toast.t2);toast.t2=setTimeout(()=>tEl.style.transform='translate(-50%,8px)',ms||2800)}if(/postal address/i.test(m||"")&&typeof openAddr==="function"&&user){openAddr();m="Add your postal address to approve swaps"}const t=$("#toast");t.textContent=m;t.style.opacity=1;clearTimeout(tt);tt=setTimeout(()=>t.style.opacity=0,ms||2800)}
@@ -677,7 +685,7 @@ function msg(el,text,ok){el.textContent=text||'';el.className='msg'+(text?(ok?' 
 const remember=cs=>(cs||[]).forEach(c=>cardCache[c.id]=c);
 
 let navPop=false;function go(v){if(!navPop&&user&&history.state?.v!==v)history.pushState({v},'');navPop=false;if(user&&['vSwipe','vSwaps','vCards','vWish','vProfile'].includes(v))store.set('sp.view',v);const fb=$('#fab');if(fb)fb.hidden=!(user&&['vCards','vWish'].includes(v));for(const s of document.querySelectorAll('.view'))s.classList.toggle('on',s.id===v);for(const t of document.querySelectorAll('.tab'))t.setAttribute('aria-current',t.dataset.v===v||(t.dataset.v==='vCards'&&(v==='vWish'||v==='vSets')));window.scrollTo(0,0);
- if(v==='vSwipe'){loadDeck();renderGS()}setTimeout(fillAds,50);if(v==='vSwaps')loadSwaps();if(v==='vCards')renderCards();if(v==='vWish')loadWish();if(v==='vSettings'){loadSettings();pushUI();if($('#addrModal').style.display!=='grid')$('#addrHome').appendChild($('#addrForm'))}if(v==='vAdmin'){loadAdmin();loadAdminPlus()}if(v==='vPlus')loadPlus();if(v==='vProfile'&&!profileOverride)showProfile(user&&names[user.id]);profileOverride=false}
+ if(v==='vSwipe'){loadDeck();renderGS()}setTimeout(fillAds,50);if(v==='vSwaps')loadSwaps();if(v==='vCards')renderCards();if(v==='vWish')loadWish();if(v==='vSettings'){loadSettings();pushUI();mfaUI();if($('#addrModal').style.display!=='grid')$('#addrHome').appendChild($('#addrForm'))}if(v==='vAdmin'){loadAdmin();loadAdminPlus()}if(v==='vPlus')loadPlus();if(v==='vProfile'&&!profileOverride)showProfile(user&&names[user.id]);profileOverride=false}
 $('#tabs').addEventListener('click',e=>{const t=e.target.closest('.tab');if(!t)return;go(t.dataset.v)});
 
 // PHOTO VIEWER
@@ -1003,7 +1011,7 @@ async function loadTicker(){if(!user){$('#ticker').hidden=true;return}const {dat
  $('#tk').innerHTML=items+items;$('#tk').style.animationDuration=Math.max(18,(data&&data.length||2)*7)+'s';$('#ticker').hidden=false}
 setInterval(()=>{if(!document.hidden){loadTicker();checkWishHits()}},45000);
 try{const rf=new URLSearchParams(location.search).get('ref');if(rf)store.set('sp.ref',rf.slice(0,30))}catch(e){}
-async function setUser(u){if((u&&u.id)===(user&&user.id))return;user=u||null;$('#outBtn').hidden=!user;$('#bellBtn').hidden=!user;if(!user)$('#instBar').hidden=true;$('#tabs').classList.toggle('on',!!user);loadTicker();
+async function setUser(u){if((u&&u.id)===(user&&user.id))return;if(u&&await needsCode()){mfaPending=u;$('#mfaModal').style.display='grid';return}user=u||null;$('#outBtn').hidden=!user;$('#bellBtn').hidden=!user;if(!user)$('#instBar').hidden=true;$('#tabs').classList.toggle('on',!!user);loadTicker();
  if(!user){myCards=[];active=null;for(const s of document.querySelectorAll('.view'))s.classList.toggle('on',s.id==='vAuth');return}
  await Promise.all([loadCards(),loadAddress(),statsFor([user.id]),namesFor([user.id]),loadWishes(),loadPlan()]);touchStreak();setTimeout(renderGS,300);
  if(hashProfile())openProfile(hashProfile());else go(location.hash==='#swaps'?'vSwaps':(store.get('sp.view')||(active?'vSwipe':'vCards')));loadRegion();checkWishHits().then(refreshBadge);maybeOnboard();setTimeout(maybeWhatsNew,1500);setSaved(savedList());const rf=store.get('sp.ref');if(rf){sb.rpc('set_referrer',{p_username:rf}).then(()=>store.set('sp.ref',''))}}
@@ -1051,7 +1059,7 @@ $('#cardList').addEventListener('click',e=>{if(e.target.dataset.gotab)return car
 $('#cardList').addEventListener('keydown',e=>{const r=e.target.closest&&e.target.closest('[data-sheet]');if(r&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openSheet(myCards.find(x=>x.id===r.dataset.sheet))}});
 $('#csOpts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('#cardSheet').style.display='none';const del=b.dataset.del;if(del&&!confirmDel(del))return;cardAct({target:b})});
 $('#tierChips').innerHTML=TIERS.map((t,i)=>`<b data-i="${i}">${tLabel(i)}</b>`).join('');
-function checkAdd(){const v=toGBP(parseFloat($('#cVal').value)),n=$('#cName').value.trim();for(const b of document.querySelectorAll('#tierChips b'))b.classList.toggle('hit',!isNaN(v)&&+b.dataset.i===tierOf(v));$('#cAdd').disabled=!(n.length>=2&&v>=0&&front)}
+function checkAdd(){const v=toGBP(parseFloat($('#cVal').value)),n=$('#cName').value.trim();if($('#bigTip'))$('#bigTip').hidden=!(v>=50);for(const b of document.querySelectorAll('#tierChips b'))b.classList.toggle('hit',!isNaN(v)&&+b.dataset.i===tierOf(v));$('#cAdd').disabled=!(n.length>=2&&v>=0&&front)}
 $('#cName').addEventListener('input',checkAdd);$('#cVal').addEventListener('input',checkAdd);
 async function shrink(file){const bmp=await createImageBitmap(file);const s=Math.min(1,1400/Math.max(bmp.width,bmp.height));const cv=document.createElement('canvas');cv.width=Math.round(bmp.width*s);cv.height=Math.round(bmp.height*s);cv.getContext('2d').drawImage(bmp,0,0,cv.width,cv.height);return await new Promise(r=>cv.toBlob(r,'image/jpeg',.85))}
 const PV={front:'<b>Front photo</b>Required. We\'ll try to fill in the name for you.',back:'<b>Back photo</b>Recommended'};
@@ -1147,7 +1155,7 @@ async function scanCard(blob){const id=++scanId,box=$('#scan');box.hidden=false;
   box.innerHTML='<span class="spin"></span>Scanning your card with AI…';const ai=await aiScan(blob);if(id!==scanId)return;
   let num=null,top='',full='';
   if(ai&&!ai.fail&&ai.is_card!==false&&ai.name){top=ai.name;if(ai.number&&ai.set_total)num=[null,String(ai.number).replace(/\D/g,'')||ai.number,String(ai.set_total).replace(/\D/g,'')];
-   window._ai=ai}else{window._ai=null;if(ai&&ai.msg)toast(ai.msg,5000);if(ai&&ai.is_card===false){box.innerHTML='<b>That doesn\'t look like a card</b>Try again with the card filling most of the photo.';return}
+   window._ai=ai;window._shot=ai.photo_kind==='screenshot';if(window._shot)toast('This looks like a screenshot or online picture. Use a real photo of your card to swap it.',5000)}else{window._ai=null;window._shot=false;if(ai&&ai.msg)toast(ai.msg,5000);if(ai&&ai.is_card===false){box.innerHTML='<b>That doesn\'t look like a card</b>Try again with the card filling most of the photo.';return}
    box.innerHTML='<span class="spin"></span>Reading your card… (the first time can take a few seconds)';if(!window.Tesseract)await loadScript('https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js');if(!ocrWorker)ocrWorker=await Tesseract.createWorker('eng');
    const read=async(r,sc,psm)=>{try{const c=await prepRegion(blob,r,sc);await ocrWorker.setParameters({tessedit_pageseg_mode:psm});const {data}=await ocrWorker.recognize(c);return data.text||''}catch(e){return ''}};
    const step=t=>{if(id===scanId)box.innerHTML='<span class="spin"></span>'+t};
@@ -1185,7 +1193,7 @@ $('#cAdd').addEventListener('click',async()=>{const m=$('#cardMsg');{const nm=$(
  const lim=valueLimit(mySwaps);if(toGBP(parseFloat($('#cVal').value))>=lim)return msg(m,mySwaps<3?`New traders can add cards worth up to ${money(40)}. Complete 3 swaps to become Trusted (up to ${money(150)}), and 25 to become a Pro trader (no limit). You've completed ${mySwaps}.`:`Trusted traders can add cards worth up to ${money(150)}. Complete 25 swaps to become a Pro trader with no limit. You've completed ${mySwaps}.`);
  $('#cAdd').disabled=true;$('#cAdd').textContent='Uploading…';
  try{const photo_url=await upload(front,'front');const back_url=back?await upload(back,'back'):null;
-  const asCol=(document.querySelector('input[name=addAs]:checked')||{}).value==='collection';const {data,error}=await sb.from('cards').insert({status:asCol?'collection':'active',variant:$('#cVar').value||null,tcg_id:chosenTcg,name:$('#cName').value.trim(),value:Math.round(toGBP(parseFloat($('#cVal').value))*100)/100,condition:$('#cCond').value,notes:$('#cNotes').value.trim()||null,set_name:$('#cSet').value.trim()||null,rarity:$('#cRarity').value.trim()||null,photo_url,back_url}).select().single();
+  const asCol=(document.querySelector('input[name=addAs]:checked')||{}).value==='collection';if(!asCol&&window._shot){msg(m,'This photo looks like a screenshot or a picture from online. Take a real photo of your card to swap it, or choose Collection only.');return}const {data,error}=await sb.from('cards').insert({status:asCol?'collection':'active',variant:$('#cVar').value||null,tcg_id:chosenTcg,name:$('#cName').value.trim(),value:Math.round(toGBP(parseFloat($('#cVal').value))*100)/100,condition:$('#cCond').value,notes:$('#cNotes').value.trim()||null,set_name:$('#cSet').value.trim()||null,rarity:$('#cRarity').value.trim()||null,photo_url,back_url}).select().single();
   if(error)throw error;
   msg(m);myCards.unshift(data);remember([data]);if(!active&&data.status==='active'){active=data;store.set('sp.active',data.id)}
   $('#cNotes').value='';$('#cVar').value='';for(const o of $('#cVar').options)o.hidden=false;$('#cSet').value='';$('#cRarity').value='';$('#cName').value='';$('#cVal').value='';front=back=null;chosenTcg=null;$('#pFront .pv').innerHTML=PV.front;$('#pBack .pv').innerHTML=PV.back;$('#scan').hidden=true;scanId++;renderCards();toast(data.status==='collection'?'Added to your collection':`Added to the ${tLabel(data.tier)} pool`)}
@@ -1608,6 +1616,19 @@ $('#bulkX').addEventListener('click',()=>$('#bulkModal').style.display='none');
 $('#bulkGo').addEventListener('click',async()=>{const ids=[...document.querySelectorAll('#bulkList input:checked')].map(i=>i.value);if(!ids.length)return msg($('#bulkMsg'),'Tick the cards to list.');let ok=0,err='';for(const id of ids){const c=myCards.find(x=>x.id===id);if(c&&await setStatus(c,'active'))ok++;else err='Some cards could not be listed (value limit or card limit).'}$('#bulkModal').style.display='none';toast(`${ok} card${ok===1?'':'s'} put up for swap${err?'. '+err:''}`,4000)});
 $('#tipsBtn').addEventListener('click',()=>$('#tipsModal').style.display='grid');$('#tipsX').addEventListener('click',()=>$('#tipsModal').style.display='none');
 $('#poolMore').addEventListener('change',()=>{applyFilter();renderDeck()});
+
+// CONDITION GUIDE
+$('#condHelp').addEventListener('click',e=>{e.preventDefault();$('#condModal').style.display='grid'});$('#condX').addEventListener('click',()=>$('#condModal').style.display='none');
+// TWO-STEP LOGIN
+let mfaPending=null,mfaFactor=null;
+async function needsCode(){try{const {data}=await sb.auth.mfa.getAuthenticatorAssuranceLevel();return data&&data.nextLevel==='aal2'&&data.currentLevel!=='aal2'}catch(e){return false}}
+$('#mfaGo').addEventListener('click',async()=>{const code=$('#mfaLogin').value.trim();if(!/^\d{6}$/.test(code))return msg($('#mfaMsg'),'Enter the 6-digit code.');const {data:f}=await sb.auth.mfa.listFactors();const t=f&&f.totp&&f.totp[0];if(!t)return msg($('#mfaMsg'),'No authenticator found.');
+ const {error}=await sb.auth.mfa.challengeAndVerify({factorId:t.id,code});if(error)return msg($('#mfaMsg'),'That code didn\'t work. Try the newest one.');$('#mfaModal').style.display='none';$('#mfaLogin').value='';const u=mfaPending;mfaPending=null;setUser(u)});
+$('#mfaOut').addEventListener('click',async()=>{await sb.auth.signOut();mfaPending=null;$('#mfaModal').style.display='none'});
+async function mfaUI(){try{const {data}=await sb.auth.mfa.listFactors();const t=data&&data.totp&&data.totp.find(x=>x.status==='verified');$('#mfaState').textContent=t?'Two-step login is on ✓':'Add a code from an authenticator app when you log in';$('#mfaBtn').textContent=t?'Turn off':'Turn on';$('#mfaBtn').dataset.on=t?t.id:''}catch(e){}}
+$('#mfaBtn').addEventListener('click',async()=>{const on=$('#mfaBtn').dataset.on;if(on){const {error}=await sb.auth.mfa.unenroll({factorId:on});if(error)return toast(error.message);toast('Two-step login turned off');$('#mfaSetup').hidden=true;return mfaUI()}
+ const {data,error}=await sb.auth.mfa.enroll({factorType:'totp',friendlyName:'BinderSwap '+Date.now()});if(error)return toast(error.message);mfaFactor=data.id;$('#mfaQr').innerHTML=`<img src="${data.totp.qr_code}" alt="QR code" style="width:180px;height:180px">`;$('#mfaSecret').textContent='Or type this key: '+data.totp.secret;$('#mfaSetup').hidden=false});
+$('#mfaVerify').addEventListener('click',async()=>{const code=$('#mfaCode').value.trim();if(!/^\d{6}$/.test(code))return toast('Enter the 6-digit code');const {error}=await sb.auth.mfa.challengeAndVerify({factorId:mfaFactor,code});if(error)return toast('That code didn\'t work. Try the newest one.');$('#mfaSetup').hidden=true;$('#mfaCode').value='';toast('Two-step login is on');mfaUI()});
 
 // MY CARDS TABS
 function cardsTab(t){if(t==='wish'){go('vWish');return}for(const b of document.querySelectorAll('.cseg button'))b.setAttribute('aria-selected',b.dataset.cs===t);for(const sec of document.querySelectorAll('.csec'))sec.hidden=sec.dataset.cs!==t;store.set('sp.ctab',t);if(t==='value')renderCollection()}
