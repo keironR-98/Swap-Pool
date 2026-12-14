@@ -1742,9 +1742,12 @@ $('#gpBody').addEventListener('click',e=>{if(e.target.id==='gpRetry'&&gpCard)gpL
 // set logos on portfolio folders
 let logoWait=false;
 function setFor(name,cards){if(!allSets){if(!logoWait){logoWait=true;loadSetList().then(ok=>{if(ok)renderCards(true)})}return null}
- const id=(cards||[]).map(c=>setIdOf(c.tcg_id)).find(Boolean);const n=String(name||'').toLowerCase().trim();
- return (id&&allSets.find(s=>s.id===id))||allSets.find(s=>s.name.toLowerCase()===n)||null}
-function folderIcon(k,cards){const st=setFor(k,cards);const src=st&&(st.logo||st.symbol);return src?`<span class="flogo"><img src="${esc(src)}.webp" alt="" loading="lazy" onerror="this.parentNode.textContent='📁'"></span>`:'<span class="fic" aria-hidden="true">📁</span>'}
+ const id=(cards||[]).map(c=>setIdOf(c.tcg_id)).find(Boolean);const norm=x=>String(x||'').toLowerCase().replace(/pok[eé]mon|tcg|[^a-z0-9]/g,'');const n=norm(name);
+ return (id&&allSets.find(s=>s.id===id))||allSets.find(s=>norm(s.name)===n)||(n.length>4&&allSets.find(s=>norm(s.name).startsWith(n)||n.startsWith(norm(s.name))))||null}
+const logoFix={};
+function logoOf(st){if(st.logo)return st.logo+'.webp';if(st.symbol)return st.symbol+'.webp';if(st.id in logoFix)return logoFix[st.id];logoFix[st.id]=null;
+ tcgSet(st.id).then(d=>{const u=d&&(d.logo?d.logo+'.webp':d.symbol?d.symbol+'.webp':d.serie&&d.serie.id?`https://assets.tcgdex.net/en/${d.serie.id}/${st.id}/logo.webp`:null);if(u){logoFix[st.id]=u;renderCards(true)}});return null}
+function folderIcon(k,cards){const st=setFor(k,cards);const src=st&&logoOf(st);return src?`<span class="flogo"><img src="${esc(src)}" alt="""" loading="lazy" onerror="this.parentNode.textContent='📁'"></span>`:'<span class="fic" aria-hidden="true">📁</span>'}
 
 // SWAP CHAINS: three traders, each gets a card they want
 async function loadChains(){const box=$('#chainBox');if(!box||!user)return;await sb.rpc('find_chains').then(()=>{},()=>{});const {data}=await sb.rpc('my_chains');const list=data||[];
