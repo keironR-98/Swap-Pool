@@ -360,6 +360,10 @@ header.top,.top{background:var(--bg)!important;animation:none!important;color:va
 .pm{border:1px solid var(--line);background:var(--card-bg);border-radius:14px;padding:12px;margin-bottom:10px}.pm .pmr{display:flex;align-items:center;gap:10px}.pm .pmr .t{flex:1;min-width:0;font-size:14px}.pm .pmr .t b{display:block}.pm .arr{color:var(--soft);font-weight:700}.pm .btns{margin-top:10px}.exb{display:inline-block;font:700 11px Inter,sans-serif;border-radius:999px;padding:2px 8px;background:light-dark(#e3f5ea,#123222);color:var(--ok);margin-left:6px}
 .adslot:empty{display:none}.adslot{margin:12px 0;min-height:60px;text-align:center}.adslot small{display:block;font-size:10px;color:var(--soft)}
 .phist{margin:8px 0}.phist .vchart{margin:4px 0}
+.show[hidden]{display:none}.cseg{width:100%;margin:0 0 14px}.cseg button{flex:1}.csec[hidden]{display:none}
+.crow{flex-wrap:nowrap!important;cursor:pointer}.crow .chev{font-size:22px;color:var(--soft);padding:0 4px}.crow .cx{margin:4px 0 0}.crow .cx .pill{padding:2px 8px;font-size:11px}
+.sheetopts button{font-weight:600;font-size:15px;padding:12px}.sheetopts button[data-del]{color:var(--bad)}
+.colmini{display:flex;justify-content:space-between;align-items:center;width:100%;border:1px solid var(--line);background:var(--card-bg);color:var(--ink);border-radius:12px;padding:10px 12px;margin:0 0 10px;font:600 14px Inter,sans-serif;cursor:pointer}.colmini[hidden]{display:none}
 .swtools{gap:6px}.swtools button{padding:7px 12px}
 .gpill,.gradeb{background:light-dark(#eef3ff,#1b2744)!important;color:var(--acc)!important}
 </style>
@@ -392,10 +396,14 @@ header.top,.top{background:var(--bg)!important;animation:none!important;color:va
 
 <section class="view" id="vCards">
   <h1 class="big">Your cards</h1>
-    <div id="colBox"></div>
+  <div class="mseg cseg" role="tablist"><button data-cs="cards" role="tab">Cards</button><button data-cs="value" role="tab">Value</button><button data-cs="add" role="tab">+ Add</button></div>
+  <div class="csec" data-cs="value"><div id="colBox"></div></div>
+  <div class="csec" data-cs="cards">
+  <button class="colmini" id="colMini" hidden></button>
   <div class="show" id="showcase" aria-label="Your top 3 cards"></div>
   <div id="cardList"></div>
-  <h2 class="sec">Add a card</h2>
+  </div>
+  <div class="csec" data-cs="add">
   <p class="sub"><button class="lnk" id="qaBtn">Quick add without photos</button></p>
   <div class="pics">
     <div class="pick" id="pFront"><span class="pv"><b>Front photo</b>Required. We'll try to fill in the name for you.</span><div class="pbtn"><button type="button" class="sm p" data-cam="front">Camera</button><label class="sm">Gallery<input type="file" id="fFront" accept="image/*"></label></div></div>
@@ -415,18 +423,8 @@ header.top,.top{background:var(--bg)!important;animation:none!important;color:va
   <div class="msg" id="cardMsg"></div>
   <button class="go" id="cAdd" disabled>Add card</button>
 
-  <h2 class="sec">Postal address</h2>
-  <p class="sub">Only shown to your swap partner, after you both approve.</p>
-  <label class="f"><span>Full name</span><input id="adName" maxlength="80" autocomplete="name"></label>
-  <label class="f"><span>Address line 1</span><input id="adL1" maxlength="100" autocomplete="address-line1"></label>
-  <label class="f"><span>Address line 2 (optional)</span><input id="adL2" maxlength="100" autocomplete="address-line2"></label>
-  <div class="two">
-    <label class="f"><span>Town or city</span><input id="adCity" maxlength="60" autocomplete="address-level2"></label>
-    <label class="f"><span>Postcode</span><input id="adPost" maxlength="10" autocomplete="postal-code"></label>
-  </div>
-  <div class="msg" id="adMsg"></div>
-  <button class="go" id="adSave">Save address</button>
   <p class="foot">Card value limits: New traders up to £40, Trusted (3+ swaps) up to £150, Pro (25+ swaps) no limit.<br><a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a></p>
+  </div>
 </section>
 
 <section class="view" id="vSwipe">
@@ -536,7 +534,19 @@ header.top,.top{background:var(--bg)!important;animation:none!important;color:va
   <div class="set"><span>Compact mode</span><div class="seg" data-set="compact"><button data-v="off">Off</button><button data-v="on">On</button></div></div>
   <h2 class="sec">Account</h2>
   <label class="f"><span>Username</span><div class="addwish"><input id="sUser" maxlength="24" autocomplete="username"><button class="sm p" id="sUserSave">Save</button></div></label>
-  <p class="sub">Your postal address is under My cards.</p>
+  <h2 class="sec">Postal address</h2>
+  <p class="sub">Only shown to your swap partner, after you both approve.</p>
+  <div id="addrHome"><div id="addrForm">
+  <label class="f"><span>Full name</span><input id="adName" maxlength="80" autocomplete="name"></label>
+  <label class="f"><span>Address line 1</span><input id="adL1" maxlength="100" autocomplete="address-line1"></label>
+  <label class="f"><span>Address line 2 (optional)</span><input id="adL2" maxlength="100" autocomplete="address-line2"></label>
+  <div class="two">
+    <label class="f"><span>Town or city</span><input id="adCity" maxlength="60" autocomplete="address-level2"></label>
+    <label class="f"><span>Postcode</span><input id="adPost" maxlength="10" autocomplete="postal-code"></label>
+  </div>
+  <div class="msg" id="adMsg"></div>
+  <button class="go" id="adSave">Save address</button>
+  </div></div>
   <div class="btns" style="margin:8px 0 0"><button class="sm p" id="sPlus">BinderSwap Plus</button><button class="sm p" id="sAdmin" hidden>Admin dashboard</button><button class="sm" id="sOut">Log out</button><a class="sm" href="terms.html" style="display:grid;place-items:center;text-decoration:none">Terms</a><a class="sm" href="privacy.html" style="display:grid;place-items:center;text-decoration:none">Privacy</a></div>
   <h2 class="sec">Your data</h2>
   
@@ -556,6 +566,8 @@ header.top,.top{background:var(--bg)!important;animation:none!important;color:va
   <button class="tab" data-v="vCards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M12 9v6M9 12h6"/></svg>My cards</button>
   <button class="tab" data-v="vProfile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Profile</button>
 </div></nav>
+<div class="modal" id="cardSheet" role="dialog" aria-label="Card options"><div class="mbox left"><div id="csHead"></div><div class="mvopts sheetopts" id="csOpts"></div><button class="link" id="csX" style="width:100%">Close</button></div></div>
+<div class="modal" id="addrModal" role="dialog" aria-label="Postal address"><div class="mbox left"><h3>Where should swapped cards be posted?</h3><p class="sub">Only shown to your swap partner, after you both approve. You can change it in Settings.</p><div id="addrSlot"></div><button class="link" id="addrLater" style="width:100%">Later</button></div></div>
 <div class="modal" id="tgtModal" role="dialog" aria-label="Price target"><div class="mbox left"><h3>Price target for <span id="tgtTitle"></span></h3><p class="sub">Only alert me when it's listed at or under:</p><label class="f"><span>Max value <span class="cursym">£</span></span><input id="tgtIn" type="number" min="0" step="0.5" inputmode="decimal"></label><button class="go" id="tgtSave">Save</button><button class="link" id="tgtClear" style="width:100%">No target</button><button class="link" id="tgtX" style="width:100%">Cancel</button></div></div>
 <div class="modal" id="photoModal" role="dialog" aria-label="Add photos"><div class="mbox left"><h3>Photos for <span id="phTitle"></span></h3><p class="sub">Out of the sleeve, in good light.</p><div class="pics"><label class="pick" id="phF"><input type="file" accept="image/*" id="phFront"><span class="pv"><b>Front photo</b>Required</span></label><label class="pick" id="phB"><input type="file" accept="image/*" id="phBack"><span class="pv"><b>Back photo</b>Recommended</span></label></div><p class="msg" id="phMsg"></p><button class="go" id="phSave" disabled>Save photos</button><button class="link" id="phX" style="width:100%">Cancel</button></div></div>
 <div class="modal" id="varModal" role="dialog" aria-label="Card version"><div class="mbox left"><h3>Which version is <span id="varTitle"></span>?</h3><div class="mvopts" id="varOpts"></div><button class="link" id="varX" style="width:100%">Cancel</button></div></div>
@@ -624,12 +636,12 @@ const valueLimit=n=>n>=25?Infinity:n>=3?150:40;
 const trust=id=>{const s=stats[id];if(!s||!s.swaps)return 'New trader';return `${level(s.swaps)} · ${s.swaps} swap${s.swaps===1?'':'s'}`+(s.total?` · ${Math.round(s.positive/s.total*100)}% positive`:'')};
 async function statsFor(ids){const need=[...new Set(ids)].filter(Boolean);if(!need.length)return;const {data}=await sb.rpc('trader_stats',{p_ids:need});(data||[]).forEach(r=>stats[r.user_id]=r)}
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};region=store.get('sp.region')||'UK';
-let tt;function toast(m,ms){const t=$("#toast");t.textContent=m;t.style.opacity=1;clearTimeout(tt);tt=setTimeout(()=>t.style.opacity=0,ms||2800)}
+let tt;function toast(m,ms){if(/postal address/i.test(m||"")&&typeof openAddr==="function"&&user){openAddr();m="Add your postal address to approve swaps"}const t=$("#toast");t.textContent=m;t.style.opacity=1;clearTimeout(tt);tt=setTimeout(()=>t.style.opacity=0,ms||2800)}
 function msg(el,text,ok){el.textContent=text||'';el.className='msg'+(text?(ok?' ok':' err'):'')}
 const remember=cs=>(cs||[]).forEach(c=>cardCache[c.id]=c);
 
 function go(v){for(const s of document.querySelectorAll('.view'))s.classList.toggle('on',s.id===v);for(const t of document.querySelectorAll('.tab'))t.setAttribute('aria-current',t.dataset.v===v);window.scrollTo(0,0);
- if(v==='vSwipe')loadDeck();setTimeout(fillAds,50);if(v==='vSwaps')loadSwaps();if(v==='vCards')renderCards();if(v==='vWish')loadWish();if(v==='vSettings'){loadSettings();pushUI()}if(v==='vAdmin'){loadAdmin();loadAdminPlus()}if(v==='vPlus')loadPlus();if(v==='vProfile'&&!profileOverride)showProfile(user&&names[user.id]);profileOverride=false}
+ if(v==='vSwipe')loadDeck();setTimeout(fillAds,50);if(v==='vSwaps')loadSwaps();if(v==='vCards')renderCards();if(v==='vWish')loadWish();if(v==='vSettings'){loadSettings();pushUI();if($('#addrModal').style.display!=='grid')$('#addrHome').appendChild($('#addrForm'))}if(v==='vAdmin'){loadAdmin();loadAdminPlus()}if(v==='vPlus')loadPlus();if(v==='vProfile'&&!profileOverride)showProfile(user&&names[user.id]);profileOverride=false}
 $('#tabs').addEventListener('click',e=>{const t=e.target.closest('.tab');if(!t)return;go(t.dataset.v)});
 
 // PHOTO VIEWER
@@ -959,21 +971,33 @@ async function setUser(u){if((u&&u.id)===(user&&user.id))return;user=u||null;$('
 // CARDS
 async function loadCards(){const {data,error}=await sb.from('cards').select('*').eq('owner',user.id).in('status',['active','locked','collection','paused']).order('created_at',{ascending:false});
  if(error){toast('Could not load your cards');return}myCards=data;await loadCosts();remember(data);const saved=store.get('sp.active');const act=myCards.filter(c=>c.status==='active');active=act.find(c=>c.id===saved)||act[0]||null}
-function cardRow(c){const act=c.status==='active',lk=c.status==='locked';return `<div class="row crow">${mini(c)}<div class="t"><b>${esc(c.name)}</b>${!safeUrl(c.photo_url)&&!lk?`<button class="lnk" data-photo="${c.id}">Add photos</button>`:''}<small>${money(c.value)} · ${esc(c.condition)}${act||lk?` · ${tLabel(c.tier)} pool`:''}<span class="cx"><button class="lnk" data-cost="${c.id}">${costs[c.id]!=null?'Paid '+money(costs[c.id]):'Paid?'}</button>${costs[c.id]!=null&&c._now!=null?` <b class="${c._now>=costs[c.id]?'gain':'loss'}">${signed(c._now-costs[c.id])}</b>`:''}${safeUrl(c.photo_url)?`${c.grade?`<button class="gpill" data-grade="${c.id}">${gradeLabel(c.grade)}</button>`:`<button class="lnk" data-grade="${c.id}">AI grade</button>`}`:''}</span>${c.set_name?`<br>${esc(c.set_name)}${c.rarity?' · '+esc(c.rarity):''}`:''}${lk?(c.variant?`${c.set_name?' · ':'<br>'}${VARS[c.variant]}`:''):`${c.set_name?' · ':'<br>'}<button class="lnk" data-var="${c.id}">${c.variant?VARS[c.variant]:'Set version'}</button>`}</small></div><div class="acts">${plan.plus&&act?`<button class="sm boost${boosted(c)?' on':''}" data-boost="${c.id}" aria-label="Boost ${esc(c.name)}">${boosted(c)?'Boosted':'Boost'}</button>`:''}<button class="sm star${c.showcase?' on':''}" data-star="${c.id}" aria-label="${c.showcase?'Remove from':'Add to'} your top 3" aria-pressed="${!!c.showcase}">★</button>${lk?'<span class="pill y">In a swap</span>':act?(active&&active.id===c.id?'<span class="sm on">Swiping</span>':`<button class="sm" data-use="${c.id}">Use</button>`):''}${lk?'':`<button class="sm" data-move="${c.id}">Move</button><button class="sm" data-del="${c.id}" aria-label="Remove ${esc(c.name)}">✕</button>`}</div></div>`}
+function cardRow(c){const act=c.status==='active',lk=c.status==='locked';const pl=costs[c.id]!=null&&c._now!=null?c._now-costs[c.id]:null;
+ return `<div class="row crow" data-sheet="${c.id}" role="button" tabindex="0" aria-label="${esc(c.name)} options">${mini(c)}<div class="t"><b>${esc(c.name)}</b><small>${money(c.value)} · ${esc(c.condition)}${c.variant?' · '+VARS[c.variant]:''}</small><span class="cx">${lk?'<span class="pill y">In a swap</span>':''}${act&&active&&active.id===c.id?'<span class="pill b">Swiping</span>':''}${c.showcase?'<span class="pill">★ Top 3</span>':''}${boosted(c)?'<span class="pill">Boosted</span>':''}${c.grade?`<span class="gpill">${gradeLabel(c.grade)}</span>`:''}${pl!=null?`<b class="${pl>=0?'gain':'loss'}">${signed(pl)}</b>`:''}${!safeUrl(c.photo_url)?'<span class="pill">No photo</span>':''}</span></div><span class="chev" aria-hidden="true">›</span></div>`}
+let delArm=null;function confirmDel(id){if(delArm===id){delArm=null;return true}delArm=id;toast('Tap Remove card again to confirm');setTimeout(()=>{$('#cardSheet').style.display='grid'},0);return false}
+function openSheet(c){if(!c)return;const act=c.status==='active',lk=c.status==='locked',ph=!!safeUrl(c.photo_url);const B=(attr,label)=>`<button ${attr}="${c.id}">${label}</button>`;
+ $('#csHead').innerHTML=`<div class="row" style="border:0;padding:0 0 8px">${mini(c)}<div class="t"><b>${esc(c.name)}</b><small>${money(c.value)} · ${esc(c.condition)}${c.set_name?' · '+esc(c.set_name):''}</small></div></div>`;
+ $('#csOpts').innerHTML=lk?'<p class="sub">This card is in a swap. Manage it in the Swaps tab.</p>'+B('data-cost',costs[c.id]!=null?'What I paid: '+money(costs[c.id]):'Add what I paid'):
+  (act&&!(active&&active.id===c.id)?B('data-use','Swipe with this card'):'')+(plan.plus&&act?B('data-boost',boosted(c)?'Boosted':'Boost for 24 hours'):'')
+  +(!ph?B('data-photo','Add photos'):'')+(ph?B('data-star',c.showcase?'Remove from top 3':'Add to top 3'):'')
+  +(ph?B('data-grade',c.grade?'AI grade: '+gradeLabel(c.grade).replace('AI ',''):'Get AI grade'):'')
+  +B('data-var',c.variant?'Version: '+VARS[c.variant]:'Set version')+B('data-cost',costs[c.id]!=null?'What I paid: '+money(costs[c.id]):'Add what I paid')
+  +B('data-move',act?'Move to collection or pause':'Put up for swap / move')+B('data-del','Remove card');
+ $('#cardSheet').style.display='grid'}
+$('#csX').addEventListener('click',()=>$('#cardSheet').style.display='none');
 function renderCards(skipCol){const sw=myCards.filter(c=>['active','locked'].includes(c.status)),col=myCards.filter(c=>c.status==='collection'),pau=myCards.filter(c=>c.status==='paused');
  const tot=l=>money(l.reduce((a,c)=>a+Number(c.value||0),0));const sec=(t,sub,list,empty)=>`<h3 class="grp">${t} <span>${list.length}</span>${list.length?`<em>${tot(list)}</em>`:''}</h3>${sub?`<p class="sub">${sub}</p>`:''}${list.length?list.map(cardRow).join(''):`<p class="none">${empty}</p>`}`;
- $('#cardList').innerHTML=myCards.length?sec('Up for swap','',sw,'No swap cards. Tap Move on a card to list it.')+(col.length?sec('Collection','Cards you own but are keeping. Nobody else sees these.',col,''):'')+(pau.length?sec('Paused','Hidden from the pools until you move them back.',pau,''):''):'<p class="none">No cards yet. Add your first one below.</p>';if(myCards.length)$('#cardList').insertAdjacentHTML('beforeend',`<div class="cltot">Total of the values you entered: <b>${tot(myCards)}</b> <button class="link" id="csvBtn">Download as spreadsheet</button></div>`);renderShowcase();if(!skipCol)renderCollection()}
+ $('#cardList').innerHTML=myCards.length?sec('Up for swap','',sw,'No swap cards. Tap Move on a card to list it.')+(col.length?sec('Collection','Only you can see these.',col,''):'')+(pau.length?sec('Paused','',pau,''):''):'<p class="none">No cards yet. <button class="lnk" data-gotab="add">Add your first card</button></p>';if(myCards.length)$('#cardList').insertAdjacentHTML('beforeend',`<div class="cltot">Total of the values you entered: <b>${tot(myCards)}</b> <button class="link" id="csvBtn">Download as spreadsheet</button></div>`);renderShowcase();if(!skipCol)renderCollection()}
 let moveCard=null;
 function openMove(c){moveCard=c;$('#mvTitle').textContent=c.name;for(const b of document.querySelectorAll('#mvOpts button'))b.classList.toggle('on',b.dataset.to===c.status);$('#moveModal').style.display='grid'}
 async function setStatus(c,to){const {error}=await sb.rpc('set_card_status',{p_card:c.id,p_status:to});if(error){toast(error.message);return false}
  if(to==='removed')myCards=myCards.filter(x=>x.id!==c.id);else c.status=to;
  if(active&&active.id===c.id&&to!=='active'){active=myCards.find(x=>x.status==='active')||null;if(active)store.set('sp.active',active.id)}
  if(!active&&to==='active'){active=c;store.set('sp.active',c.id)}renderCards();return true}
-function renderShowcase(){const by={};myCards.forEach(c=>{if(c.showcase)by[c.showcase]=c});
+function renderShowcase(){const by={};myCards.forEach(c=>{if(c.showcase)by[c.showcase]=c});$('#showcase').hidden=!Object.keys(by).length;
  $('#showcase').innerHTML=[1,2,3].map(n=>{const c=by[n],u=c&&safeUrl(c.photo_url);
   return c?`<button class="sc s${n}" data-view="${c.id}" aria-label="Showcase card ${n}: ${esc(c.name)}">${u?`<img src="${esc(u)}" alt="">`:`<span>${esc(c.name)}</span>`}<span class="fo"></span><span class="num">${n}</span></button>`
    :`<div class="sc s${n} vacant">${n===2?'★ Your top card':'★'}</div>`}).join('')}
-$('#cardList').addEventListener('click',async e=>{if(e.target.dataset.photo){openPhotos(myCards.find(x=>x.id===e.target.dataset.photo));return}if(e.target.dataset.var){openVar(myCards.find(x=>x.id===e.target.dataset.var));return}if(e.target.dataset.cost){openCost(myCards.find(x=>x.id===e.target.dataset.cost));return}if(e.target.dataset.grade){openGrade(myCards.find(x=>x.id===e.target.dataset.grade));return}if(e.target.id==='csvBtn'){const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const lab={active:'Up for swap',locked:'In a swap',collection:'Collection',paused:'Paused'};const rows=[['Name','Set','Rarity','Condition','Value (GBP)','Market now (GBP)','Paid (GBP)','AI grade','Where','Added'],...myCards.map(c=>[c.name,c.set_name,c.rarity,c.condition,Number(c.value).toFixed(2),c._now!=null?Number(c._now).toFixed(2):'',costs[c.id]!=null?costs[c.id].toFixed(2):'',c.grade&&c.grade.overall!=null?c.grade.overall:'',lab[c.status]||c.status,new Date(c.created_at).toLocaleDateString('en-GB')])];const blob=new Blob([rows.map(r=>r.map(q).join(',')).join('\n')],{type:'text/csv'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='binderswap-cards.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);return}const u=e.target.dataset.use,d=e.target.dataset.del,st=e.target.dataset.star;
+const cardAct=async e=>{if(e.target.dataset.photo){openPhotos(myCards.find(x=>x.id===e.target.dataset.photo));return}if(e.target.dataset.var){openVar(myCards.find(x=>x.id===e.target.dataset.var));return}if(e.target.dataset.cost){openCost(myCards.find(x=>x.id===e.target.dataset.cost));return}if(e.target.dataset.grade){openGrade(myCards.find(x=>x.id===e.target.dataset.grade));return}if(e.target.id==='csvBtn'){const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const lab={active:'Up for swap',locked:'In a swap',collection:'Collection',paused:'Paused'};const rows=[['Name','Set','Rarity','Condition','Value (GBP)','Market now (GBP)','Paid (GBP)','AI grade','Where','Added'],...myCards.map(c=>[c.name,c.set_name,c.rarity,c.condition,Number(c.value).toFixed(2),c._now!=null?Number(c._now).toFixed(2):'',costs[c.id]!=null?costs[c.id].toFixed(2):'',c.grade&&c.grade.overall!=null?c.grade.overall:'',lab[c.status]||c.status,new Date(c.created_at).toLocaleDateString('en-GB')])];const blob=new Blob([rows.map(r=>r.map(q).join(',')).join('\n')],{type:'text/csv'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='binderswap-cards.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);return}const u=e.target.dataset.use,d=e.target.dataset.del,st=e.target.dataset.star;
  if(e.target.dataset.move){openMove(myCards.find(x=>x.id===e.target.dataset.move));return}
  if(d&&myCards.find(x=>x.id===d&&x.status!=='active')){if(await setStatus(myCards.find(x=>x.id===d),'removed'))toast('Card removed');return}
  if(e.target.dataset.boost){const c=myCards.find(x=>x.id===e.target.dataset.boost);if(boosted(c))return toast('Already boosted');e.target.disabled=true;const {data,error}=await sb.rpc('boost_card',{p_card:c.id});e.target.disabled=false;if(error)return toast(error.message);c.boosted_until=data;renderCards();toast('Boosted for 24 hours. It shows first in its pool.');loadPlan();return}
@@ -982,7 +1006,10 @@ $('#cardList').addEventListener('click',async e=>{if(e.target.dataset.photo){ope
   e.target.disabled=true;const {error}=await sb.rpc('set_showcase',{p_card:c.id,p_slot:slot});e.target.disabled=false;
   if(error)return toast(error.message);c.showcase=slot;renderCards();toast(slot?'Added to your top 3':'Removed from your top 3');return}
  if(u){active=myCards.find(c=>c.id===u);store.set('sp.active',u);renderCards();toast(`Swiping with ${active.name}`)}
- if(d){const {error}=await sb.from('cards').update({status:'removed'}).eq('id',d);if(error)return toast('Could not remove it');myCards=myCards.filter(c=>c.id!==d);if(active&&active.id===d)active=myCards.find(c=>c.status==='active')||null;renderCards();toast('Card removed')}});
+ if(d){const {error}=await sb.from('cards').update({status:'removed'}).eq('id',d);if(error)return toast('Could not remove it');myCards=myCards.filter(c=>c.id!==d);if(active&&active.id===d)active=myCards.find(c=>c.status==='active')||null;renderCards();toast('Card removed')}};
+$('#cardList').addEventListener('click',e=>{if(e.target.dataset.gotab)return cardsTab(e.target.dataset.gotab);if(e.target.id==='csvBtn')return cardAct(e);if(e.target.closest('[data-view]'))return;const r=e.target.closest('[data-sheet]');if(r)openSheet(myCards.find(x=>x.id===r.dataset.sheet))});
+$('#cardList').addEventListener('keydown',e=>{const r=e.target.closest&&e.target.closest('[data-sheet]');if(r&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openSheet(myCards.find(x=>x.id===r.dataset.sheet))}});
+$('#csOpts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('#cardSheet').style.display='none';const del=b.dataset.del;if(del&&!confirmDel(del))return;cardAct({target:b})});
 $('#tierChips').innerHTML=TIERS.map((t,i)=>`<b data-i="${i}">${tLabel(i)}</b>`).join('');
 function checkAdd(){const v=toGBP(parseFloat($('#cVal').value)),n=$('#cName').value.trim();for(const b of document.querySelectorAll('#tierChips b'))b.classList.toggle('hit',!isNaN(v)&&+b.dataset.i===tierOf(v));$('#cAdd').disabled=!(n.length>=2&&v>=0&&front)}
 $('#cName').addEventListener('input',checkAdd);$('#cVal').addEventListener('input',checkAdd);
@@ -1126,10 +1153,10 @@ $('#cAdd').addEventListener('click',async()=>{const m=$('#cardMsg');{const nm=$(
  finally{$('#cAdd').textContent='Add card';checkAdd()}});
 
 // ADDRESS
-async function loadAddress(){const {data}=await sb.from('addresses').select('*').maybeSingle();if(data){$('#adName').value=data.full_name;$('#adL1').value=data.line1;$('#adL2').value=data.line2||'';$('#adCity').value=data.city;$('#adPost').value=data.postcode}}
+async function loadAddress(){const {data}=await sb.from('addresses').select('*').maybeSingle();hasAddr=!!data;if(data){$('#adName').value=data.full_name;$('#adL1').value=data.line1;$('#adL2').value=data.line2||'';$('#adCity').value=data.city;$('#adPost').value=data.postcode}}
 $('#adSave').addEventListener('click',async()=>{const m=$('#adMsg');const row={user_id:user.id,full_name:$('#adName').value.trim(),line1:$('#adL1').value.trim(),line2:$('#adL2').value.trim()||null,city:$('#adCity').value.trim(),postcode:$('#adPost').value.trim().toUpperCase(),updated_at:new Date().toISOString()};
  if(row.full_name.length<2||row.line1.length<2||row.city.length<2||row.postcode.length<4)return msg(m,'Please fill in your name, address line 1, town and postcode.');
- const {error}=await sb.from('addresses').upsert(row);msg(m,error?'Could not save: '+error.message:'Address saved.',!error)});
+ const {error}=await sb.from('addresses').upsert(row);msg(m,error?'Could not save: '+error.message:'Address saved.',!error);if(!error){hasAddr=true;if($('#addrModal').style.display==='grid'){closeAddr();toast('Address saved')}}});
 
 // SWIPE
 async function namesFor(ids){const need=[...new Set(ids)].filter(i=>i&&!names[i]);await Promise.all([need.length?sb.from('profiles').select('id,username').in('id',need).then(({data})=>(data||[]).forEach(p=>names[p.id]=p.username)):null,statsFor(ids)])}
@@ -1311,8 +1338,8 @@ const ONB=[['Add your cards','Snap the front and back. We sort each card into a 
  ['Swipe to find swaps','Swipe right on cards you want. If they want yours too, it\'s a match. Or browse every price and make an offer with up to 3 cards.','<svg viewBox="0 0 64 64"><rect x="8" y="12" width="30" height="42" rx="6" fill="#ff7a5c" stroke="#fff" stroke-width="4" transform="rotate(-12 23 33)"/><rect x="26" y="10" width="30" height="42" rx="6" fill="#5b9cff" stroke="#fff" stroke-width="4" transform="rotate(10 41 31)"/></svg>'],
  ['Check, post, enjoy','Both of you inspect the photos and approve. Then post with tracking, confirm when it arrives, and rate each other.','<svg viewBox="0 0 64 64"><rect x="8" y="16" width="48" height="34" rx="6" fill="#3ec46d" stroke="#fff" stroke-width="4"/><path d="M22 33l7 7 13-14" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>']];
 let onbI=0;function onbShow(){const [t,b,ic]=ONB[onbI];$('#onbBody').innerHTML=`<div class="onbic">${ic}</div><h3>${t}</h3><p class="sub">${b}</p>`;$('#onbDots').innerHTML=ONB.map((_,i)=>`<i class="${i===onbI?'on':''}"></i>`).join('');$('#onbNext').textContent=onbI===ONB.length-1?'Start swapping':'Next';$('#onbSkip').hidden=onbI===ONB.length-1}
-function onbDone(){store.set('sp.onb','1');$('#onbModal').style.display='none';showInst()}
-function maybeOnboard(){if(store.get('sp.onb'))return showInst();onbI=0;onbShow();$('#onbModal').style.display='grid'}
+function onbDone(){store.set('sp.onb','1');$('#onbModal').style.display='none';showInst();maybeAskAddress()}
+function maybeOnboard(){if(store.get('sp.onb')){maybeAskAddress();return showInst()}onbI=0;onbShow();$('#onbModal').style.display='grid'}
 $('#onbNext').addEventListener('click',()=>{if(onbI<ONB.length-1){onbI++;onbShow()}else onbDone()});$('#onbSkip').addEventListener('click',onbDone);
 
 
@@ -1400,6 +1427,7 @@ async function renderCollection(){const box=$('#colBox');if(!box||!user)return;c
  const first=pts.length?pts[0].v:total,chg=total-first;
  const pl=paidTot?paidNow-paidTot:null;
  const movers=list.filter(c=>costs[c.id]!=null).map(c=>({c,d:c._now-costs[c.id]})).sort((a,b)=>Math.abs(b.d)-Math.abs(a.d)).slice(0,3);
+ const cm=$('#colMini');cm.hidden=false;cm.innerHTML=`<span>Collection value</span><span><b>${money(total)}</b>${pts.length>1?` <span class="${chg>=0?'gain':'loss'}">${signed(chg)}</span>`:''} ›</span>`;
  box.innerHTML=`<div class="colv"><div class="colhd"><div><small>Collection value</small><b>${money(total)}</b>${pts.length>1?`<span class="${chg>=0?'gain':'loss'}">${signed(chg)}${pct(chg,first)} in ${colRange===7?'7 days':colRange===30?'30 days':'a year'}</span>`:''}</div><div class="mseg rng">${[7,30,365].map(n=>`<button data-rng="${n}" aria-selected="${colRange===n}">${n===365?'1Y':n+'D'}</button>`).join('')}</div></div>
  ${chartSVG(pts)}
  <div class="colstats"><div><small>Cards</small><b>${list.length}</b></div><div><small>Live prices</small><b>${live}/${list.length}</b></div><div><small>Profit / loss</small><b class="${pl==null?'':pl>=0?'gain':'loss'}">${pl==null?'–':signed(pl)}</b></div></div>
@@ -1499,6 +1527,18 @@ $('#sbBody').addEventListener('click',e=>{const r=e.target.closest('[data-sb]');
 $('#sbBack').addEventListener('click',()=>{curSet=null;sbFilter='all';$('#sbBack').hidden=true;$('#sbQ').hidden=false;$('#sbTitle').textContent='Browse by set';renderSetList()});
 $('#sbQ').addEventListener('input',()=>{if(allSets)renderSetList()});
 $('#swSets').addEventListener('click',openSetBrowser);$('#wSets').addEventListener('click',openSetBrowser);
+
+// MY CARDS TABS
+function cardsTab(t){for(const b of document.querySelectorAll('.cseg button'))b.setAttribute('aria-selected',b.dataset.cs===t);for(const sec of document.querySelectorAll('.csec'))sec.hidden=sec.dataset.cs!==t;store.set('sp.ctab',t);if(t==='value')renderCollection()}
+document.querySelector('.cseg').addEventListener('click',e=>{const b=e.target.closest('[data-cs]');if(b)cardsTab(b.dataset.cs)});
+$('#colMini').addEventListener('click',()=>cardsTab('value'));
+cardsTab(store.get('sp.ctab')||'cards');
+// ADDRESS: asked once after sign-up, kept in Settings
+let hasAddr=false;
+function openAddr(){$('#addrSlot').appendChild($('#addrForm'));$('#addrModal').style.display='grid'}
+function closeAddr(){$('#addrHome').appendChild($('#addrForm'));$('#addrModal').style.display='none'}
+$('#addrLater').addEventListener('click',()=>{store.set('sp.addrAsked','1');closeAddr()});
+function maybeAskAddress(){if(user&&!hasAddr&&!store.get('sp.addrAsked'))setTimeout(openAddr,400)}
 
 // MONEY: price history (Plus), wishlist price targets (Plus), ads for free users, admin settings
 const recorded=new Set();function recordPrice(id,v,gbp){const k=id+'|'+(v||'');if(!user||recorded.has(k)||!(gbp>0))return;recorded.add(k);const day=new Date().toISOString().slice(0,10),sk='sp.rp.'+k;if(store.get(sk)===day)return;store.set(sk,day);sb.rpc('record_price',{p_tcg:id,p_variant:v||'',p_gbp:gbp}).then(()=>{},()=>{})}
