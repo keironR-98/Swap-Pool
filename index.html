@@ -922,11 +922,12 @@ async function loadPlus(){await loadPlan();const box=$('#plusBox');const price=e
   const nb=plan.next_boost&&new Date(plan.next_boost)>new Date()?new Date(plan.next_boost).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'}):null;
   box.innerHTML=`<div class="pcard"><b>You're a Plus member</b>${until?`<p class="sub">Until ${until}</p>`:''}<p class="sub">${nb?`Your next free boost is ready ${nb}.`:'Your weekly boost is ready. Tap Boost on a card in My cards.'}</p></div>`;return}
  if(!plan.live){box.innerHTML=`<div class="pcard"><b>Coming soon</b><p class="sub">Plus will be ${price}. Join the waitlist and we'll let you know when it launches.</p>${plan.on_waitlist?'<p><strong>You\'re on the waitlist ✓</strong></p><button class="sm" id="plusLeave">Leave waitlist</button>':'<button class="go" id="plusJoin">Join the waitlist</button>'}</div>`}
- else{const link=typeof plan.link==='string'&&/^https:\/\//.test(plan.link)?plan.link:'';
-  box.innerHTML=`<div class="pcard"><b>${price}</b><p class="sub">Cancel any time.</p>${link?`<a class="go" style="display:grid;place-items:center;text-decoration:none" href="${esc(link)}" target="_blank" rel="noopener">Get Plus</a><p class="sub" style="margin-top:8px">Use your BinderSwap email.</p>`:'<p class="sub">Payments open soon.</p>'}</div>`}
+ else{let link=typeof plan.link==='string'&&/^https:\/\//.test(plan.link)?plan.link:'';if(link){try{const u=new URL(link);u.searchParams.set('client_reference_id',user.id);if(user.email)u.searchParams.set('prefilled_email',user.email);link=u.toString()}catch(e){}}
+  box.innerHTML=`<div class="pcard"><b>${price}</b><p class="sub">Cancel any time.</p>${link?`<a class="go" style="display:grid;place-items:center;text-decoration:none" href="${esc(link)}" target="_blank" rel="noopener">Get Plus</a><p class="sub" style="margin-top:8px">Plus switches on as soon as you've paid.</p>`:'<p class="sub">Payments open soon.</p>'}</div>`}
  if($('#plusJoin'))$('#plusJoin').onclick=async()=>{const {error}=await sb.from('plus_waitlist').insert({});if(error&&!/duplicate/i.test(error.message))return toast('Could not join: '+error.message);toast("You're on the Plus waitlist");loadPlus()};
  if($('#plusLeave'))$('#plusLeave').onclick=async()=>{await sb.from('plus_waitlist').delete().eq('user_id',user.id);loadPlus()}}
 $('#sPlus').addEventListener('click',()=>go('vPlus'));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&user&&$('#vPlus').classList.contains('on'))loadPlus()});
 async function loadAdminPlus(cmd,val,days){const {data,error}=await sb.rpc('admin_plus',{p_action:cmd||'status',p_value:val||null,p_days:days||30});
  if(error){toast(error.message);return}const live=data.live===true;
  $('#aPlusStat').textContent=`Plus is ${live?'ON':'OFF'} · ${data.members} member${data.members===1?'':'s'} · ${data.waitlist} on the waitlist${data.link?' · payment link set':' · no payment link yet'}`;
