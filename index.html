@@ -403,6 +403,7 @@ h2.sec{font-size:19px!important;margin-top:24px}
 .ptabs{display:none}body.personal .ptabs{display:flex;justify-content:space-around;width:100%}body.personal .stabs{display:none}
 body.personal #bellBtn,body.personal #ticker,body.personal .cseg,body.personal #fab,body.personal .adslot,body.personal .addas,body.personal #tierChips,body.personal #showcase,body.personal #bulkBtn,body.personal #authSwap,body.personal #vCards .csec[data-cs=add] .foot,body.personal #gsBox,body.personal .steps3{display:none!important}
 .gpgrid{display:grid;grid-template-columns:1fr auto;gap:6px 10px;align-items:center;margin:8px 0}.gpgrid input{width:96px;min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 8px}.gpgrid a{font-size:12px}
+.nsgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-height:420px;overflow-y:auto;margin:4px 0 12px}.nsgrid button{border:1px solid var(--line);background:var(--card-bg);border-radius:10px;padding:5px;text-align:center;color:var(--ink);font:12px Inter,sans-serif}.nsgrid button.on{outline:2px solid var(--acc)}.nsgrid img,.nsgrid .noimg{width:100%;aspect-ratio:63/88;object-fit:cover;border-radius:6px;display:grid;place-items:center;background:var(--bg)}.nsgrid b{display:block;font-size:12px;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nsgrid small{display:block;color:var(--soft);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nsug .found{margin:0 0 12px}
 .gpauto{margin:6px 0}.gpauto a{font-size:12px}
 .gpres{background:var(--bg);border-radius:12px;padding:10px 12px;font-size:14px;margin:8px 0}.gpres b.big{font-size:18px}
 .folder{border:1px solid var(--line);border-radius:14px;background:var(--card-bg);margin:0 0 10px;padding:0 12px}.folder>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:12px 0}.folder>summary::-webkit-details-marker{display:none}.folder>summary::after{content:"›";margin-left:auto;color:var(--soft);transform:rotate(90deg)}.folder[open]>summary::after{transform:rotate(-90deg)}.folder .fic{font-size:22px}.folder .flogo{width:64px;height:34px;display:grid;place-items:center;flex:none;font-size:22px}.folder .flogo img{max-width:64px;max-height:34px;object-fit:contain}.folder .ft{display:flex;flex-direction:column}.folder .ft small{color:var(--soft);font-size:13px}.folder[open]{padding-bottom:6px}
@@ -470,7 +471,8 @@ details.sgrp{border:1px solid var(--line);border-radius:14px;background:var(--ca
     <div class="pick" id="pBack"><span class="pv"><b>Back photo</b>Recommended</span><div class="pbtn"><button type="button" class="sm p" data-cam="back">Camera</button><label class="sm">Gallery<input type="file" id="fBack" accept="image/*"></label></div></div>
   </div>
   <div class="scan" id="scan" hidden></div>
-  <label class="f"><span>Card name</span><input id="cName" maxlength="60" placeholder="e.g. Grimmsnarl V 114/189"></label>
+  <label class="f"><span>Card name</span><input id="cName" maxlength="60" placeholder="Type a Pokémon, e.g. Maushold" autocomplete="off"></label>
+  <div class="nsug" id="nameSug"></div>
   <div class="two"><label class="f"><span>Set / collection</span><input id="cSet" maxlength="60" placeholder="Filled in from the photo"></label><label class="f"><span>Rarity</span><input id="cRarity" maxlength="40" placeholder="e.g. Ultra Rare"></label></div>
   <div class="three">
     <label class="f"><span>Value <span class="cursym">£</span></span><input id="cVal" type="number" min="0" step="0.5" inputmode="decimal"></label>
@@ -1121,7 +1123,7 @@ $('#cardList').addEventListener('click',e=>{if(e.target.dataset.gotab)return car
 $('#cardList').addEventListener('keydown',e=>{const r=e.target.closest&&e.target.closest('[data-sheet]');if(r&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openSheet(myCards.find(x=>x.id===r.dataset.sheet))}});
 $('#csOpts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('#cardSheet').style.display='none';const del=b.dataset.del;if(del&&!confirmDel(del))return;cardAct({target:b})});
 $('#tierChips').innerHTML=TIERS.map((t,i)=>`<b data-i="${i}">${tLabel(i)}</b>`).join('');
-function checkAdd(){const v=toGBP(parseFloat($('#cVal').value)),n=$('#cName').value.trim();if($('#bigTip'))$('#bigTip').hidden=!(v>=50);for(const b of document.querySelectorAll('#tierChips b'))b.classList.toggle('hit',!isNaN(v)&&+b.dataset.i===tierOf(v));$('#cAdd').disabled=!(n.length>=2&&v>=0&&front)}
+function checkAdd(){const v=toGBP(parseFloat($('#cVal').value)),n=$('#cName').value.trim();if($('#bigTip'))$('#bigTip').hidden=!(v>=50);for(const b of document.querySelectorAll('#tierChips b'))b.classList.toggle('hit',!isNaN(v)&&+b.dataset.i===tierOf(v));$('#cAdd').disabled=!(n.length>=2&&v>=0&&(front||(PERSONAL&&chosenTcg)))}
 $('#cName').addEventListener('input',checkAdd);$('#cVal').addEventListener('input',checkAdd);
 async function shrink(file){const bmp=await createImageBitmap(file);const s=Math.min(1,1400/Math.max(bmp.width,bmp.height));const cv=document.createElement('canvas');cv.width=Math.round(bmp.width*s);cv.height=Math.round(bmp.height*s);cv.getContext('2d').drawImage(bmp,0,0,cv.width,cv.height);return await new Promise(r=>cv.toBlob(r,'image/jpeg',.85))}
 const PV={front:'<b>Front photo</b>Required. We\'ll try to fill in the name for you.',back:'<b>Back photo</b>Recommended'};
@@ -1254,11 +1256,11 @@ $('#cAdd').addEventListener('click',async()=>{const m=$('#cardMsg');{const nm=$(
  if(!PERSONAL&&plan.live&&!plan.plus&&myCards.length>=10)return msg(m,'Free accounts can list up to 10 cards at once. Remove one, or get BinderSwap Plus for unlimited cards.');
  const lim=PERSONAL?Infinity:valueLimit(mySwaps);if(toGBP(parseFloat($('#cVal').value))>=lim)return msg(m,mySwaps<3?`New traders can add cards worth up to ${money(40)}. Complete 3 swaps to become Trusted (up to ${money(150)}), and 25 to become a Pro trader (no limit). You've completed ${mySwaps}.`:`Trusted traders can add cards worth up to ${money(150)}. Complete 25 swaps to become a Pro trader with no limit. You've completed ${mySwaps}.`);
  $('#cAdd').disabled=true;$('#cAdd').textContent='Uploading…';
- try{const photo_url=await upload(front,'front');const back_url=back?await upload(back,'back'):null;
+ try{const photo_url=front?await upload(front,'front'):null;const back_url=back?await upload(back,'back'):null;
   const asCol=PERSONAL||(document.querySelector('input[name=addAs]:checked')||{}).value==='collection';if(!asCol&&window._shot){msg(m,'This photo looks like a screenshot or a picture from online. Take a real photo of your card to swap it, or choose Collection only.');return}const {data,error}=await sb.from('cards').insert({status:asCol?'collection':'active',lang:$('#cLang').value||'en',variant:$('#cVar').value||null,tcg_id:chosenTcg,name:$('#cName').value.trim(),value:Math.round(toGBP(parseFloat($('#cVal').value))*100)/100,condition:$('#cCond').value,notes:$('#cNotes').value.trim()||null,set_name:$('#cSet').value.trim()||null,rarity:$('#cRarity').value.trim()||null,photo_url,back_url}).select().single();
   if(error)throw error;
   msg(m);myCards.unshift(data);remember([data]);if(!active&&data.status==='active'){active=data;store.set('sp.active',data.id)}
-  $('#cNotes').value='';$('#cVar').value='';for(const o of $('#cVar').options)o.hidden=false;$('#cSet').value='';$('#cRarity').value='';$('#cName').value='';$('#cVal').value='';front=back=null;chosenTcg=null;$('#pFront .pv').innerHTML=PV.front;$('#pBack .pv').innerHTML=PV.back;$('#scan').hidden=true;scanId++;renderCards();if(PERSONAL){const f=(data.set_name||'').trim()||'Other cards';try{const op=new Set(JSON.parse(store.get('sp.fopen')||'[]'));op.add(f);store.set('sp.fopen',JSON.stringify([...op]))}catch(e){}renderCards();toast(`Added to your ${f} folder`)}else toast(data.status==='collection'?'Added to your collection':`Added to the ${tLabel(data.tier)} pool`)}
+  $('#cNotes').value='';$('#cVar').value='';for(const o of $('#cVar').options)o.hidden=false;$('#cSet').value='';$('#cRarity').value='';$('#cName').value='';$('#cVal').value='';front=back=null;chosenTcg=null;$('#pFront .pv').innerHTML=PV.front;$('#pBack .pv').innerHTML=PV.back;$('#scan').hidden=true;$('#nameSug').innerHTML='';scanId++;renderCards();if(PERSONAL){const f=(data.set_name||'').trim()||'Other cards';try{const op=new Set(JSON.parse(store.get('sp.fopen')||'[]'));op.add(f);store.set('sp.fopen',JSON.stringify([...op]))}catch(e){}renderCards();toast(`Added to your ${f} folder`)}else toast(data.status==='collection'?'Added to your collection':`Added to the ${tLabel(data.tier)} pool`)}
  catch(err){msg(m,'Could not add the card: '+(err.message||err))}
  finally{$('#cAdd').textContent='Add card';checkAdd()}});
 
@@ -1762,6 +1764,20 @@ async function findSet(c){if(!c)return;$('#listTitle').textContent='Which one is
  box.onclick=async e=>{const b=e.target.closest('[data-pick]');if(!b)return;box.onclick=null;$('#listModal').style.display='none';const nm=await assignSet(c,list[+b.dataset.pick]);if(nm)toast(`Moved to your ${nm} folder`)}}
 let autoSetDone=new Set();
 async function autoSets(){for(const c of myCards.filter(c=>!c.set_name&&!c.tcg_id&&!autoSetDone.has(c.id))){autoSetDone.add(c.id);const list=await setCandidates(c);const sets=new Set(list.map(x=>setIdOf(x.id)));if(list.length&&sets.size===1)await assignSet(c,list[0])}}
+
+if(PERSONAL){try{PV.front='<b>Front photo</b>Optional. Snap it and we\'ll find the card, or just type the name below.';$('#pFront .pv').innerHTML=PV.front}catch(e){}}
+// type a name, pick the exact card from every print
+let nsT=null,nsQ='',nsList=[];
+$('#cName').addEventListener('input',()=>{chosenTcg=null;clearTimeout(nsT);const q=baseName($('#cName').value);if(q.length<3){$('#nameSug').innerHTML='';return}nsT=setTimeout(()=>nameSuggest(q),450)});
+async function nameSuggest(q){nsQ=q;const box=$('#nameSug');box.innerHTML='<p class="sub"><span class="spin"></span> Finding every version…</p>';await loadSetList();
+ const r=await fetch('https://api.tcgdex.net/v2/en/cards?name='+encodeURIComponent(q)).then(r=>r.ok?r.json():[]).catch(()=>[]);if(nsQ!==q)return;
+ const idx={};(allSets||[]).forEach((s,i)=>idx[s.id]=i);nsList=(r||[]).filter(x=>x&&x.id).sort((a,b)=>(idx[setIdOf(b.id)]??-1)-(idx[setIdOf(a.id)]??-1)).slice(0,60);
+ if(!nsList.length){box.innerHTML='<p class="tiny">No cards found with that name. Check the spelling.</p>';return}
+ box.innerHTML=`<p class="tiny">${nsList.length} version${nsList.length===1?'':'s'} found. Tap yours:</p><div class="nsgrid">${nsList.map((x,i)=>{const st=(allSets||[]).find(s=>s.id===setIdOf(x.id));return `<button type="button" data-ns="${i}">${x.image?`<img loading="lazy" src="${esc(x.image)}/low.webp" alt="">`:`<span class="noimg">${esc(x.name)}</span>`}<b>${esc(x.name)}</b><small>${esc(st?st.name:setIdOf(x.id)||'')} · ${esc(x.localId)}</small></button>`}).join('')}</div>`}
+$('#nameSug').addEventListener('click',async e=>{const b=e.target.closest('[data-ns]');if(!b)return;const x=nsList[+b.dataset.ns];b.classList.add('on');const d=await tcgFull(x.id);if(!d)return toast('Could not load that card');
+ fillFromCard(d);$('#nameSug').innerHTML=`<div class="found">${d.image?`<img src="${esc(d.image)}/low.webp" alt="">`:''}<div><b>${esc(d.name)} ${esc(d.localId)}</b><small>${esc(d.set?d.set.name:'')}${d.rarity?' · '+esc(d.rarity):''}</small><button type="button" class="link" id="nsAgain">Not this one</button></div></div>`;
+ const p=await marketPrice(d.id,$('#cVar').value||null);if(p&&p.gbp&&!$('#cVal').value){$('#cVal').value=toLocal(p.gbp).toFixed(2);checkAdd()}});
+document.addEventListener('click',e=>{if(e.target.id==='nsAgain'){chosenTcg=null;nameSuggest(baseName($('#cName').value));checkAdd()}});
 
 // SWAP CHAINS: three traders, each gets a card they want
 async function loadChains(){const box=$('#chainBox');if(!box||!user)return;await sb.rpc('find_chains').then(()=>{},()=>{});const {data}=await sb.rpc('my_chains');const list=data||[];
