@@ -403,6 +403,7 @@ h2.sec{font-size:19px!important;margin-top:24px}
 .ptabs{display:none}body.personal .ptabs{display:flex;justify-content:space-around;width:100%}body.personal .stabs{display:none}
 body.personal #bellBtn,body.personal #ticker,body.personal .cseg,body.personal #fab,body.personal .adslot,body.personal .addas,body.personal #tierChips,body.personal #showcase,body.personal #bulkBtn,body.personal #authSwap,body.personal #vCards .csec[data-cs=add] .foot,body.personal #gsBox,body.personal .steps3{display:none!important}
 .gpgrid{display:grid;grid-template-columns:1fr auto;gap:6px 10px;align-items:center;margin:8px 0}.gpgrid input{width:96px;min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 8px}.gpgrid a{font-size:12px}
+.gpauto{margin:6px 0}.gpauto a{font-size:12px}
 .gpres{background:var(--bg);border-radius:12px;padding:10px 12px;font-size:14px;margin:8px 0}.gpres b.big{font-size:18px}
 .folder{border:1px solid var(--line);border-radius:14px;background:var(--card-bg);margin:0 0 10px;padding:0 12px}.folder>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:12px 0}.folder>summary::-webkit-details-marker{display:none}.folder>summary::after{content:"›";margin-left:auto;color:var(--soft);transform:rotate(90deg)}.folder[open]>summary::after{transform:rotate(-90deg)}.folder .fic{font-size:22px}.folder .ft{display:flex;flex-direction:column}.folder .ft small{color:var(--soft);font-size:13px}.folder[open]{padding-bottom:6px}
 .pnote{font-size:13px;color:var(--soft);background:var(--card-bg);border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin:0 0 10px}
@@ -1706,16 +1707,16 @@ async function openGP(c){if(!c)return;gpCard=c;$('#gpTitle').textContent=c.name;
  const q=[c.name,c.set_name].filter(Boolean).join(' ');const L=g=>`<a href="${esc(ebayUrl(q+' '+g,true))}" target="_blank" rel="noopener">eBay sold ›</a>`;
  const lg=likelyGrade(c.grade);
  $('#gpBody').innerHTML=`<p class="sub">Raw value: <b>${money(raw)}</b>${c.grade&&c.grade.overall!=null?` · AI grade <b>${esc(String(c.grade.overall))}</b>`:''}</p>${lg?`<p class="sub">From the AI grade: <b>${lg}</b></p>`:'<p class="sub">Get an AI grade first to see which grade is likely.</p>'}
- <p class="tiny">Tap eBay sold to see what graded copies actually sold for, then type the prices in. They're saved on this phone.</p>
+ <div class="gpauto" id="gpAuto"></div>
  <div class="gpgrid">${[['p10','PSA 10'],['p9','PSA 9'],['p8','PSA 8'],['c10','CGC 10']].map(([k,l])=>`<span><b>${l}</b> ${L(l)}</span><input data-gpk="${k}" type="number" min="0" step="1" inputmode="decimal" placeholder="${cur.sym}" value="${v[k]!=null?toLocal(v[k]).toFixed(0):''}">`).join('')}
  <span><b>Grading cost</b> <small class="tiny">fee + postage both ways</small></span><input data-gpk="fee" type="number" min="0" step="1" inputmode="decimal" value="${toLocal(v.fee!=null?v.fee:25).toFixed(0)}"></div>
- <div class="gpres" id="gpRes"></div>`;gpCalc()}
+ <div class="gpres" id="gpRes"></div><p class="tiny">You can change any price. Your numbers are kept.</p>`;gpCalc();gpLookup(c,false)}
 function gpCalc(){const c=gpCard;if(!c)return;const v=gpGet(c.id);const raw=c._now!=null?c._now:Number(c.value)||0;const fee=v.fee!=null?v.fee:25;const o=c.grade&&c.grade.overall!=null?Number(c.grade.overall):null;
  const exp=o==null?null:o>=9.5?(v.p10!=null&&v.p9!=null?0.4*v.p10+0.6*v.p9:null):o>=8.5?(v.p9!=null&&v.p8!=null?0.5*v.p9+0.5*v.p8:null):(v.p8!=null?v.p8:null);
  const line=(l,p)=>p!=null?`<div>${l}: <b class="${p-fee-raw>=0?'gain':'loss'}">${signed(p-fee-raw)}</b> vs keeping it raw</div>`:'';
  $('#gpRes').innerHTML=(v.p10==null&&v.p9==null&&v.p8==null)?'Add at least one graded price to see if grading is worth it.':
   `${exp!=null?`<div>Expected from your AI grade: <b class="big ${exp-fee-raw>=0?'gain':'loss'}">${signed(exp-fee-raw)}</b></div><p class="tiny">${exp-fee-raw>=0?'Grading looks worth it.':'Probably not worth grading at this grade.'}</p>`:''}${line('If it gets a PSA 10',v.p10)}${line('If it gets a PSA 9',v.p9)}${line('If it gets a PSA 8',v.p8)}`}
-$('#gpBody').addEventListener('input',e=>{const k=e.target.dataset.gpk;if(!k||!gpCard)return;const v=gpGet(gpCard.id);const n=parseFloat(e.target.value);if(n>=0)v[k]=toGBP(n);else delete v[k];store.set(gpKey(gpCard.id),JSON.stringify(v));gpCalc()});
+$('#gpBody').addEventListener('input',e=>{const k=e.target.dataset.gpk;if(!k||!gpCard)return;const v=gpGet(gpCard.id);if(v._ai)delete v._ai[k];const n=parseFloat(e.target.value);if(n>=0)v[k]=toGBP(n);else delete v[k];store.set(gpKey(gpCard.id),JSON.stringify(v));gpCalc()});
 $('#gpX').addEventListener('click',()=>$('#gpModal').style.display='none');
 document.addEventListener('click',e=>{if(e.target.dataset&&e.target.dataset.gpfrom&&gradeCard){$('#gradeModal').style.display='none';openGP(myCards.find(x=>x.id===gradeCard.id)||gradeCard)}});
 function openGPshow(){$('#gpModal').style.display='grid'}
@@ -1725,6 +1726,18 @@ if(PERSONAL)setTimeout(()=>{for(const sm of document.querySelectorAll('#vSetting
 if(PERSONAL){const sp=$('#sPlus');if(sp)sp.hidden=true}
 
 if(PERSONAL){const h=$('#cardsH');if(h)h.textContent='Portfolio';$('#cardList').addEventListener('toggle',e=>{const d=e.target;if(!d.classList||!d.classList.contains('folder'))return;let op;try{op=new Set(JSON.parse(store.get('sp.fopen')||'[]'))}catch(x){op=new Set()}if(d.open)op.add(d.dataset.f);else op.delete(d.dataset.f);store.set('sp.fopen',JSON.stringify([...op]))},true)}
+
+const GPMAP={psa10:'p10',psa9:'p9',psa8:'p8',cgc10:'c10'};
+async function gpLookup(c,refresh){const box=$('#gpAuto');if(!box||!c)return;box.innerHTML='<p class="sub"><span class="spin"></span> Looking up recent sold prices for graded copies…</p>';
+ let r;try{r=await sb.functions.invoke('graded-prices',{body:{card:c.id,refresh:!!refresh}})}catch(e){r={error:e}}
+ if(gpCard!==c)return;const d=r&&r.data;
+ if(!d||!d.ok){let m='Couldn\'t look up prices right now.';try{const ctx=r.error&&r.error.context;if(ctx&&ctx.json){const j=await ctx.json();if(j.message)m=j.message}}catch(e){}box.innerHTML=`<p class="sub">${esc(m)} Use the eBay sold links instead. <button class="lnk" id="gpRetry">Try again</button></p>`;return}
+ const v=gpGet(c.id);v._ai=v._ai||{};let filled=0;for(const [src,k] of Object.entries(GPMAP)){if(d[src]!=null&&(v[k]==null||v._ai[k])){v[k]=d[src];v._ai[k]=true;filled++}}store.set(gpKey(c.id),JSON.stringify(v));
+ for(const [src,k] of Object.entries(GPMAP)){const inp=document.querySelector(`#gpBody [data-gpk=${k}]`);if(inp&&v[k]!=null&&v._ai[k])inp.value=toLocal(v[k]).toFixed(0)}
+ const any=Object.keys(GPMAP).some(k=>d[k]!=null);const conf={plenty:'lots of recent sales',some:'a few recent sales',few:'very few sales, so treat these as rough'}[d.sales_found]||'';
+ box.innerHTML=any?`<p class="sub">🔎 Filled in from ${conf}${d.note?': '+esc(d.note):''}</p>${(d.sources||[]).length?`<p class="tiny">Sources: ${d.sources.map(x=>`<a href="${esc(safeUrl(x.url)||'#')}" target="_blank" rel="noopener">${esc(x.title)}</a>`).join(' · ')}</p>`:''}<p class="tiny">AI search of the web${d.at?', '+new Date(d.at).toLocaleDateString('en-GB',{day:'numeric',month:'short'}):''}. Check eBay sold before relying on it. <button class="lnk" id="gpRetry">Refresh</button></p>`
+  :`<p class="sub">No graded sales found for this card. It may rarely be graded. <button class="lnk" id="gpRetry">Try again</button></p>`;gpCalc()}
+$('#gpBody').addEventListener('click',e=>{if(e.target.id==='gpRetry'&&gpCard)gpLookup(gpCard,true)});
 
 // SWAP CHAINS: three traders, each gets a card they want
 async function loadChains(){const box=$('#chainBox');if(!box||!user)return;await sb.rpc('find_chains').then(()=>{},()=>{});const {data}=await sb.rpc('my_chains');const list=data||[];
