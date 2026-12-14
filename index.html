@@ -374,6 +374,15 @@ header.top,.top{background:var(--bg)!important;animation:none!important;color:va
 .streak{display:inline-flex;align-items:center;gap:4px;font:700 13px Inter,sans-serif;background:light-dark(#fff3e0,#3a2a12);color:light-dark(#b45309,#fbbf24);border-radius:999px;padding:4px 10px}
 .ptr{position:fixed;left:50%;top:8px;transform:translate(-50%,-60px);transition:transform .2s;z-index:40;background:var(--card-bg);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font:600 13px Inter,sans-serif;box-shadow:0 4px 12px rgba(0,0,0,.15)}.ptr.on{transform:translate(-50%,0)}
 .tlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px;margin:8px 0}.tlist div{text-align:center;font-size:12px}.tlist .mini{width:100%;height:auto;aspect-ratio:63/88}.tlist small{display:block;color:var(--soft)}
+.steps5{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:6px 0 12px}.steps5 span{display:grid;gap:4px;font:600 10px Inter,sans-serif;color:var(--soft);text-align:center}.steps5 i{display:block;height:5px;border-radius:3px;background:var(--line)}.steps5 .d i{background:var(--ok)}.steps5 .d{color:var(--ink)}.steps5 .now i{background:var(--acc)}.steps5 .now{color:var(--acc)}
+.fab{position:fixed;right:max(16px,calc(50% - 224px));bottom:calc(80px + env(safe-area-inset-bottom));width:56px;height:56px;border-radius:50%;border:0;background:var(--acc);color:#fff;font:400 32px/1 Inter,sans-serif;box-shadow:inset 0 0 0 2px var(--gold),0 8px 20px rgba(37,99,235,.35);z-index:6;cursor:pointer}.fab[hidden]{display:none}.fab:active{transform:scale(.94)}
+body{font-variant-numeric:tabular-nums}
+.sm{min-height:44px}.mini{border-radius:8px!important}
+.view.on{animation:fadein .22s ease-out}@keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+button:active:not(:disabled){transform:scale(.97)}.card,.crow{transition:transform .15s}
+.toast{bottom:calc(92px + env(safe-area-inset-bottom))!important;transition:opacity .2s,transform .2s!important;transform:translate(-50%,8px)}
+h2.sec{font-size:19px!important;margin-top:24px}
+@media (prefers-reduced-motion:reduce){.view.on{animation:none}}
 .swtools{gap:6px}.swtools button{padding:7px 12px}
 .gpill,.gradeb{background:light-dark(#eef3ff,#1b2744)!important;color:var(--acc)!important}
 
@@ -522,6 +531,7 @@ header.top,.top{background:var(--bg)!important;animation:none!important;color:va
   <p class="sub" id="aPlusStat">Loading…</p>
   <div class="btns" style="margin-bottom:10px"><button class="sm p" id="aPlusOn">Switch Plus on</button><button class="sm" id="aPlusOff">Switch Plus off</button></div>
   <label class="f"><span>Payment link (from Stripe, starts with https://)</span><div class="addwish"><input id="aLink" placeholder="https://buy.stripe.com/..." autocomplete="off"><button class="sm" id="aLinkSave">Save</button></div></label>
+  <label class="f"><span>Yearly payment link and price</span><div class="addwish"><input id="aLinkY" placeholder="https://buy.stripe.com/…"><input id="aPriceY" placeholder="£29.99 a year" style="max-width:40%"><button class="sm" id="aYearSave">Save</button></div></label>
   <label class="f"><span>Plus price shown</span><div class="addwish"><input id="aPrice" placeholder="£3.49 a month" maxlength="40"><button class="sm" id="aPriceSave">Save</button></div></label>
   <label class="f"><span>eBay Partner Network campaign ID</span><div class="addwish"><input id="aEbay" placeholder="e.g. 5338000000" inputmode="numeric"><button class="sm" id="aEbaySave">Save</button></div></label>
   <label class="f"><span>AdSense publisher ID and ad unit ID</span><div class="addwish"><input id="aAdC" placeholder="ca-pub-…"><input id="aAdS" placeholder="Ad unit ID" inputmode="numeric" style="max-width:40%"><button class="sm" id="aAdSave">Save</button></div></label>
@@ -564,7 +574,7 @@ header.top,.top{background:var(--bg)!important;animation:none!important;color:va
   <div class="msg" id="adMsg"></div>
   <button class="go" id="adSave">Save address</button>
   </div></div>
-  <div class="btns" style="margin:8px 0 0"><button class="sm p" id="sPlus">BinderSwap Plus</button><button class="sm p" id="sAdmin" hidden>Admin dashboard</button><button class="sm" id="sOut">Log out</button><a class="sm" href="terms.html" style="display:grid;place-items:center;text-decoration:none">Terms</a><a class="sm" href="privacy.html" style="display:grid;place-items:center;text-decoration:none">Privacy</a></div>
+  <div class="btns" style="margin:8px 0 0"><button class="sm p" id="sPlus">BinderSwap Plus</button><button class="sm p" id="sAdmin" hidden>Admin dashboard</button><button class="sm" id="sOut">Log out</button><a class="sm" href="help.html" style="display:grid;place-items:center;text-decoration:none">Help</a><a class="sm" href="terms.html" style="display:grid;place-items:center;text-decoration:none">Terms</a><a class="sm" href="privacy.html" style="display:grid;place-items:center;text-decoration:none">Privacy</a></div>
   <h2 class="sec">Your data</h2>
   
   <button class="sm" id="sExport">Download my data</button>
@@ -622,6 +632,7 @@ header.top,.top{background:var(--bg)!important;animation:none!important;color:va
   <button class="go" id="offGo" disabled>Send offer</button>
   <button class="link" id="offX" style="width:100%">Cancel</button>
 </div></div>
+<button class="fab" id="fab" aria-label="Add a card" hidden>+</button>
 <div class="toast" id="toast"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
@@ -653,11 +664,11 @@ const valueLimit=n=>n>=25?Infinity:n>=3?150:40;
 const trust=id=>{const s=stats[id];if(!s||!s.swaps)return 'New trader';return `${level(s.swaps)} · ${s.swaps} swap${s.swaps===1?'':'s'}`+(s.total?` · ${Math.round(s.positive/s.total*100)}% positive`:'')};
 async function statsFor(ids){const need=[...new Set(ids)].filter(Boolean);if(!need.length)return;const {data}=await sb.rpc('trader_stats',{p_ids:need});(data||[]).forEach(r=>stats[r.user_id]=r)}
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};region=store.get('sp.region')||'UK';
-let tt;function toast(m,ms){if(/postal address/i.test(m||"")&&typeof openAddr==="function"&&user){openAddr();m="Add your postal address to approve swaps"}const t=$("#toast");t.textContent=m;t.style.opacity=1;clearTimeout(tt);tt=setTimeout(()=>t.style.opacity=0,ms||2800)}
+let tt;function toast(m,ms){const tEl=$('#toast');if(tEl){tEl.style.transform='translate(-50%,0)';clearTimeout(toast.t2);toast.t2=setTimeout(()=>tEl.style.transform='translate(-50%,8px)',ms||2800)}if(/postal address/i.test(m||"")&&typeof openAddr==="function"&&user){openAddr();m="Add your postal address to approve swaps"}const t=$("#toast");t.textContent=m;t.style.opacity=1;clearTimeout(tt);tt=setTimeout(()=>t.style.opacity=0,ms||2800)}
 function msg(el,text,ok){el.textContent=text||'';el.className='msg'+(text?(ok?' ok':' err'):'')}
 const remember=cs=>(cs||[]).forEach(c=>cardCache[c.id]=c);
 
-function go(v){for(const s of document.querySelectorAll('.view'))s.classList.toggle('on',s.id===v);for(const t of document.querySelectorAll('.tab'))t.setAttribute('aria-current',t.dataset.v===v||(t.dataset.v==='vCards'&&(v==='vWish'||v==='vSets')));window.scrollTo(0,0);
+let navPop=false;function go(v){if(!navPop&&user&&history.state?.v!==v)history.pushState({v},'');navPop=false;if(user&&['vSwipe','vSwaps','vCards','vWish','vProfile'].includes(v))store.set('sp.view',v);const fb=$('#fab');if(fb)fb.hidden=!(user&&['vSwipe','vCards','vWish'].includes(v));for(const s of document.querySelectorAll('.view'))s.classList.toggle('on',s.id===v);for(const t of document.querySelectorAll('.tab'))t.setAttribute('aria-current',t.dataset.v===v||(t.dataset.v==='vCards'&&(v==='vWish'||v==='vSets')));window.scrollTo(0,0);
  if(v==='vSwipe'){loadDeck();renderGS()}setTimeout(fillAds,50);if(v==='vSwaps')loadSwaps();if(v==='vCards')renderCards();if(v==='vWish')loadWish();if(v==='vSettings'){loadSettings();pushUI();if($('#addrModal').style.display!=='grid')$('#addrHome').appendChild($('#addrForm'))}if(v==='vAdmin'){loadAdmin();loadAdminPlus()}if(v==='vPlus')loadPlus();if(v==='vProfile'&&!profileOverride)showProfile(user&&names[user.id]);profileOverride=false}
 $('#tabs').addEventListener('click',e=>{const t=e.target.closest('.tab');if(!t)return;go(t.dataset.v)});
 
@@ -952,7 +963,7 @@ async function loadPlus(){await loadPlan();const box=$('#plusBox');const price=e
   box.innerHTML=`<div class="pcard"><b>You're a Plus member</b>${until?`<p class="sub">Until ${until}</p>`:''}<p class="sub">${nb?`Your next free boost is ready ${nb}.`:'Your weekly boost is ready. Tap Boost on a card in My cards.'}</p></div>`;return}
  if(!plan.live){box.innerHTML=`<div class="pcard"><b>Coming soon</b><p class="sub">Plus will be ${price}. Join the waitlist and we'll let you know when it launches.</p>${plan.on_waitlist?'<p><strong>You\'re on the waitlist ✓</strong></p><button class="sm" id="plusLeave">Leave waitlist</button>':'<button class="go" id="plusJoin">Join the waitlist</button>'}</div>`}
  else{let link=typeof plan.link==='string'&&/^https:\/\//.test(plan.link)?plan.link:'';if(link){try{const u=new URL(link);u.searchParams.set('client_reference_id',user.id);if(user.email)u.searchParams.set('prefilled_email',user.email);link=u.toString()}catch(e){}}
-  box.innerHTML=`<div class="pcard"><b>${price}</b><p class="sub">Cancel any time.</p>${link?`<a class="go" style="display:grid;place-items:center;text-decoration:none" href="${esc(link)}" target="_blank" rel="noopener">Get Plus</a><p class="sub" style="margin-top:8px">Plus switches on as soon as you've paid.</p>`:'<p class="sub">Payments open soon.</p>'}</div>`}
+  box.innerHTML=`<div class="pcard"><b>${price}</b><p class="sub">Cancel any time.</p>${link?`<a class="go" style="display:grid;place-items:center;text-decoration:none" href="${esc(link)}" target="_blank" rel="noopener">Get Plus</a>${(()=>{let ly=typeof plan.link_year==='string'&&/^https:\/\//.test(plan.link_year)?plan.link_year:'';if(ly){try{const u=new URL(ly);u.searchParams.set('client_reference_id',user.id);if(user.email)u.searchParams.set('prefilled_email',user.email);ly=u.toString()}catch(e){}}return ly?`<a class="sm" style="display:grid;place-items:center;text-decoration:none;margin-top:8px;min-height:48px" href="${esc(ly)}" target="_blank" rel="noopener">Or ${esc(plan.price_year||'yearly')}: save over 25%</a>`:''})()}<p class="sub" style="margin-top:8px">Plus switches on as soon as you've paid.</p>`:'<p class="sub">Payments open soon.</p>'}</div>`}
  if($('#plusJoin'))$('#plusJoin').onclick=async()=>{const {error}=await sb.from('plus_waitlist').insert({});if(error&&!/duplicate/i.test(error.message))return toast('Could not join: '+error.message);toast("You're on the Plus waitlist");loadPlus()};
  if($('#plusLeave'))$('#plusLeave').onclick=async()=>{await sb.from('plus_waitlist').delete().eq('user_id',user.id);loadPlus()}}
 $('#sPlus').addEventListener('click',()=>go('vPlus'));
@@ -985,7 +996,7 @@ try{const rf=new URLSearchParams(location.search).get('ref');if(rf)store.set('sp
 async function setUser(u){if((u&&u.id)===(user&&user.id))return;user=u||null;$('#outBtn').hidden=!user;$('#bellBtn').hidden=!user;if(!user)$('#instBar').hidden=true;$('#tabs').classList.toggle('on',!!user);loadTicker();
  if(!user){myCards=[];active=null;for(const s of document.querySelectorAll('.view'))s.classList.toggle('on',s.id==='vAuth');return}
  await Promise.all([loadCards(),loadAddress(),statsFor([user.id]),namesFor([user.id]),loadWishes(),loadPlan()]);touchStreak();setTimeout(renderGS,300);
- if(hashProfile())openProfile(hashProfile());else go(location.hash==='#swaps'?'vSwaps':(active?'vSwipe':'vCards'));loadRegion();checkWishHits().then(refreshBadge);maybeOnboard();setTimeout(maybeWhatsNew,1500);setSaved(savedList());const rf=store.get('sp.ref');if(rf){sb.rpc('set_referrer',{p_username:rf}).then(()=>store.set('sp.ref',''))}}
+ if(hashProfile())openProfile(hashProfile());else go(location.hash==='#swaps'?'vSwaps':(store.get('sp.view')||(active?'vSwipe':'vCards')));loadRegion();checkWishHits().then(refreshBadge);maybeOnboard();setTimeout(maybeWhatsNew,1500);setSaved(savedList());const rf=store.get('sp.ref');if(rf){sb.rpc('set_referrer',{p_username:rf}).then(()=>store.set('sp.ref',''))}}
 
 // CARDS
 async function loadCards(){const {data,error}=await sb.from('cards').select('*').eq('owner',user.id).in('status',['active','locked','collection','paused']).order('created_at',{ascending:false});
@@ -1289,7 +1300,7 @@ async function swapHTML(m){const me=m.side,them=me==='a'?'b':'a',who='@'+esc(nam
  else{pill='<span class="pill m">Complete</span>';
   body=rated.has(m.id)?'<p class="note">Swap complete. Thanks for rating. Enjoy your new card!</p>'
    :`<p class="note">Swap complete! How was swapping with ${who}? Your rating helps other traders.</p><div class="tags" id="tg-${m.id}">${TAGS.map(([k,l])=>`<button type="button" class="tagb" data-tag="${k}" aria-pressed="false">${l}</button>`).join('')}</div><div class="rate"><input id="rc-${m.id}" maxlength="200" placeholder="Comment (optional)"><button class="sm p" data-rate="1" data-m="${m.id}">Good</button><button class="sm" data-rate="0" data-m="${m.id}">Bad</button></div>`}
- return `<div class="swap"><div class="row">${mini(m.theirs)}<div class="t"><b>${esc(m.theirs.name)}</b><small>${ulink(m.theirs.owner)} · ${extraLine(m)}</small></div>${pill}</div><div class="steps">${[0,1,2,3].map(i=>`<i class="${i<n?'d':''}"></i>`).join('')}</div>${body}${notesHTML(m,who)}${timelineHTML(m,me,them,who)}</div>`}
+ return `<div class="swap"><div class="row">${mini(m.theirs)}<div class="t"><b>${esc(m.theirs.name)}</b><small>${ulink(m.theirs.owner)} · ${extraLine(m)}</small></div>${pill}</div><div class="steps5">${['Matched','Approved','Posted','Arrived','Done'].map((l,i)=>`<span class="${i<=n?'d':''}${i===n+1?' now':''}"><i></i>${l}</span>`).join('')}</div>${body}${notesHTML(m,who)}${timelineHTML(m,me,them,who)}</div>`}
 async function loadNotes(ids){swapNotes={};if(!ids.length)return;const {data}=await sb.from('swap_notes').select('*').in('match_id',ids).order('created_at').limit(300);(data||[]).forEach(n=>(swapNotes[n.match_id]=swapNotes[n.match_id]||[]).push(n))}
 async function loadHistory(){const box=$('#histList');const {data:mine}=await sb.from('cards').select('*').eq('owner',user.id).eq('status','swapped');
  if(!mine||!mine.length){box.innerHTML='<p class="none">No finished swaps yet.</p>';return}remember(mine);const ids=mine.map(c=>c.id);
@@ -1573,6 +1584,11 @@ async function profExtras(name,mine){const {data:t}=await sb.rpc('public_trade_l
  ${mine?`<div class="set" style="margin-top:10px"><span>Show my wishlist on my profile</span><div class="seg" id="shareWants"><button data-w="0" aria-pressed="${!plan.share_wants}">Off</button><button data-w="1" aria-pressed="${!!plan.share_wants}">On</button></div></div>`:''}`;
  const after=$('#profShow');if(after)after.insertAdjacentHTML('afterend',`<div id="profTrade">${html}</div>`);
  if($('#shareWants'))$('#shareWants').onclick=async e=>{const b=e.target.closest('[data-w]');if(!b)return;const on=b.dataset.w==='1';const {error}=await sb.rpc('set_share_wants',{p_on:on});if(error)return toast(error.message);plan.share_wants=on;toast(on?'Your wishlist now shows on your profile':'Wishlist hidden');showProfile(name)}}
+
+// BACK BUTTON + BIG ADD BUTTON + YEARLY PLUS ADMIN
+addEventListener('popstate',e=>{const v=e.state&&e.state.v;if(!user||!v)return;for(const m of document.querySelectorAll('.modal'))if(m.style.display==='grid'){m.style.display='none';history.pushState({v:document.querySelector('.view.on')?.id},'');return}navPop=true;go(v)});
+$('#fab').addEventListener('click',()=>{go('vCards');cardsTab('add');setTimeout(()=>$('#cName').scrollIntoView({block:'center'}),100)});
+$('#aYearSave').addEventListener('click',async()=>{await adm('link_year',$('#aLinkY').value.trim());await adm('price_year',$('#aPriceY').value.trim())});
 
 // MY CARDS TABS
 function cardsTab(t){if(t==='wish'){go('vWish');return}for(const b of document.querySelectorAll('.cseg button'))b.setAttribute('aria-selected',b.dataset.cs===t);for(const sec of document.querySelectorAll('.csec'))sec.hidden=sec.dataset.cs!==t;store.set('sp.ctab',t);if(t==='value')renderCollection()}
