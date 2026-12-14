@@ -1732,7 +1732,8 @@ if(PERSONAL){const h=$('#cardsH');if(h)h.textContent='Portfolio';$('#cardList').
 const GPMAP={psa10:'p10',psa9:'p9',psa8:'p8',cgc10:'c10'};
 async function gpLookup(c,refresh){const box=$('#gpAuto');if(!box||!c)return;box.innerHTML='<p class="sub"><span class="spin"></span> Looking up recent sold prices for graded copies…</p>';
  let r;try{r=await sb.functions.invoke('graded-prices',{body:{card:c.id,refresh:!!refresh}})}catch(e){r={error:e}}
- if(gpCard!==c)return;const d=r&&r.data;
+ if(gpCard!==c)return;let d=r&&r.data;
+ if(!d||!d.ok){const key=((c.tcg_id||`${c.name}|${c.set_name||''}`).toLowerCase())+'|'+(c.variant||'')+'|'+(c.lang||'en');for(let i=0;i<10&&gpCard===c;i++){const {data:h}=await sb.from('graded_prices').select('data,at').eq('key',key).maybeSingle();if(h&&Date.now()-new Date(h.at).getTime()<7*864e5){d={ok:true,at:h.at,...h.data};break}if(i===0)box.innerHTML='<p class="sub"><span class="spin"></span> Still working on it…</p>';await new Promise(z=>setTimeout(z,4000))}if(gpCard!==c)return}
  if(!d||!d.ok){let m='Couldn\'t look up prices right now.';try{const ctx=r.error&&r.error.context;if(ctx&&ctx.json){const j=await ctx.json();if(j.message)m=j.message}}catch(e){}box.innerHTML=`<p class="sub">${esc(m)} Use the eBay sold links instead. <button class="lnk" id="gpRetry">Try again</button></p>`;return}
  const v=gpGet(c.id);v._ai=v._ai||{};let filled=0;for(const [src,k] of Object.entries(GPMAP)){if(d[src]!=null&&(v[k]==null||v._ai[k])){v[k]=d[src];v._ai[k]=true;filled++}}store.set(gpKey(c.id),JSON.stringify(v));
  for(const [src,k] of Object.entries(GPMAP)){const inp=document.querySelector(`#gpBody [data-gpk=${k}]`);if(inp&&v[k]!=null&&v._ai[k])inp.value=toLocal(v[k]).toFixed(0)}
