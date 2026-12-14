@@ -383,6 +383,9 @@ button:active:not(:disabled){transform:scale(.97)}.card,.crow{transition:transfo
 .toast{bottom:calc(92px + env(safe-area-inset-bottom))!important;transition:opacity .2s,transform .2s!important;transform:translate(-50%,8px)}
 h2.sec{font-size:19px!important;margin-top:24px}
 @media (prefers-reduced-motion:reduce){.view.on{animation:none}}
+.round.super{width:52px;height:52px;align-self:center;color:#e0a100;font-size:22px}#vSwipe .acts{gap:14px}
+.wantn{display:block;color:var(--ok);font-weight:700;font-size:12px}
+.filt{flex-wrap:wrap}.filt #poolQ{flex:1 1 100%}.filt select{flex:1 1 0;max-width:none!important}
 .swtools{gap:6px}.swtools button{padding:7px 12px}
 .gpill,.gradeb{background:light-dark(#eef3ff,#1b2744)!important;color:var(--acc)!important}
 
@@ -395,7 +398,7 @@ h2.sec{font-size:19px!important;margin-top:24px}
 </head>
 <body>
 <div class="app">
-<header class="top"><div class="logo"><i aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><rect width="24" height="24" rx="5.3" fill="#ffcb05"/><rect x="1.2" y="1.2" width="21.6" height="21.6" rx="4.2" fill="#2563eb"/><g transform="translate(1.44 1.44) scale(0.88)"><g transform="rotate(-10 5.0 6.9)"><rect x="2.4" y="3.3" width="5.2" height="7.2" rx="1" fill="#fff"/><rect x="3.2" y="4.1" width="3.6" height="3.3" rx=".45" fill="#9dbbf7"/><rect x="3.2" y="8.1" width="3.6" height=".75" rx=".37" fill="#c9d8fb"/></g><g transform="rotate(10 19.0 17.1)"><rect x="16.4" y="13.5" width="5.2" height="7.2" rx="1" fill="#fff"/><rect x="17.2" y="14.3" width="3.6" height="3.3" rx=".45" fill="#9dbbf7"/><rect x="17.2" y="18.3" width="3.6" height=".75" rx=".37" fill="#c9d8fb"/></g><g fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M10.2 7h9.6M17 4.2l2.8 2.8-2.8 2.8"/><path d="M13.8 17.1H4.2M7 14.3l-2.8 2.8 2.8 2.8"/></g></g></svg></i><span class="lt">BinderSwap</span></div><div class="hbtns"><button class="bell" id="bellBtn" hidden aria-label="Notifications"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><b id="bellN"></b></button><button class="ghost" id="outBtn" hidden>Log out</button></div></header>
+<header class="top"><div class="logo"><i aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><rect width="24" height="24" rx="5.3" fill="#2563eb"/><g transform="translate(0.96 0.96) scale(0.92)"><g transform="rotate(-10 5.0 6.9)"><rect x="2.4" y="3.3" width="5.2" height="7.2" rx="1" fill="#fff"/><rect x="3.2" y="4.1" width="3.6" height="3.3" rx=".45" fill="#9dbbf7"/><rect x="3.2" y="8.1" width="3.6" height=".75" rx=".37" fill="#c9d8fb"/></g><g transform="rotate(10 19.0 17.1)"><rect x="16.4" y="13.5" width="5.2" height="7.2" rx="1" fill="#fff"/><rect x="17.2" y="14.3" width="3.6" height="3.3" rx=".45" fill="#9dbbf7"/><rect x="17.2" y="18.3" width="3.6" height=".75" rx=".37" fill="#c9d8fb"/></g><g fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M10.2 7h9.6M17 4.2l2.8 2.8-2.8 2.8"/><path d="M13.8 17.1H4.2M7 14.3l-2.8 2.8 2.8 2.8"/></g></g></svg></i><span class="lt">BinderSwap</span></div><div class="hbtns"><button class="bell" id="bellBtn" hidden aria-label="Notifications"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><b id="bellN"></b></button><button class="ghost" id="outBtn" hidden>Log out</button></div></header>
 <div class="instbar" id="instBar" hidden><span>Add BinderSwap to your home screen</span><button class="sm p" id="instGo">Install</button><button class="sm" id="instX" aria-label="Not now">✕</button></div>
 <div class="ticker" id="ticker" hidden aria-label="Live swaps"><span class="live">Live</span><div class="tkw"><div class="tk" id="tk"></div></div></div>
 
@@ -426,9 +429,11 @@ h2.sec{font-size:19px!important;margin-top:24px}
   <button class="colmini" id="colMini" hidden></button>
   <div class="show" id="showcase" aria-label="Your top 3 cards"></div>
   <div id="cardList"></div>
+  <button class="sm" id="bulkBtn" style="margin-top:10px" hidden>Put several up for swap</button>
   </div>
   <div class="csec" data-cs="add">
   <p class="sub"><button class="lnk" id="qaBtn">Quick add without photos</button></p>
+  <p class="sub" style="margin:0 0 8px"><button class="lnk" id="tipsBtn">Photo tips</button></p>
   <div class="pics">
     <div class="pick" id="pFront"><span class="pv"><b>Front photo</b>Required. We'll try to fill in the name for you.</span><div class="pbtn"><button type="button" class="sm p" data-cam="front">Camera</button><label class="sm">Gallery<input type="file" id="fFront" accept="image/*"></label></div></div>
     <div class="pick" id="pBack"><span class="pv"><b>Back photo</b>Recommended</span><div class="pbtn"><button type="button" class="sm p" data-cam="back">Camera</button><label class="sm">Gallery<input type="file" id="fBack" accept="image/*"></label></div></div>
@@ -455,11 +460,12 @@ h2.sec{font-size:19px!important;margin-top:24px}
   <div class="remind" id="remind1" hidden></div>
   <div id="gsBox"></div>
   <div class="pool"><div class="mseg" role="tablist" aria-label="What to swipe"><button id="modePool" role="tab">My pool</button><button id="modeAll" role="tab">All cards</button></div><div class="mine" id="mineBox"></div></div>
-  <div class="filt"><input id="poolQ" placeholder="Search this pool" aria-label="Search this pool"><select id="poolTier" aria-label="Price range" hidden><option value="">Any price</option></select><select id="poolCond" aria-label="Condition"><option value="">Any condition</option><option>Near mint</option><option>Lightly played</option><option>Played</option></select></div>
+  <div class="filt"><input id="poolQ" placeholder="Search this pool" aria-label="Search this pool"><select id="poolTier" aria-label="Price range" hidden><option value="">Any price</option></select><select id="poolCond" aria-label="Condition"><option value="">Any condition</option><option>Near mint</option><option>Lightly played</option><option>Played</option></select><select id="poolMore" aria-label="More filters"><option value="">More</option><option value="reverse">Reverse holos</option><option value="holo">Holos</option><option value="first">1st editions</option><option value="graded">AI grade 8+</option><option value="back">Has back photo</option><option value="wish">On my wishlist</option></select></div>
   <div class="deck" id="deck" aria-live="polite"></div>
   <div class="acts">
     <button class="round undo" id="bUndo" aria-label="Undo last swipe" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
     <button class="round no" id="bNo" aria-label="Pass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <button class="round super" id="bSuper" aria-label="Super like: show you really want it">★</button>
     <button class="round yes" id="bYes" aria-label="Want this card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
     <button class="round undo save" id="bSave" aria-label="Save for later"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button>
   </div>
@@ -592,6 +598,8 @@ h2.sec{font-size:19px!important;margin-top:24px}
   <button class="tab" data-v="vCards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M12 9v6M9 12h6"/></svg>My cards<span class="n" id="wBadge"></span></button>
   <button class="tab" data-v="vProfile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Profile</button>
 </div></nav>
+<div class="modal" id="bulkModal" role="dialog" aria-label="Put several up for swap"><div class="mbox left"><h3>Put up for swap</h3><div id="bulkList" class="offlist"></div><p class="msg" id="bulkMsg"></p><button class="go" id="bulkGo">Put up for swap</button><button class="link" id="bulkX" style="width:100%">Cancel</button></div></div>
+<div class="modal" id="tipsModal" role="dialog" aria-label="Photo tips"><div class="mbox left"><h3>Photo tips</h3><ol class="steps2"><li>Take the card out of its sleeve.</li><li>Lay it on a plain dark surface.</li><li>Use daylight or a bright lamp from the side, so the holo doesn't glare.</li><li>Fill the frame with the card, straight on.</li><li>Take the back too: corners and edges show wear best there.</li></ol><button class="go" id="tipsX">Got it</button></div></div>
 <div class="modal" id="cardSheet" role="dialog" aria-label="Card options"><div class="mbox left"><div id="csHead"></div><div class="mvopts sheetopts" id="csOpts"></div><button class="link" id="csX" style="width:100%">Close</button></div></div>
 <div class="modal" id="addrModal" role="dialog" aria-label="Postal address"><div class="mbox left"><h3>Where should swapped cards be posted?</h3><p class="sub">Only shown to your swap partner, after you both approve. You can change it in Settings.</p><div id="addrSlot"></div><button class="link" id="addrLater" style="width:100%">Later</button></div></div>
 <div class="modal" id="tgtModal" role="dialog" aria-label="Price target"><div class="mbox left"><h3>Price target for <span id="tgtTitle"></span></h3><p class="sub">Only alert me when it's listed at or under:</p><label class="f"><span>Max value <span class="cursym">£</span></span><input id="tgtIn" type="number" min="0" step="0.5" inputmode="decimal"></label><button class="go" id="tgtSave">Save</button><button class="link" id="tgtClear" style="width:100%">No target</button><button class="link" id="tgtX" style="width:100%">Cancel</button></div></div>
@@ -668,7 +676,7 @@ let tt;function toast(m,ms){const tEl=$('#toast');if(tEl){tEl.style.transform='t
 function msg(el,text,ok){el.textContent=text||'';el.className='msg'+(text?(ok?' ok':' err'):'')}
 const remember=cs=>(cs||[]).forEach(c=>cardCache[c.id]=c);
 
-let navPop=false;function go(v){if(!navPop&&user&&history.state?.v!==v)history.pushState({v},'');navPop=false;if(user&&['vSwipe','vSwaps','vCards','vWish','vProfile'].includes(v))store.set('sp.view',v);const fb=$('#fab');if(fb)fb.hidden=!(user&&['vSwipe','vCards','vWish'].includes(v));for(const s of document.querySelectorAll('.view'))s.classList.toggle('on',s.id===v);for(const t of document.querySelectorAll('.tab'))t.setAttribute('aria-current',t.dataset.v===v||(t.dataset.v==='vCards'&&(v==='vWish'||v==='vSets')));window.scrollTo(0,0);
+let navPop=false;function go(v){if(!navPop&&user&&history.state?.v!==v)history.pushState({v},'');navPop=false;if(user&&['vSwipe','vSwaps','vCards','vWish','vProfile'].includes(v))store.set('sp.view',v);const fb=$('#fab');if(fb)fb.hidden=!(user&&['vCards','vWish'].includes(v));for(const s of document.querySelectorAll('.view'))s.classList.toggle('on',s.id===v);for(const t of document.querySelectorAll('.tab'))t.setAttribute('aria-current',t.dataset.v===v||(t.dataset.v==='vCards'&&(v==='vWish'||v==='vSets')));window.scrollTo(0,0);
  if(v==='vSwipe'){loadDeck();renderGS()}setTimeout(fillAds,50);if(v==='vSwaps')loadSwaps();if(v==='vCards')renderCards();if(v==='vWish')loadWish();if(v==='vSettings'){loadSettings();pushUI();if($('#addrModal').style.display!=='grid')$('#addrHome').appendChild($('#addrForm'))}if(v==='vAdmin'){loadAdmin();loadAdminPlus()}if(v==='vPlus')loadPlus();if(v==='vProfile'&&!profileOverride)showProfile(user&&names[user.id]);profileOverride=false}
 $('#tabs').addEventListener('click',e=>{const t=e.target.closest('.tab');if(!t)return;go(t.dataset.v)});
 
@@ -816,8 +824,9 @@ $('#sDel').addEventListener('click',async()=>{$('#sDel').disabled=true;const {er
 
 // POOL SEARCH, FILTER AND UNDO
 let deckAll=[],lastSwipe=null;
+function moreOk(c){const m=$('#poolMore')?$('#poolMore').value:'';if(!m)return true;if(m==='graded')return c.grade&&c.grade.overall>=8;if(m==='back')return!!safeUrl(c.back_url);if(m==='wish')return!!wished(c);return c.variant===m}
 function applyFilter(){const q=$('#poolQ').value.trim().toLowerCase(),cond=$('#poolCond').value;
- const tr=$('#poolTier').value;const savedIds=new Set(savedList().map(x=>x.id));deck=deckAll.filter(c=>!savedIds.has(c.id)&&(!q||String(c.name).toLowerCase().includes(q))&&(!cond||c.condition===cond)&&(tr===''||String(c.tier)===tr));sortDeck()}
+ const tr=$('#poolTier').value;const savedIds=new Set(savedList().map(x=>x.id));deck=deckAll.filter(c=>!savedIds.has(c.id)&&(!q||String(c.name).toLowerCase().includes(q))&&(!cond||c.condition===cond)&&(tr===''||String(c.tier)===tr)&&moreOk(c));sortDeck()}
 const SORTS=[['best','Best match'],['new','Newest'],['value','Closest value'],['rated','Top traders']];let sortMode=store.get('sp.sort')||'best';
 function sortDeck(){const ref=active?Number(active.value):0;if(sortMode==='new')deck.sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));else if(sortMode==='value')deck.sort((a,b)=>Math.abs(a.value-ref)-Math.abs(b.value-ref));else if(sortMode==='rated')deck.sort((a,b)=>((stats[b.owner]||{}).swaps||0)-((stats[a.owner]||{}).swaps||0));$('#swSort').textContent=''+SORTS.find(x=>x[0]===sortMode)[1]}
 $('#swSort').addEventListener('click',()=>{const i=SORTS.findIndex(x=>x[0]===sortMode);sortMode=SORTS[(i+1)%SORTS.length][0];if(sortMode==='value'&&browseAll&&!active)sortMode='rated';store.set('sp.sort',sortMode);applyFilter();renderDeck();toast('Sorted by '+SORTS.find(x=>x[0]===sortMode)[1].toLowerCase())});
@@ -882,21 +891,22 @@ async function offerData(offs){const ids=[...new Set(offs.flatMap(o=>[o.target_c
  if(ids.length){const {data}=await sb.from('cards').select('*').in('id',ids);remember(data);await namesFor([...offs.map(o=>o.from_user),...offs.map(o=>o.to_user)])}
  const ok=o=>cardCache[o.target_card]&&o.offered.every(id=>cardCache[id]);
  return{offersIn:offs.filter(o=>user&&o.to_user===user.id&&ok(o)),offersOut:offs.filter(o=>user&&o.from_user===user.id&&ok(o))}}
-function renderOffers(inn,out){const row=(o,incoming)=>{const t=cardCache[o.target_card],cs=o.offered.map(id=>cardCache[id]);const total=cs.reduce((a,c)=>a+Number(c.value),0);
+function renderOffers(inn,out){window._offIn=inn;const row=(o,incoming)=>{const t=cardCache[o.target_card],cs=o.offered.map(id=>cardCache[id]);const total=cs.reduce((a,c)=>a+Number(c.value),0);
   return `<div class="offer"><b>${incoming?`${ulink(o.from_user)} offers ${cs.length} card${cs.length>1?'s':''} for your ${esc(t.name)}`:`Your offer for ${esc(t.name)} (${ulink(o.to_user)})`}</b>
    <div class="minis">${cs.map(mini).join('')}<span>⇄</span>${mini(t)}</div>
-   <small style="color:var(--soft)">${cs.map(c=>esc(c.name)).join(' + ')} · worth ${money(total)} together · their card ${money(t.value)}</small>
-   <div class="btns" style="margin-top:8px">${incoming?`<button class="sm p" data-offa="accept" data-o="${o.id}">Accept</button><button class="sm" data-offa="decline" data-o="${o.id}">Decline</button>`:`<button class="sm" data-offa="withdraw" data-o="${o.id}">Withdraw</button>`}</div></div>`};
+   <small style="color:var(--soft)">${cs.map(c=>esc(c.name)).join(' + ')} · worth ${money(total)} · ${incoming?'your':'their'} card ${money(t.value)} · expires in ${Math.max(0,7-Math.floor((Date.now()-new Date(o.created_at))/864e5))} days</small>
+   <div class="btns" style="margin-top:8px">${incoming?`<button class="sm p" data-offa="accept" data-o="${o.id}">Accept</button><button class="sm" data-counter="${o.id}">Counter</button><button class="sm" data-offa="decline" data-o="${o.id}">Decline</button>`:`<button class="sm" data-offa="withdraw" data-o="${o.id}">Withdraw</button>`}</div></div>`};
  $('#offerBox').innerHTML=(inn.length||out.length)?`<h2 class="sec">Offers</h2>${inn.map(o=>row(o,true)).join('')}${out.map(o=>row(o,false)).join('')}`:''}
 $('#vSwaps').addEventListener('input',e=>{const id=e.target.dataset.trk;if(!id)return;const c=courier(e.target.value),el=$('#trk-'+id);if(el)el.textContent=c?`Looks like a ${c[0]} tracking number ✓`:e.target.value.replace(/\s/g,'').length>=8?'We don\'t recognise this format. Double-check it.':'Use tracked postage. We check the number looks real.'});
-$('#vSwaps').addEventListener('click',async e=>{const a=e.target.dataset.offa;if(!a)return;e.stopPropagation();
+$('#vSwaps').addEventListener('click',async e=>{if(e.target.dataset.counter){const o=(window._offIn||[]).find(x=>x.id===e.target.dataset.counter);if(!o)return;counterFor=o.target_card;await sb.rpc('answer_offer',{p_offer:o.id,p_action:'decline'});toast('Pick the card of theirs you would rather have',4000);openTraderCards(o.from_user);loadSwaps();return}const a=e.target.dataset.offa;if(!a)return;e.stopPropagation();
  if(a==='decline'||a==='withdraw'){if(e.target.dataset.sure!=='1'){e.target.dataset.sure='1';e.target.textContent='Tap again';return}}
  e.target.disabled=true;const {error}=await sb.rpc('answer_offer',{p_offer:e.target.dataset.o,p_action:a});
  if(error){e.target.disabled=false;return toast(error.message)}toast({accept:"Offer accepted. Check their photos, then approve.",decline:'Offer declined',withdraw:'Offer withdrawn'}[a]);loadSwaps()},true);
-function openOffer(c){if(!c)return;offTarget=c;$('#viewModal').style.display='none';msg($('#offMsg'));
+let counterFor=null;function openOffer(c){if(!c)return;offTarget=c;$('#viewModal').style.display='none';msg($('#offMsg'));
  const mineAvail=myCards.filter(x=>x.status==='active');
  $('#offFor').innerHTML=`For <b>${esc(c.name)}</b> (${money(c.value)}) from ${ulink(c.owner)}. Pick 1 to 3 of your cards. They decide if it's a good deal.`;
  $('#offList').innerHTML=mineAvail.length?mineAvail.map(x=>`<label><input type="checkbox" value="${x.id}">${mini(x).replace('<button class="mini"','<span class="mini"').replace('</button>','</span>').replace(/ data-view="[^"]*"/,'')}<span class="t">${esc(x.name)}<small>${money(x.value)} · ${esc(x.condition)}</small></span></label>`).join(''):'<p class="none">Add some cards in My cards first.</p>';
+ if(counterFor){const i=document.querySelector(`#offList input[value="${counterFor}"]`);if(i)i.checked=true;counterFor=null}
  updOffer();$('#offModal').style.display='grid'}
 function updOffer(){const picked=[...document.querySelectorAll('#offList input:checked')].map(i=>i.value);const total=picked.reduce((a,id)=>a+Number(cardCache[id].value),0);
  const need=offTarget.value*0.5,el=$('#offSum');let ok=false;
@@ -1002,7 +1012,7 @@ async function setUser(u){if((u&&u.id)===(user&&user.id))return;user=u||null;$('
 async function loadCards(){const {data,error}=await sb.from('cards').select('*').eq('owner',user.id).in('status',['active','locked','collection','paused']).order('created_at',{ascending:false});
  if(error){toast('Could not load your cards');return}myCards=data;await loadCosts();remember(data);const saved=store.get('sp.active');const act=myCards.filter(c=>c.status==='active');active=act.find(c=>c.id===saved)||act[0]||null}
 function cardRow(c){const act=c.status==='active',lk=c.status==='locked';const pl=costs[c.id]!=null&&c._now!=null?c._now-costs[c.id]:null;
- return `<div class="row crow" data-sheet="${c.id}" role="button" tabindex="0" aria-label="${esc(c.name)} options">${mini(c)}<div class="t"><b>${esc(c.name)}</b><small>${money(c.value)} · ${esc(c.condition)}${c.variant?' · '+VARS[c.variant]:''}</small><span class="cx">${lk?'<span class="pill y">In a swap</span>':''}${act&&active&&active.id===c.id?'<span class="pill b">Swiping</span>':''}${c.showcase?'<span class="pill">★ Top 3</span>':''}${boosted(c)?'<span class="pill">Boosted</span>':''}${c.grade?`<span class="gpill">${gradeLabel(c.grade)}</span>`:''}${pl!=null?`<b class="${pl>=0?'gain':'loss'}">${signed(pl)}</b>`:''}${!safeUrl(c.photo_url)?'<span class="pill">No photo</span>':''}</span></div><span class="chev" aria-hidden="true">›</span></div>`}
+ return `<div class="row crow" data-sheet="${c.id}" role="button" tabindex="0" aria-label="${esc(c.name)} options">${mini(c)}<div class="t"><b>${esc(c.name)}</b><small>${money(c.value)} · ${esc(c.condition)}${c.variant?' · '+VARS[c.variant]:''}</small><span class="cx">${lk?'<span class="pill y">In a swap</span>':''}${act&&active&&active.id===c.id?'<span class="pill b">Swiping</span>':''}${c.showcase?'<span class="pill">★ Top 3</span>':''}${boosted(c)?'<span class="pill">Boosted</span>':''}${c.grade?`<span class="gpill">${gradeLabel(c.grade)}</span>`:''}${pl!=null?`<b class="${pl>=0?'gain':'loss'}">${signed(pl)}</b>`:''}${!safeUrl(c.photo_url)?'<span class="pill">No photo</span>':''}${c._live&&c.value>0&&Math.abs(c._now-c.value)/c.value>0.4?`<span class="pill y">Market ${money(c._now)}</span>`:''}</span></div><span class="chev" aria-hidden="true">›</span></div>`}
 let delArm=null;function confirmDel(id){if(delArm===id){delArm=null;return true}delArm=id;toast('Tap Remove card again to confirm');setTimeout(()=>{$('#cardSheet').style.display='grid'},0);return false}
 function openSheet(c){if(!c)return;const act=c.status==='active',lk=c.status==='locked',ph=!!safeUrl(c.photo_url);const B=(attr,label)=>`<button ${attr}="${c.id}">${label}</button>`;
  $('#csHead').innerHTML=`<div class="row" style="border:0;padding:0 0 8px">${mini(c)}<div class="t"><b>${esc(c.name)}</b><small>${money(c.value)} · ${esc(c.condition)}${c.set_name?' · '+esc(c.set_name):''}</small></div></div>`;
@@ -1016,7 +1026,7 @@ function openSheet(c){if(!c)return;const act=c.status==='active',lk=c.status==='
 $('#csX').addEventListener('click',()=>$('#cardSheet').style.display='none');
 function renderCards(skipCol){const sw=myCards.filter(c=>['active','locked'].includes(c.status)),col=myCards.filter(c=>c.status==='collection'),pau=myCards.filter(c=>c.status==='paused');
  const tot=l=>money(l.reduce((a,c)=>a+Number(c.value||0),0));const sec=(t,sub,list,empty)=>`<h3 class="grp">${t} <span>${list.length}</span>${list.length?`<em>${tot(list)}</em>`:''}</h3>${sub?`<p class="sub">${sub}</p>`:''}${list.length?list.map(cardRow).join(''):`<p class="none">${empty}</p>`}`;
- $('#cardList').innerHTML=myCards.length?sec('Up for swap','',sw,'No swap cards. Tap Move on a card to list it.')+(col.length?sec('Collection','Only you can see these.',col,''):'')+(pau.length?sec('Paused','',pau,''):''):'<p class="none">No cards yet. <button class="lnk" data-gotab="add">Add your first card</button></p>';if(myCards.length)$('#cardList').insertAdjacentHTML('beforeend',`<div class="cltot">Total of the values you entered: <b>${tot(myCards)}</b> <button class="link" id="csvBtn">Download as spreadsheet</button></div>`);renderShowcase();if(!skipCol)renderCollection()}
+ $('#cardList').innerHTML=myCards.length?sec('Up for swap','',sw,'No swap cards. Tap Move on a card to list it.')+(col.length?sec('Collection','Only you can see these.',col,''):'')+(pau.length?sec('Paused','',pau,''):''):'<p class="none">No cards yet. <button class="lnk" data-gotab="add">Add your first card</button></p>';if(myCards.length)$('#cardList').insertAdjacentHTML('beforeend',`<div class="cltot">Total of the values you entered: <b>${tot(myCards)}</b> <button class="link" id="csvBtn">Download as spreadsheet</button></div>`);renderShowcase();const bb=$('#bulkBtn');if(bb)bb.hidden=bulkCandidates().length<2;if(!skipCol)renderCollection()}
 let moveCard=null;
 function openMove(c){moveCard=c;$('#mvTitle').textContent=c.name;for(const b of document.querySelectorAll('#mvOpts button'))b.classList.toggle('on',b.dataset.to===c.status);$('#moveModal').style.display='grid'}
 async function setStatus(c,to){const {error}=await sb.rpc('set_card_status',{p_card:c.id,p_status:to});if(error){toast(error.message);return false}
@@ -1198,10 +1208,10 @@ async function loadDeck(){if(!active)browseAll=true;$('#modePool').setAttribute(
  $('#deck').innerHTML='<div class="empty">Loading the pool…</div>';
  const [{data:sw},{data:cards,error}]=await Promise.all([sb.from('swipes').select('target_card').eq('my_card',active.id),sb.from('cards').select('*').eq('tier',active.tier).eq('status','active').neq('owner',user.id).in('region',poolRegions()).order('created_at',{ascending:false}).limit(100)]);
  if(error){$('#deck').innerHTML='<div class="empty">Could not load the pool. Check your connection.</div>';return}
- const seen=new Set((sw||[]).map(s=>s.target_card));deckAll=(cards||[]).filter(c=>!seen.has(c.id));$('#mineBox').innerHTML=`${tLabel(active.tier)} pool · ${deckAll.length} new<b>${esc(active.name)}</b>`;deckAll.sort((a,b)=>(boosted(b)-boosted(a))||(wished(b)-wished(a)));await plusFor(deckAll.map(c=>c.owner));remember(deckAll);applyFilter();lastSwipe=null;$('#bUndo').disabled=true;await namesFor(deck.map(c=>c.owner));renderDeck()}
+ const seen=new Set((sw||[]).map(s=>s.target_card));deckAll=(cards||[]).filter(c=>!seen.has(c.id));$('#mineBox').innerHTML=`${tLabel(active.tier)} pool · ${deckAll.length} new<b>${esc(active.name)}</b>`;sb.rpc('card_wanted_by',{p_card:active.id}).then(({data:n})=>{if(n>0&&$('#mineBox'))$('#mineBox').insertAdjacentHTML('beforeend',`<small class="wantn">${n} trader${n===1?' wants':'s want'} this</small>`)});deckAll.sort((a,b)=>(boosted(b)-boosted(a))||(wished(b)-wished(a)));await plusFor(deckAll.map(c=>c.owner));remember(deckAll);applyFilter();lastSwipe=null;$('#bUndo').disabled=true;await namesFor(deck.map(c=>c.owner));renderDeck()}
 function vsBadge(c){const a=Number(active.value)||0,b=Number(c.value)||0,hi=Math.max(a,b)||1,f=Math.round(Math.min(a,b)/hi*100),d=b-a;const lab=Math.abs(d)<0.5?'Even swap':d>0?`You get ${money(d)} more`:`You give ${money(-d)} more`;const col=f>=85?'var(--ok)':f>=65?'#e0a100':'var(--bad)';return `<span class="fair" title="How even this swap is"><span class="fbar"><i style="width:${f}%;background:${col}"></i></span>${lab}</span>`}
 function cardHTML(c){const u=safeUrl(c.photo_url);return `<div class="card" style="${face(c.id)}"><div class="face"></div>${u?`<img class="ph" src="${esc(u)}" alt="">`:(c.tcg_id?`<img class="ph stock" data-stock="${esc(c.tcg_id)}" alt=""><span class="stockb">Stock image</span>`:'')}<span class="zoom">Tap for photos</span><span class="cval">${money(c.value)}</span><span class="stamp y">WANT</span><span class="stamp n">PASS</span><div class="cinfo"><h3>${esc(c.name)}</h3>${c.set_name||c.variant?`<p class="cset">${esc(c.set_name||'')}${c.rarity?' · '+esc(c.rarity):''}${c.variant?' · '+VARS[c.variant]:''}</p>`:''}<p>${esc(c.condition)} · @${esc(names[c.owner]||'trader')}</p>${boosted(c)?'<span class="boostb">Boosted</span>':''}${Date.now()-new Date(c.created_at).getTime()<7*864e5?'<span class="newcb">New</span>':''}${!browseAll&&active?vsBadge(c):''}${c.notes?'<span class="notesb">Has notes</span>':''}${c.grade&&c.grade.overall!=null?`<span class="gradeb">AI grade ${esc(String(c.grade.overall))}</span>`:''}${plusSet.has(c.owner)?'<span class="plusb">Plus</span>':''}${wished(c)?'<span class="wishb">On your wishlist</span>':''}${c.tcg_id?`<span class="mktb" data-mkt="${esc(c.tcg_id)}" data-var="${esc(c.variant||'')}" data-val="${c.value}"></span>`:''}<span class="trust">${esc(trust(c.owner))}</span></div></div>`}
-function renderDeck(){setTimeout(fillMktBadges,0);const d=$('#deck');d.innerHTML=deck.length?deck.slice(0,3).reverse().map(cardHTML).join(''):'<div class="empty"><div><h3 style="color:var(--ink)">'+(browseAll?"You have seen every card":"No more cards in this pool")+'</h3><p>'+(browseAll?'Check back later as more people add cards.':'Check back later, or look at cards at every price.')+'</p>'+(browseAll?'':'<button class="sm p" id="goAll" style="margin-top:10px">Browse all cards</button>')+'</div></div>';
+function renderDeck(){setTimeout(fillMktBadges,0);const d=$('#deck');d.innerHTML=deck.length?deck.slice(0,3).reverse().map(cardHTML).join(''):'<div class="empty"><div><h3 style="color:var(--ink)">'+($('#poolQ').value.trim()&&!browseAll?'Not in your pool':browseAll?"You have seen every card":"No more cards in this pool")+'</h3><p>'+(browseAll?'Check back later as more people add cards.':'Check back later, or look at cards at every price.')+'</p>'+(browseAll?'':`<button class="sm p" id="goAll" style="margin-top:10px">${$('#poolQ').value.trim()?'Search every pool':'Browse all cards'}</button>`)+'</div></div>';
  const kids=[...d.querySelectorAll('.card')];kids.forEach((k,i)=>{const depth=kids.length-1-i;k.style.transform=`translateY(${depth*10}px) scale(${1-depth*.04})`});if(kids.length)drag(kids[kids.length-1],deck[0]);const ga=$('#goAll');if(ga)ga.onclick=()=>setMode(true)}
 function drag(el,c){let x0=0,dx=0,on=false;
  el.addEventListener('pointerdown',e=>{on=true;x0=e.clientX;dx=0;el.classList.add('drag');el.setPointerCapture(e.pointerId)});
@@ -1221,18 +1231,19 @@ $('#swSaved').addEventListener('click',async()=>{$('#listBody').onclick=null;con
  const {data}=await sb.from('cards').select('*').in('id',list.map(x=>x.id));remember(data||[]);await namesFor((data||[]).map(c=>c.owner));const live=new Map((data||[]).filter(c=>c.status==='active').map(c=>[c.id,c]));
  box.innerHTML=list.slice().reverse().map(x=>{const c=live.get(x.id);return `<div class="row">${c?mini(c):'<span class="mini"></span>'}<div class="t"><b>${esc(x.name)}</b><small>${c?`${money(c.value)} · ${esc(c.condition)} · ${ulink(c.owner)}`:'No longer available'}</small></div>${c?`<button class="sm p" data-svoffer="${x.id}" data-from="saved">Offer</button>`:''}<button class="sm" data-svdel="${x.id}" aria-label="Remove">✕</button></div>`}).join('')});
 let busy=false;
-async function decide(want){const c=deck[0];if(!c||busy)return;busy=true;buzz(want?15:8);const el=$('#deck .card:last-child');
+async function decide(want,sup){const c=deck[0];if(!c||busy)return;busy=true;buzz(want?15:8);const el=$('#deck .card:last-child');
  if(el){el.style.transform=`translateX(${want?600:-600}px) rotate(${want?30:-30}deg)`;el.querySelector(want?'.y':'.n').style.opacity=1}
  if(browseAll){deck.shift();deckAll=deckAll.filter(x=>x.id!==c.id);busy=false;if(want){backOnCancel=c;openOffer(c)}else{setPassed([...passed(),c.id]);lastSwipe={c,all:true};$('#bUndo').disabled=false}setTimeout(renderDeck,200);return}
- const {error}=await sb.from('swipes').insert({my_card:active.id,target_card:c.id,liked:want});
+ const {error}=await sb.from('swipes').insert({my_card:active.id,target_card:c.id,liked:want,super:!!(want&&sup)});
  deck.shift();deckAll=deckAll.filter(x=>x.id!==c.id);busy=false;
+ if(error&&/super like/i.test(error.message)){toast(error.message,4000);deck.unshift(c);deckAll.unshift(c);renderDeck();return}
  if(error&&!/duplicate/i.test(error.message)){toast('That card is no longer available');renderDeck();return}
  lastSwipe={c,matched:false,cardId:active.id};$('#bUndo').disabled=false;
  if(want){const {data:m}=await sb.from('matches').select('id').or(`and(card_a.eq.${active.id},card_b.eq.${c.id}),and(card_a.eq.${c.id},card_b.eq.${active.id})`).limit(1);
   if(m&&m.length){lastSwipe.matched=true;$('#bUndo').disabled=true}
-  if(m&&m.length)showMatch(`You and @${names[c.owner]||'trader'} want each other's cards. Check their photos, then approve.`,active,c);else toast(`Request sent to @${names[c.owner]||'trader'}`)}
+  if(m&&m.length)showMatch(`You and @${names[c.owner]||'trader'} want each other's cards. Check their photos, then approve.`,active,c);else toast(sup?`⭐ Super like sent to @${names[c.owner]||'trader'}`:`Request sent to @${names[c.owner]||'trader'}`)}
  setTimeout(renderDeck,200);refreshBadge()}
-$('#bYes').addEventListener('click',()=>decide(true));$('#bNo').addEventListener('click',()=>decide(false));
+$('#bYes').addEventListener('click',()=>decide(true));$('#bSuper').addEventListener('click',()=>{if(browseAll)return toast('Super likes work in your pool');decide(true,true)});$('#bNo').addEventListener('click',()=>decide(false));
 document.addEventListener('keydown',e=>{if(!$('#vSwipe').classList.contains('on'))return;if(e.key==='ArrowRight')decide(true);if(e.key==='ArrowLeft')decide(false)});
 function showMatch(t,mine,theirs){$('#mText').textContent=t;$('#mCards').innerHTML=mine&&theirs?`<div>${mini(mine)}<small>Yours</small></div><span class="mswap">⇄</span><div>${mini(theirs)}<small>Theirs</small></div>`:'';$('#matchModal').style.display='grid';const b=$('#matchModal .mbox');b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}
 $('#mOk').addEventListener('click',()=>{$('#matchModal').style.display='none';go('vSwaps')});
@@ -1243,12 +1254,12 @@ async function swapData(){const mine=myCards.map(c=>c.id);
  if(!mine.length){const o=await offerData(offs||[]);return{matches:[],incoming:[],...o}}
  const [{data:ms},{data:likes},{data:mySw},{data:myRt}]=await Promise.all([
   sb.from('matches').select('*').in('status',['matched','locked','posting','disputed','done']).order('created_at',{ascending:false}).limit(50),
-  sb.from('swipes').select('my_card,target_card').eq('liked',true).in('target_card',mine),
+  sb.from('swipes').select('my_card,target_card,super').eq('liked',true).in('target_card',mine),
   sb.from('swipes').select('my_card,target_card').in('my_card',mine),
   sb.from('ratings').select('match_id').eq('rater',user.id)]);
  rated=new Set((myRt||[]).map(r=>r.match_id));
  const answered=new Set((mySw||[]).map(s=>s.my_card+'>'+s.target_card));
- const incoming=(likes||[]).filter(l=>!answered.has(l.target_card+'>'+l.my_card));
+ const incoming=(likes||[]).filter(l=>!answered.has(l.target_card+'>'+l.my_card)).sort((a,b)=>(b.super?1:0)-(a.super?1:0));
  const otherIds=[...(ms||[]).map(m=>mine.includes(m.card_a)?m.card_b:m.card_a),...(ms||[]).flatMap(m=>m.extra_cards||[]),...incoming.map(l=>l.my_card)];
  const {data:cs}=otherIds.length?await sb.from('cards').select('*').in('id',otherIds):{data:[]};
  remember(cs);await namesFor((cs||[]).map(c=>c.owner));
@@ -1311,10 +1322,10 @@ async function loadHistory(){const box=$('#histList');const {data:mine}=await sb
  await namesFor(list.map(m=>m.theirs.owner));
  const unrated=list.filter(m=>!rated.has(m.id)),done=list.filter(m=>rated.has(m.id));
  box.innerHTML=(await Promise.all(unrated.map(swapHTML))).join('')+(done.length?done.map(m=>`<div class="row">${mini(m.theirs)}<div class="t"><b>${esc(m.theirs.name)}</b><small>For your ${esc(m.mine.name)} · ${ulink(m.theirs.owner)} · ${new Date(m.updated_at||m.created_at).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}</small></div><button class="sm" data-again="${m.theirs.owner}">Swap again</button></div>`).join(''):'')||'<p class="none">No finished swaps yet.</p>'}
-async function loadSwaps(){loadHistory();loadPerfect();$('#matchList').innerHTML=SKEL;$('#inList').innerHTML='';const {matches,incoming,offersIn,offersOut}=await swapData();remind(matches);
+async function loadSwaps(){await sb.rpc('expire_old_offers').then(()=>{},()=>{});loadHistory();loadPerfect();$('#matchList').innerHTML=SKEL;$('#inList').innerHTML='';const {matches,incoming,offersIn,offersOut}=await swapData();remind(matches);
  await loadNotes(matches.map(m=>m.id));
  $('#matchList').innerHTML=matches.length?(await Promise.all(matches.map(swapHTML))).join(''):'<p class="none">No matches yet. Keep swiping.</p>';
- $('#inList').innerHTML=incoming.length?incoming.map(l=>`<div class="row">${mini(l.theirs)}<div class="t"><b>@${esc(names[l.theirs.owner]||'trader')}</b><small>Offers ${esc(l.theirs.name)} (${money(l.theirs.value)}) for your ${esc(l.mine.name)}</small></div><button class="sm p" data-yes="${l.target_card}|${l.my_card}">Swap</button><button class="sm" data-no="${l.target_card}|${l.my_card}">No</button></div>`).join(''):'<p class="none">Nobody yet.</p>';
+ $('#inList').innerHTML=incoming.length?incoming.map(l=>`<div class="row">${mini(l.theirs)}<div class="t"><b>@${esc(names[l.theirs.owner]||'trader')}${l.super?' <span class="pill y">★ Super like</span>':''}</b><small>Offers ${esc(l.theirs.name)} (${money(l.theirs.value)}) for your ${esc(l.mine.name)}</small></div><button class="sm p" data-yes="${l.target_card}|${l.my_card}">Swap</button><button class="sm" data-no="${l.target_card}|${l.my_card}">No</button></div>`).join(''):'<p class="none">Nobody yet.</p>';
  setBadge(countTodo(matches)+incoming.length+offersIn.length);renderOffers(offersIn,offersOut)}
 function countTodo(ms){return ms.filter(m=>{const me=m.side,t=me==='a'?'b':'a';const wait=m.first_side===t&&!m[t+'_tracking'];return(m.status==='matched'&&!m[me+'_ok'])||(['locked','posting'].includes(m.status)&&((!m[me+'_tracking']&&!wait)||(m[t+'_tracking']&&!m[me+'_received'])))}).length}
 $('#vSwaps').addEventListener('click',async e=>{const d=e.target.dataset;if(e.target.closest('[data-view]'))return;
@@ -1589,6 +1600,14 @@ async function profExtras(name,mine){const {data:t}=await sb.rpc('public_trade_l
 addEventListener('popstate',e=>{const v=e.state&&e.state.v;if(!user||!v)return;for(const m of document.querySelectorAll('.modal'))if(m.style.display==='grid'){m.style.display='none';history.pushState({v:document.querySelector('.view.on')?.id},'');return}navPop=true;go(v)});
 $('#fab').addEventListener('click',()=>{go('vCards');cardsTab('add');setTimeout(()=>$('#cName').scrollIntoView({block:'center'}),100)});
 $('#aYearSave').addEventListener('click',async()=>{await adm('link_year',$('#aLinkY').value.trim());await adm('price_year',$('#aPriceY').value.trim())});
+
+// BULK LIST + PHOTO TIPS + MORE FILTERS
+function bulkCandidates(){return myCards.filter(c=>['collection','paused'].includes(c.status)&&safeUrl(c.photo_url))}
+$('#bulkBtn').addEventListener('click',()=>{const l=bulkCandidates();$('#bulkList').innerHTML=l.map(c=>`<label><input type="checkbox" value="${c.id}">${mini(c).replace('<button class="mini"','<span class="mini"').replace('</button>','</span>').replace(/ data-view="[^"]*"/,'')}<span class="t">${esc(c.name)}<small>${money(c.value)} · ${esc(c.condition)}</small></span></label>`).join('');msg($('#bulkMsg'));$('#bulkModal').style.display='grid'});
+$('#bulkX').addEventListener('click',()=>$('#bulkModal').style.display='none');
+$('#bulkGo').addEventListener('click',async()=>{const ids=[...document.querySelectorAll('#bulkList input:checked')].map(i=>i.value);if(!ids.length)return msg($('#bulkMsg'),'Tick the cards to list.');let ok=0,err='';for(const id of ids){const c=myCards.find(x=>x.id===id);if(c&&await setStatus(c,'active'))ok++;else err='Some cards could not be listed (value limit or card limit).'}$('#bulkModal').style.display='none';toast(`${ok} card${ok===1?'':'s'} put up for swap${err?'. '+err:''}`,4000)});
+$('#tipsBtn').addEventListener('click',()=>$('#tipsModal').style.display='grid');$('#tipsX').addEventListener('click',()=>$('#tipsModal').style.display='none');
+$('#poolMore').addEventListener('change',()=>{applyFilter();renderDeck()});
 
 // MY CARDS TABS
 function cardsTab(t){if(t==='wish'){go('vWish');return}for(const b of document.querySelectorAll('.cseg button'))b.setAttribute('aria-selected',b.dataset.cs===t);for(const sec of document.querySelectorAll('.csec'))sec.hidden=sec.dataset.cs!==t;store.set('sp.ctab',t);if(t==='value')renderCollection()}
