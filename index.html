@@ -399,6 +399,11 @@ h2.sec{font-size:19px!important;margin-top:24px}
 .go:disabled{box-shadow:none!important}
 .round.yes{border-color:var(--gold)!important}
 
+
+.ptabs{display:none}body.personal .ptabs{display:flex;justify-content:space-around;width:100%}body.personal .stabs{display:none}
+body.personal #bellBtn,body.personal #ticker,body.personal .cseg,body.personal #fab,body.personal .adslot,body.personal .addas,body.personal #tierChips,body.personal #showcase,body.personal #bulkBtn,body.personal #authSwap,body.personal #vCards .csec[data-cs=add] .foot,body.personal #gsBox,body.personal .steps3{display:none!important}
+.gpgrid{display:grid;grid-template-columns:1fr auto;gap:6px 10px;align-items:center;margin:8px 0}.gpgrid input{width:96px;min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 8px}.gpgrid a{font-size:12px}
+.gpres{background:var(--bg);border-radius:12px;padding:10px 12px;font-size:14px;margin:8px 0}.gpres b.big{font-size:18px}
 .pnote{font-size:13px;color:var(--soft);background:var(--card-bg);border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin:0 0 10px}
 .meet{border:1px dashed var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;font-size:14px}.meet p{margin:0 0 6px}
 .vdots{display:flex;gap:3px;justify-content:center;margin-top:2px}.vdots i{width:7px;height:7px;border-radius:50%;border:1px solid var(--soft)}.vdots i.on{background:var(--acc);border-color:var(--acc)}
@@ -419,7 +424,7 @@ details.sgrp{border:1px solid var(--line);border-radius:14px;background:var(--ca
 
 </style>
 </head>
-<body>
+<body class="personal">
 <div class="app">
 <header class="top"><div class="logo"><i aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><rect width="24" height="24" rx="5.3" fill="#2563eb"/><g transform="translate(0.96 0.96) scale(0.92)"><g transform="rotate(-10 5.0 6.9)"><rect x="2.4" y="3.3" width="5.2" height="7.2" rx="1" fill="#fff"/><rect x="3.2" y="4.1" width="3.6" height="3.3" rx=".45" fill="#9dbbf7"/><rect x="3.2" y="8.1" width="3.6" height=".75" rx=".37" fill="#c9d8fb"/></g><g transform="rotate(10 19.0 17.1)"><rect x="16.4" y="13.5" width="5.2" height="7.2" rx="1" fill="#fff"/><rect x="17.2" y="14.3" width="3.6" height="3.3" rx=".45" fill="#9dbbf7"/><rect x="17.2" y="18.3" width="3.6" height=".75" rx=".37" fill="#c9d8fb"/></g><g fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M10.2 7h9.6M17 4.2l2.8 2.8-2.8 2.8"/><path d="M13.8 17.1H4.2M7 14.3l-2.8 2.8 2.8 2.8"/></g></g></svg></i><span class="lt">BinderSwap</span></div><div class="hbtns"><button class="bell" id="bellBtn" hidden aria-label="Notifications"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><b id="bellN"></b></button><button class="ghost" id="outBtn" hidden>Log out</button></div></header>
 <div class="instbar" id="instBar" hidden><span>Add BinderSwap to your home screen</span><button class="sm p" id="instGo">Install</button><button class="sm" id="instX" aria-label="Not now">✕</button></div>
@@ -431,8 +436,8 @@ details.sgrp{border:1px solid var(--line);border-radius:14px;background:var(--ca
     <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="11" height="16" rx="2" transform="rotate(8 12 11)"/><path d="M4 12h3M5.5 10.5 7 12l-1.5 1.5"/></svg></span><b>Swipe</b><small>Cards worth the same.</small></div>
     <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h13l-3-3M19 16H6l3 3"/></svg></span><b>Swap</b><small>Match, post, done.</small></div>
   </div>
-  <h1 class="big">Swap Pokémon cards fairly</h1>
-  <p class="lead">Free. Only see cards worth about the same as yours.</p>
+  <h1 class="big">Your card vault</h1>
+  <p class="lead">Scan your Pokémon cards, AI grade them, and track raw and graded values.</p>
   <label class="f" id="unWrap" hidden><span>Username</span><input id="aUser" maxlength="24" autocomplete="username" placeholder="3 to 24 characters"></label>
   <label class="f"><span>Email</span><input id="aEmail" type="email" autocomplete="email"></label>
   <label class="f"><span>Password</span><input id="aPass" type="password" minlength="8" autocomplete="current-password" placeholder="At least 8 characters"></label>
@@ -633,12 +638,18 @@ details.sgrp{border:1px solid var(--line);border-radius:14px;background:var(--ca
 </section>
 </div>
 
-<nav class="tabs" id="tabs"><div>
+<nav class="tabs" id="tabs"><div class="ptabs">
+  <button class="tab" data-v="vCards" data-cs="cards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>Cards</button>
+  <button class="tab" data-v="vCards" data-cs="add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><circle cx="12" cy="13.5" r="3.5"/><path d="M8 7l1.5-3h5L16 7"/></svg>Scan</button>
+  <button class="tab" data-v="vCards" data-cs="value"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19l5-6 4 3 7-9"/><path d="M15 7h5v5"/></svg>Value</button>
+  <button class="tab" data-v="vSettings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>Settings</button>
+</div><div class="stabs">
   <button class="tab" data-v="vSwipe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="3" width="12" height="17" rx="2"/><path d="M3 7v12M21 7v12"/></svg>Swipe</button>
   <button class="tab" data-v="vSwaps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg>Swaps<span class="n" id="nBadge"></span></button>
   <button class="tab" data-v="vCards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M12 9v6M9 12h6"/></svg>My cards<span class="n" id="wBadge"></span></button>
   <button class="tab" data-v="vProfile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Profile</button>
 </div></nav>
+<div class="modal" id="gpModal" role="dialog" aria-label="Graded values"><div class="mbox left wide"><h3>Graded values: <span id="gpTitle"></span></h3><div id="gpBody"></div><button class="link" id="gpX" style="width:100%">Close</button></div></div>
 <div class="modal" id="slabModal" role="dialog" aria-label="Graded slab"><div class="mbox left"><h3>Graded slab</h3><p class="sub">Is this card professionally graded?</p><div class="two"><label class="f"><span>Company</span><select id="slabCo"><option value="">Not graded</option><option>PSA</option><option>CGC</option><option>BGS</option><option>SGC</option><option>ACE</option><option>TAG</option></select></label><label class="f"><span>Grade</span><select id="slabGr"><option>10</option><option>9.5</option><option>9</option><option>8.5</option><option>8</option><option>7.5</option><option>7</option><option>6</option><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></label></div><button class="go" id="slabSave">Save</button><button class="link" id="slabX" style="width:100%">Cancel</button></div></div>
 <div class="modal" id="pnoteModal" role="dialog" aria-label="Private note"><div class="mbox left"><h3>Private note</h3><p class="sub">Only you can see this.</p><label class="f"><textarea id="pnoteIn" rows="3" maxlength="300" placeholder="e.g. pulled from my first booster"></textarea></label><button class="go" id="pnoteSave">Save</button><button class="link" id="pnoteX" style="width:100%">Cancel</button></div></div>
 <div class="modal" id="goalModal" role="dialog" aria-label="Value goal"><div class="mbox left"><h3>Collection value goal</h3><label class="f"><span>Goal <span class="cursym">£</span></span><input id="goalIn" type="number" min="1" step="10" inputmode="decimal"></label><button class="go" id="goalSave">Save</button><button class="link" id="goalX" style="width:100%">Cancel</button></div></div>
@@ -694,6 +705,7 @@ details.sgrp{border:1px solid var(--line);border-radius:14px;background:var(--ca
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script>
 {
+const PERSONAL=document.body.classList.contains('personal');
 const sb=supabase.createClient('https://yphmvlrvzwkyupeythmm.supabase.co','sb_publishable__p72RqL1MPKIWpCqnHu_5A_HvRv25TE');
 const BUCKET='card-photos';
 const $=s=>document.querySelector(s);
@@ -727,7 +739,8 @@ const remember=cs=>(cs||[]).forEach(c=>cardCache[c.id]=c);
 
 let navPop=false;function go(v){if(!navPop&&user&&history.state?.v!==v)history.pushState({v},'');navPop=false;if(user&&['vSwipe','vSwaps','vCards','vWish','vProfile'].includes(v))store.set('sp.view',v);const fb=$('#fab');if(fb)fb.hidden=!(user&&['vCards','vWish'].includes(v));for(const s of document.querySelectorAll('.view'))s.classList.toggle('on',s.id===v);for(const t of document.querySelectorAll('.tab'))t.setAttribute('aria-current',t.dataset.v===v||(t.dataset.v==='vCards'&&(v==='vWish'||v==='vSets')));window.scrollTo(0,0);
  if(v==='vSwipe'){loadDeck();renderGS()}setTimeout(fillAds,50);if(v==='vSwaps')loadSwaps();if(v==='vCards')renderCards();if(v==='vWish')loadWish();if(v==='vSettings'){loadSettings();pushUI();mfaUI();if($('#addrModal').style.display!=='grid')$('#addrHome').appendChild($('#addrForm'))}if(v==='vAdmin'){loadAdmin();loadAdminPlus()}if(v==='vPlus')loadPlus();if(v==='vProfile'&&!profileOverride)showProfile(user&&names[user.id]);profileOverride=false}
-$('#tabs').addEventListener('click',e=>{const t=e.target.closest('.tab');if(!t)return;go(t.dataset.v)});
+$('#tabs').addEventListener('click',e=>{const t=e.target.closest('.tab');if(!t)return;go(t.dataset.v);if(t.dataset.cs){cardsTab(t.dataset.cs);ptabMark(t)}});
+function ptabMark(t){for(const x of document.querySelectorAll('.ptabs .tab'))x.setAttribute('aria-current',x===t)}
 
 // PHOTO VIEWER
 let vCard=null;
@@ -1056,7 +1069,7 @@ try{const rf=new URLSearchParams(location.search).get('ref');if(rf)store.set('sp
 async function setUser(u){if((u&&u.id)===(user&&user.id))return;if(u&&await needsCode()){mfaPending=u;$('#mfaModal').style.display='grid';return}user=u||null;$('#outBtn').hidden=!user;$('#bellBtn').hidden=!user;if(!user)$('#instBar').hidden=true;$('#tabs').classList.toggle('on',!!user);loadTicker();
  if(!user){myCards=[];active=null;for(const s of document.querySelectorAll('.view'))s.classList.toggle('on',s.id==='vAuth');return}
  await Promise.all([loadCards(),loadAddress(),statsFor([user.id]),namesFor([user.id]),loadWishes(),loadPlan()]);touchStreak();setTimeout(renderGS,300);setTimeout(checkAlerts,4000);setTimeout(checkSaved,6000);renderSS();
- if(hashProfile())openProfile(hashProfile());else go(location.hash==='#swaps'?'vSwaps':(store.get('sp.view')||(active?'vSwipe':'vCards')));loadRegion();checkWishHits().then(refreshBadge);maybeOnboard();setTimeout(maybeWhatsNew,1500);setSaved(savedList());const rf=store.get('sp.ref');if(rf){sb.rpc('set_referrer',{p_username:rf}).then(()=>store.set('sp.ref',''))}}
+ if(hashProfile())openProfile(hashProfile());else if(PERSONAL){go('vCards');const ct=store.get('sp.ctab')||'cards';cardsTab(ct==='wish'?'cards':ct);ptabMark(document.querySelector(`.ptabs [data-cs=${ct==='wish'?'cards':ct}]`))}else go(location.hash==='#swaps'?'vSwaps':(store.get('sp.view')||(active?'vSwipe':'vCards')));loadRegion();checkWishHits().then(refreshBadge);maybeOnboard();setTimeout(maybeWhatsNew,1500);setSaved(savedList());const rf=store.get('sp.ref');if(rf){sb.rpc('set_referrer',{p_username:rf}).then(()=>store.set('sp.ref',''))}}
 
 // CARDS
 let pnotes={};async function loadPNotes(){const {data}=await sb.from('card_notes').select('card_id,note');pnotes={};(data||[]).forEach(r=>pnotes[r.card_id]=r.note)}
@@ -1068,11 +1081,11 @@ let delArm=null;function confirmDel(id){if(delArm===id){delArm=null;return true}
 function openSheet(c){if(!c)return;const act=c.status==='active',lk=c.status==='locked',ph=!!safeUrl(c.photo_url);const B=(attr,label)=>`<button ${attr}="${c.id}">${label}</button>`;
  $('#csHead').innerHTML=`<div class="row" style="border:0;padding:0 0 8px">${mini(c)}<div class="t"><b>${esc(c.name)}</b><small>${money(c.value)} · ${esc(c.condition)}${c.set_name?' · '+esc(c.set_name):''}</small></div></div>`;
  $('#csOpts').innerHTML=lk?'<p class="sub">This card is in a swap. Manage it in the Swaps tab.</p>'+B('data-cost',costs[c.id]!=null?'What I paid: '+money(costs[c.id]):'Add what I paid'):
-  (act&&!(active&&active.id===c.id)?B('data-use','Swipe with this card'):'')+(act&&(plan.plus||plan.boost_credits>0||plan.boost_link)?B('data-boost',boosted(c)?'Boosted':(plan.plus||plan.boost_credits>0?'Boost for 24 hours':'Buy a boost ('+esc(plan.boost_price||'£0.99')+')')):'')
-  +(!ph?B('data-photo','Add photos'):'')+(ph?B('data-star',c.showcase?'Remove from top 3':'Add to top 3'):'')
+  (PERSONAL?'':(act&&!(active&&active.id===c.id)?B('data-use','Swipe with this card'):''))+(!PERSONAL&&act&&(plan.plus||plan.boost_credits>0||plan.boost_link)?B('data-boost',boosted(c)?'Boosted':(plan.plus||plan.boost_credits>0?'Boost for 24 hours':'Buy a boost ('+esc(plan.boost_price||'£0.99')+')')):'')
+  +(!ph?B('data-photo','Add photos'):'')+(!PERSONAL&&ph?B('data-star',c.showcase?'Remove from top 3':'Add to top 3'):'')+B('data-gp','Graded values (PSA, CGC)')
   +(ph?B('data-grade',c.grade?'AI grade: '+gradeLabel(c.grade).replace('AI ',''):'Get AI grade'):'')
   +B('data-slab',c.slab?'Graded slab: '+c.slab:'Graded slab?')+B('data-pnote',pnotes[c.id]?'My note: '+pnotes[c.id].slice(0,30):'Add a private note')+B('data-var',c.variant?'Version: '+VARS[c.variant]:'Set version')+B('data-cost',costs[c.id]!=null?'What I paid: '+money(costs[c.id]):'Add what I paid')
-  +B('data-move',act?'Move to collection or pause':'Put up for swap / move')+B('data-del','Remove card');
+  +(PERSONAL?'':B('data-move',act?'Move to collection or pause':'Put up for swap / move'))+B('data-del','Remove card');
  $('#cardSheet').style.display='grid'}
 $('#csX').addEventListener('click',()=>$('#cardSheet').style.display='none');
 function renderCards(skipCol){const sw=myCards.filter(c=>['active','locked'].includes(c.status)),col=myCards.filter(c=>c.status==='collection'),pau=myCards.filter(c=>c.status==='paused');
@@ -1089,7 +1102,7 @@ function renderShowcase(){const by={};myCards.forEach(c=>{if(c.showcase)by[c.sho
  $('#showcase').innerHTML=[1,2,3].map(n=>{const c=by[n],u=c&&safeUrl(c.photo_url);
   return c?`<button class="sc s${n}" data-view="${c.id}" aria-label="Showcase card ${n}: ${esc(c.name)}">${u?`<img src="${esc(u)}" alt="">`:`<span>${esc(c.name)}</span>`}<span class="fo"></span><span class="num">${n}</span></button>`
    :`<div class="sc s${n} vacant">${n===2?'★ Your top card':'★'}</div>`}).join('')}
-const cardAct=async e=>{if(e.target.dataset.slab){openSlab(myCards.find(x=>x.id===e.target.dataset.slab));return}if(e.target.dataset.pnote){openPNote(myCards.find(x=>x.id===e.target.dataset.pnote));return}if(e.target.dataset.photo){openPhotos(myCards.find(x=>x.id===e.target.dataset.photo));return}if(e.target.dataset.var){openVar(myCards.find(x=>x.id===e.target.dataset.var));return}if(e.target.dataset.cost){openCost(myCards.find(x=>x.id===e.target.dataset.cost));return}if(e.target.dataset.grade){openGrade(myCards.find(x=>x.id===e.target.dataset.grade));return}if(e.target.id==='csvBtn'){const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const lab={active:'Up for swap',locked:'In a swap',collection:'Collection',paused:'Paused'};const rows=[['Name','Set','Rarity','Condition','Value (GBP)','Market now (GBP)','Paid (GBP)','AI grade','Where','Added'],...myCards.map(c=>[c.name,c.set_name,c.rarity,c.condition,Number(c.value).toFixed(2),c._now!=null?Number(c._now).toFixed(2):'',costs[c.id]!=null?costs[c.id].toFixed(2):'',c.grade&&c.grade.overall!=null?c.grade.overall:'',lab[c.status]||c.status,new Date(c.created_at).toLocaleDateString('en-GB')])];const blob=new Blob([rows.map(r=>r.map(q).join(',')).join('\n')],{type:'text/csv'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='binderswap-cards.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);return}const u=e.target.dataset.use,d=e.target.dataset.del,st=e.target.dataset.star;
+const cardAct=async e=>{if(e.target.dataset.gp){$('#cardSheet').style.display='none';openGP(myCards.find(x=>x.id===e.target.dataset.gp));return}if(e.target.dataset.slab){openSlab(myCards.find(x=>x.id===e.target.dataset.slab));return}if(e.target.dataset.pnote){openPNote(myCards.find(x=>x.id===e.target.dataset.pnote));return}if(e.target.dataset.photo){openPhotos(myCards.find(x=>x.id===e.target.dataset.photo));return}if(e.target.dataset.var){openVar(myCards.find(x=>x.id===e.target.dataset.var));return}if(e.target.dataset.cost){openCost(myCards.find(x=>x.id===e.target.dataset.cost));return}if(e.target.dataset.grade){openGrade(myCards.find(x=>x.id===e.target.dataset.grade));return}if(e.target.id==='csvBtn'){const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const lab={active:'Up for swap',locked:'In a swap',collection:'Collection',paused:'Paused'};const rows=[['Name','Set','Rarity','Condition','Value (GBP)','Market now (GBP)','Paid (GBP)','AI grade','Where','Added'],...myCards.map(c=>[c.name,c.set_name,c.rarity,c.condition,Number(c.value).toFixed(2),c._now!=null?Number(c._now).toFixed(2):'',costs[c.id]!=null?costs[c.id].toFixed(2):'',c.grade&&c.grade.overall!=null?c.grade.overall:'',lab[c.status]||c.status,new Date(c.created_at).toLocaleDateString('en-GB')])];const blob=new Blob([rows.map(r=>r.map(q).join(',')).join('\n')],{type:'text/csv'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='binderswap-cards.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);return}const u=e.target.dataset.use,d=e.target.dataset.del,st=e.target.dataset.star;
  if(e.target.dataset.move){openMove(myCards.find(x=>x.id===e.target.dataset.move));return}
  if(d&&myCards.find(x=>x.id===d&&x.status!=='active')){if(await setStatus(myCards.find(x=>x.id===d),'removed'))toast('Card removed');return}
  if(e.target.dataset.boost){const c=myCards.find(x=>x.id===e.target.dataset.boost);if(boosted(c))return toast('Already boosted');if(!plan.plus&&!(plan.boost_credits>0)){buyBoost();return}e.target.disabled=true;const {data,error}=await sb.rpc('boost_card',{p_card:c.id});e.target.disabled=false;if(error)return toast(error.message);c.boosted_until=data;renderCards();toast('Boosted for 24 hours. It shows first in its pool.');loadPlan();return}
@@ -1233,11 +1246,11 @@ async function scanCard(blob){const id=++scanId,box=$('#scan');box.hidden=false;
 async function upload(blob,tag){const path=`${user.id}/${crypto.randomUUID()}-${tag}.jpg`;const {error}=await sb.storage.from(BUCKET).upload(path,blob,{contentType:'image/jpeg'});if(error)throw error;return sb.storage.from(BUCKET).getPublicUrl(path).data.publicUrl}
 $('#cAdd').addEventListener('click',async()=>{const m=$('#cardMsg');{const nm=$('#cName').value.trim().toLowerCase();const dup=myCards.find(c=>['active','collection','paused','locked'].includes(c.status)&&((chosenTcg&&c.tcg_id===chosenTcg)||String(c.name).toLowerCase()===nm));if(dup&&!confirm(`You already have ${dup.name} in your cards. Add another copy?`))return}
  const mySwaps=(stats[user.id]||{}).swaps||0;
- if(plan.live&&!plan.plus&&myCards.length>=10)return msg(m,'Free accounts can list up to 10 cards at once. Remove one, or get BinderSwap Plus for unlimited cards.');
- const lim=valueLimit(mySwaps);if(toGBP(parseFloat($('#cVal').value))>=lim)return msg(m,mySwaps<3?`New traders can add cards worth up to ${money(40)}. Complete 3 swaps to become Trusted (up to ${money(150)}), and 25 to become a Pro trader (no limit). You've completed ${mySwaps}.`:`Trusted traders can add cards worth up to ${money(150)}. Complete 25 swaps to become a Pro trader with no limit. You've completed ${mySwaps}.`);
+ if(!PERSONAL&&plan.live&&!plan.plus&&myCards.length>=10)return msg(m,'Free accounts can list up to 10 cards at once. Remove one, or get BinderSwap Plus for unlimited cards.');
+ const lim=PERSONAL?Infinity:valueLimit(mySwaps);if(toGBP(parseFloat($('#cVal').value))>=lim)return msg(m,mySwaps<3?`New traders can add cards worth up to ${money(40)}. Complete 3 swaps to become Trusted (up to ${money(150)}), and 25 to become a Pro trader (no limit). You've completed ${mySwaps}.`:`Trusted traders can add cards worth up to ${money(150)}. Complete 25 swaps to become a Pro trader with no limit. You've completed ${mySwaps}.`);
  $('#cAdd').disabled=true;$('#cAdd').textContent='Uploading…';
  try{const photo_url=await upload(front,'front');const back_url=back?await upload(back,'back'):null;
-  const asCol=(document.querySelector('input[name=addAs]:checked')||{}).value==='collection';if(!asCol&&window._shot){msg(m,'This photo looks like a screenshot or a picture from online. Take a real photo of your card to swap it, or choose Collection only.');return}const {data,error}=await sb.from('cards').insert({status:asCol?'collection':'active',lang:$('#cLang').value||'en',variant:$('#cVar').value||null,tcg_id:chosenTcg,name:$('#cName').value.trim(),value:Math.round(toGBP(parseFloat($('#cVal').value))*100)/100,condition:$('#cCond').value,notes:$('#cNotes').value.trim()||null,set_name:$('#cSet').value.trim()||null,rarity:$('#cRarity').value.trim()||null,photo_url,back_url}).select().single();
+  const asCol=PERSONAL||(document.querySelector('input[name=addAs]:checked')||{}).value==='collection';if(!asCol&&window._shot){msg(m,'This photo looks like a screenshot or a picture from online. Take a real photo of your card to swap it, or choose Collection only.');return}const {data,error}=await sb.from('cards').insert({status:asCol?'collection':'active',lang:$('#cLang').value||'en',variant:$('#cVar').value||null,tcg_id:chosenTcg,name:$('#cName').value.trim(),value:Math.round(toGBP(parseFloat($('#cVal').value))*100)/100,condition:$('#cCond').value,notes:$('#cNotes').value.trim()||null,set_name:$('#cSet').value.trim()||null,rarity:$('#cRarity').value.trim()||null,photo_url,back_url}).select().single();
   if(error)throw error;
   msg(m);myCards.unshift(data);remember([data]);if(!active&&data.status==='active'){active=data;store.set('sp.active',data.id)}
   $('#cNotes').value='';$('#cVar').value='';for(const o of $('#cVar').options)o.hidden=false;$('#cSet').value='';$('#cRarity').value='';$('#cName').value='';$('#cVal').value='';front=back=null;chosenTcg=null;$('#pFront .pv').innerHTML=PV.front;$('#pBack .pv').innerHTML=PV.back;$('#scan').hidden=true;scanId++;renderCards();toast(data.status==='collection'?'Added to your collection':`Added to the ${tLabel(data.tier)} pool`)}
@@ -1438,7 +1451,7 @@ const ONB=[['Add your cards','Snap the front and back. We sort each card into a 
  ['Check, post, enjoy','Both of you inspect the photos and approve. Then post with tracking, confirm when it arrives, and rate each other.','<svg viewBox="0 0 64 64"><rect x="8" y="16" width="48" height="34" rx="6" fill="#3ec46d" stroke="#fff" stroke-width="4"/><path d="M22 33l7 7 13-14" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>']];
 let onbI=0;function onbShow(){const [t,b,ic]=ONB[onbI];$('#onbBody').innerHTML=`<div class="onbic">${ic}</div><h3>${t}</h3><p class="sub">${b}</p>`;$('#onbDots').innerHTML=ONB.map((_,i)=>`<i class="${i===onbI?'on':''}"></i>`).join('');$('#onbNext').textContent=onbI===ONB.length-1?'Start swapping':'Next';$('#onbSkip').hidden=onbI===ONB.length-1}
 function onbDone(){store.set('sp.onb','1');$('#onbModal').style.display='none';showInst();maybeAskAddress()}
-function maybeOnboard(){if(store.get('sp.onb')){maybeAskAddress();return showInst()}onbI=0;onbShow();$('#onbModal').style.display='grid'}
+function maybeOnboard(){if(PERSONAL)return showInst();if(store.get('sp.onb')){maybeAskAddress();return showInst()}onbI=0;onbShow();$('#onbModal').style.display='grid'}
 $('#onbNext').addEventListener('click',()=>{if(onbI<ONB.length-1){onbI++;onbShow()}else onbDone()});$('#onbSkip').addEventListener('click',onbDone);
 
 
@@ -1452,7 +1465,7 @@ $('#sExport').addEventListener('click',async()=>{$('#sExport').disabled=true;con
 // WHAT'S NEW
 const APP_VERSION='2026.12.10c';
 const CHANGES=['🤖 AI card scanner: snap a card and it fills in the name, set and rarity','🛡️ Safer swaps: newer traders post first, and proof of postage is required','💬 Quick replies, a timeline and printable labels on every swap','🔖 Save cards for later, sort your pile, and see your swipe history','👀 Follow traders, badges, a leaderboard and invite links','🌍 Regions: see cards from traders near you, in your own currency'];
-function maybeWhatsNew(){const seen=store.get('sp.ver');store.set('sp.ver',APP_VERSION);if(!seen||seen===APP_VERSION||!store.get('sp.onb'))return;$('#listTitle').textContent="What's new in BinderSwap";$('#listBody').onclick=null;$('#listBody').innerHTML='<ul class="steps2">'+CHANGES.map(c=>`<li>${esc(c)}</li>`).join('')+'</ul>';$('#listModal').style.display='grid'}
+function maybeWhatsNew(){if(PERSONAL)return;const seen=store.get('sp.ver');store.set('sp.ver',APP_VERSION);if(!seen||seen===APP_VERSION||!store.get('sp.onb'))return;$('#listTitle').textContent="What's new in BinderSwap";$('#listBody').onclick=null;$('#listBody').innerHTML='<ul class="steps2">'+CHANGES.map(c=>`<li>${esc(c)}</li>`).join('')+'</ul>';$('#listModal').style.display='grid'}
 
 
 // PHONE NOTIFICATIONS
@@ -1548,7 +1561,7 @@ $('#costClear').addEventListener('click',async()=>{const {error}=await sb.from('
 // AI grading insights
 const gradeLabel=g=>g&&g.overall!=null?`AI ${Number(g.overall).toFixed(g.overall%1?1:0)}`:'';
 function gradeHTML(g){if(!g)return '';const row=(l,v)=>v!=null&&v!==''?`<tr><th>${l}</th><td>${esc(String(v))}</td></tr>`:'';
- return `<div class="gbox"><div class="gbig"><b>${Number(g.overall).toFixed(g.overall%1?1:0)}</b><small>out of 10</small></div><table>${row('Centering',[g.centering_lr&&'L/R '+g.centering_lr,g.centering_tb&&'T/B '+g.centering_tb].filter(Boolean).join(' · '))}${row('Corners',g.corners)}${row('Edges',g.edges)}${row('Surface',g.surface)}${row('Suggested condition',g.condition)}${row('Confidence',g.confidence)}</table>${(g.notes||[]).length?`<ul>${g.notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul>`:''}<p class="tiny">AI estimate, not an official grade.${g.back?'':' Front photo only.'}</p></div>`}
+ return `<div class="gbox"><div class="gbig"><b>${Number(g.overall).toFixed(g.overall%1?1:0)}</b><small>out of 10</small></div><table>${row('Centering',[g.centering_lr&&'L/R '+g.centering_lr,g.centering_tb&&'T/B '+g.centering_tb].filter(Boolean).join(' · '))}${row('Corners',g.corners)}${row('Edges',g.edges)}${row('Surface',g.surface)}${row('Suggested condition',g.condition)}${row('Confidence',g.confidence)}</table>${(g.notes||[]).length?`<ul>${g.notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul>`:''}<p class="tiny">AI estimate, not an official grade.${g.back?'':' Front photo only.'}</p>${PERSONAL&&gradeCard?`<button class="sm p" data-gpfrom="1" style="margin-top:8px">See graded values</button>`:''}</div>`}
 let gradeCard=null;
 function openGrade(c){gradeCard=c;$('#gradeGo').hidden=false;$('#gradeTitle').textContent=c.name;$('#gradeBody').innerHTML=c.grade?gradeHTML(c.grade):`<p class="sub">Checks centering, corners, edges and surface from your photos.${c.back_url?'':' Add a back photo for a better result.'}</p>`;
  $('#gradeGo').textContent=c.grade?'Check again':'Get AI grade';$('#gradeGo').disabled=c.status==='locked';$('#gradeModal').style.display='grid'}
@@ -1631,9 +1644,9 @@ $('#swSets').addEventListener('click',openSetBrowser);$('#wSets').addEventListen
 async function fillStock(){for(const im of document.querySelectorAll('img[data-stock]:not([src])')){const id=im.dataset.stock;im.setAttribute('src','data:,');const d=await tcgFull(id);if(d&&d.image)im.src=d.image+'/low.webp';else im.remove()}}
 new MutationObserver(()=>{clearTimeout(fillStock.t);fillStock.t=setTimeout(fillStock,60)}).observe(document.body,{childList:true,subtree:true});
 // DAILY STREAK + LAST ACTIVE
-let streak=null;async function touchStreak(){const {data}=await sb.rpc('touch_streak');if(!data)return;streak=data;if(data.new_day&&data.streak>1)toast(`🔥 ${data.streak}-day streak! Keep it going tomorrow.`)}
+let streak=null;async function touchStreak(){if(PERSONAL)return;const {data}=await sb.rpc('touch_streak');if(!data)return;streak=data;if(data.new_day&&data.streak>1)toast(`🔥 ${data.streak}-day streak! Keep it going tomorrow.`)}
 // GETTING STARTED CHECKLIST
-function renderGS(){const box=$('#gsBox');if(!box||!user)return;if(store.get('sp.gsDone')){box.innerHTML='';return}
+function renderGS(){const box=$('#gsBox');if(!box||!user||PERSONAL)return;if(store.get('sp.gsDone')){box.innerHTML='';return}
  const steps=[['Add 3 cards',myCards.length>=3,'add'],['Add your postal address',hasAddr,'addr'],['Add a card to your wishlist',wishes.length>0,'wish'],['Turn on swap alerts',typeof Notification!=='undefined'&&Notification.permission==='granted','push']];
  const done=steps.filter(x=>x[1]).length;if(done===steps.length){store.set('sp.gsDone','1');box.innerHTML='';return}
  box.innerHTML=`<div class="gs"><b><span>Get started</span><span>${done}/${steps.length}</span></b><ul>${steps.map(([t,d,k])=>`<li class="${d?'d':''}"><i>${d?'✓':''}</i><span>${t}</span>${d?'':`<button class="sm" data-gs="${k}">Go</button>`}</li>`).join('')}</ul></div>`}
@@ -1679,6 +1692,33 @@ async function mfaUI(){try{const {data}=await sb.auth.mfa.listFactors();const t=
 $('#mfaBtn').addEventListener('click',async()=>{const on=$('#mfaBtn').dataset.on;if(on){const {error}=await sb.auth.mfa.unenroll({factorId:on});if(error)return toast(error.message);toast('Two-step login turned off');$('#mfaSetup').hidden=true;return mfaUI()}
  const {data,error}=await sb.auth.mfa.enroll({factorType:'totp',friendlyName:'BinderSwap '+Date.now()});if(error)return toast(error.message);mfaFactor=data.id;$('#mfaQr').innerHTML=`<img src="${data.totp.qr_code}" alt="QR code" style="width:180px;height:180px">`;$('#mfaSecret').textContent='Or type this key: '+data.totp.secret;$('#mfaSetup').hidden=false});
 $('#mfaVerify').addEventListener('click',async()=>{const code=$('#mfaCode').value.trim();if(!/^\d{6}$/.test(code))return toast('Enter the 6-digit code');const {error}=await sb.auth.mfa.challengeAndVerify({factorId:mfaFactor,code});if(error)return toast('That code didn\'t work. Try the newest one.');$('#mfaSetup').hidden=true;$('#mfaCode').value='';toast('Two-step login is on');mfaUI()});
+
+// PERSONAL CARD VAULT: graded values and "is grading worth it?"
+function gpKey(id){return 'sp.gp.'+id}
+function gpGet(id){try{return JSON.parse(store.get(gpKey(id))||'{}')}catch(e){return {}}}
+function likelyGrade(g){if(!g||g.overall==null)return null;const o=Number(g.overall);return o>=9.5?'PSA 10 possible, PSA 9 likely':o>=8.5?'PSA 9 or 8 likely':o>=7.5?'PSA 8 or 7 likely':'PSA 7 or lower likely'}
+let gpCard=null;
+async function openGP(c){if(!c)return;gpCard=c;$('#gpTitle').textContent=c.name;const v=gpGet(c.id);const raw=c._now!=null?c._now:Number(c.value)||0;
+ const q=[c.name,c.set_name].filter(Boolean).join(' ');const L=g=>`<a href="${esc(ebayUrl(q+' '+g,true))}" target="_blank" rel="noopener">eBay sold ›</a>`;
+ const lg=likelyGrade(c.grade);
+ $('#gpBody').innerHTML=`<p class="sub">Raw value: <b>${money(raw)}</b>${c.grade&&c.grade.overall!=null?` · AI grade <b>${esc(String(c.grade.overall))}</b>`:''}</p>${lg?`<p class="sub">From the AI grade: <b>${lg}</b></p>`:'<p class="sub">Get an AI grade first to see which grade is likely.</p>'}
+ <p class="tiny">Tap eBay sold to see what graded copies actually sold for, then type the prices in. They're saved on this phone.</p>
+ <div class="gpgrid">${[['p10','PSA 10'],['p9','PSA 9'],['p8','PSA 8'],['c10','CGC 10']].map(([k,l])=>`<span><b>${l}</b> ${L(l)}</span><input data-gpk="${k}" type="number" min="0" step="1" inputmode="decimal" placeholder="${cur.sym}" value="${v[k]!=null?toLocal(v[k]).toFixed(0):''}">`).join('')}
+ <span><b>Grading cost</b> <small class="tiny">fee + postage both ways</small></span><input data-gpk="fee" type="number" min="0" step="1" inputmode="decimal" value="${toLocal(v.fee!=null?v.fee:25).toFixed(0)}"></div>
+ <div class="gpres" id="gpRes"></div>`;gpCalc()}
+function gpCalc(){const c=gpCard;if(!c)return;const v=gpGet(c.id);const raw=c._now!=null?c._now:Number(c.value)||0;const fee=v.fee!=null?v.fee:25;const o=c.grade&&c.grade.overall!=null?Number(c.grade.overall):null;
+ const exp=o==null?null:o>=9.5?(v.p10!=null&&v.p9!=null?0.4*v.p10+0.6*v.p9:null):o>=8.5?(v.p9!=null&&v.p8!=null?0.5*v.p9+0.5*v.p8:null):(v.p8!=null?v.p8:null);
+ const line=(l,p)=>p!=null?`<div>${l}: <b class="${p-fee-raw>=0?'gain':'loss'}">${signed(p-fee-raw)}</b> vs keeping it raw</div>`:'';
+ $('#gpRes').innerHTML=(v.p10==null&&v.p9==null&&v.p8==null)?'Add at least one graded price to see if grading is worth it.':
+  `${exp!=null?`<div>Expected from your AI grade: <b class="big ${exp-fee-raw>=0?'gain':'loss'}">${signed(exp-fee-raw)}</b></div><p class="tiny">${exp-fee-raw>=0?'Grading looks worth it.':'Probably not worth grading at this grade.'}</p>`:''}${line('If it gets a PSA 10',v.p10)}${line('If it gets a PSA 9',v.p9)}${line('If it gets a PSA 8',v.p8)}`}
+$('#gpBody').addEventListener('input',e=>{const k=e.target.dataset.gpk;if(!k||!gpCard)return;const v=gpGet(gpCard.id);const n=parseFloat(e.target.value);if(n>=0)v[k]=toGBP(n);else delete v[k];store.set(gpKey(gpCard.id),JSON.stringify(v));gpCalc()});
+$('#gpX').addEventListener('click',()=>$('#gpModal').style.display='none');
+document.addEventListener('click',e=>{if(e.target.dataset&&e.target.dataset.gpfrom&&gradeCard){$('#gradeModal').style.display='none';openGP(myCards.find(x=>x.id===gradeCard.id)||gradeCard)}});
+function openGPshow(){$('#gpModal').style.display='grid'}
+{const _o=openGP;openGP=async c=>{await _o(c);if(c)openGPshow()}}
+// hide settings sections that only matter for swapping
+if(PERSONAL)setTimeout(()=>{for(const sm of document.querySelectorAll('#vSettings details.sgrp>summary'))if(['Region','Postal address'].includes(sm.textContent.trim()))sm.parentElement.hidden=true},0);
+if(PERSONAL){const sp=$('#sPlus');if(sp)sp.hidden=true}
 
 // SWAP CHAINS: three traders, each gets a card they want
 async function loadChains(){const box=$('#chainBox');if(!box||!user)return;await sb.rpc('find_chains').then(()=>{},()=>{});const {data}=await sb.rpc('my_chains');const list=data||[];
@@ -1866,7 +1906,7 @@ let hasAddr=false;
 function openAddr(){$('#addrSlot').appendChild($('#addrForm'));$('#addrModal').style.display='grid'}
 function closeAddr(){$('#addrHome').appendChild($('#addrForm'));$('#addrModal').style.display='none'}
 $('#addrLater').addEventListener('click',()=>{store.set('sp.addrAsked','1');closeAddr()});
-function maybeAskAddress(){if(user&&!hasAddr&&!store.get('sp.addrAsked'))setTimeout(openAddr,400)}
+function maybeAskAddress(){if(PERSONAL)return;if(user&&!hasAddr&&!store.get('sp.addrAsked'))setTimeout(openAddr,400)}
 
 // MONEY: price history (Plus), wishlist price targets (Plus), ads for free users, admin settings
 const recorded=new Set();function recordPrice(id,v,gbp){const k=id+'|'+(v||'');if(!user||recorded.has(k)||!(gbp>0))return;recorded.add(k);const day=new Date().toISOString().slice(0,10),sk='sp.rp.'+k;if(store.get(sk)===day)return;store.set(sk,day);sb.rpc('record_price',{p_tcg:id,p_variant:v||'',p_gbp:gbp}).then(()=>{},()=>{})}
