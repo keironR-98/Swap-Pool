@@ -399,6 +399,7 @@ h2.sec{font-size:19px!important;margin-top:24px}
 .go:disabled{box-shadow:none!important}
 .round.yes{border-color:var(--gold)!important}
 
+.pnote{font-size:13px;color:var(--soft);background:var(--card-bg);border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin:0 0 10px}
 .meet{border:1px dashed var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;font-size:14px}.meet p{margin:0 0 6px}
 .vdots{display:flex;gap:3px;justify-content:center;margin-top:2px}.vdots i{width:7px;height:7px;border-radius:50%;border:1px solid var(--soft)}.vdots i.on{background:var(--acc);border-color:var(--acc)}
 .calrow{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}.calrow small{color:var(--soft)}
@@ -485,6 +486,7 @@ details.sgrp{border:1px solid var(--line);border-radius:14px;background:var(--ca
   <div class="remind" id="remind1" hidden></div>
   <div id="gsBox"></div><div class="evban" id="evBan" hidden></div>
   <div class="pool"><div class="mseg" role="tablist" aria-label="What to swipe"><button id="modePool" role="tab">My pool</button><button id="modeAll" role="tab">All cards</button><button id="modeBinder" role="tab">Binder</button></div><div class="mine" id="mineBox"></div></div>
+  <p class="pnote" id="postNote" hidden>📮 Postage costs about £1.55 (2nd class) to £3 (tracked). For cards under £10, swap in person or offer a few cards at once.</p>
   <div class="filt"><input id="poolQ" placeholder="Search this pool" aria-label="Search this pool"><button class="sm" id="saveQ" hidden>🔔 Save</button><select id="poolTier" aria-label="Price range" hidden><option value="">Any price</option></select><select id="poolCond" aria-label="Condition"><option value="">Any condition</option><option>Near mint</option><option>Lightly played</option><option>Played</option></select><select id="poolMore" aria-label="More filters"><option value="">More</option><option value="reverse">Reverse holos</option><option value="holo">Holos</option><option value="first">1st editions</option><option value="graded">AI grade 8+</option><option value="back">Has back photo</option><option value="wish">On my wishlist</option></select></div>
   <div class="chips" id="ssList"></div>
   <div class="deck" id="deck" aria-live="polite"></div>
@@ -1251,7 +1253,7 @@ $('#adSave').addEventListener('click',async()=>{const m=$('#adMsg');const row={u
 // SWIPE
 async function namesFor(ids){const need=[...new Set(ids)].filter(i=>i&&!names[i]);await Promise.all([need.length?sb.from('profiles').select('id,username').in('id',need).then(({data})=>(data||[]).forEach(p=>names[p.id]=p.username)):null,statsFor(ids)])}
 let binderMode=store.get('sp.binder')==='1';
-async function loadDeck(){if(!active)browseAll=true;$('#modeBinder').setAttribute('aria-selected',!browseAll&&binderMode);if(!browseAll&&binderMode){$('#modePool').setAttribute('aria-selected',false);$('#modeAll').setAttribute('aria-selected',false);return loadBinderDeck()}$('#modePool').setAttribute('aria-selected',!browseAll);$('#modeAll').setAttribute('aria-selected',browseAll);$('#poolTier').hidden=!browseAll;if(!browseAll)$('#poolTier').value='';$('#poolQ').placeholder=browseAll?'Search all cards':'Search this pool';$('#swHint').textContent=browseAll?'Tap a card to see its photos. Swipe right to offer your cards for it, left to pass.':'Tap a card to see its photos. Swipe right if you want it, left to pass.';
+async function loadDeck(){if(!active)browseAll=true;{const pn=$('#postNote');if(pn)pn.hidden=browseAll||!(binderMode?myCards.some(c=>c.status==='active'&&c.tier<=1):active&&active.tier<=1)}$('#modeBinder').setAttribute('aria-selected',!browseAll&&binderMode);if(!browseAll&&binderMode){$('#modePool').setAttribute('aria-selected',false);$('#modeAll').setAttribute('aria-selected',false);return loadBinderDeck()}$('#modePool').setAttribute('aria-selected',!browseAll);$('#modeAll').setAttribute('aria-selected',browseAll);$('#poolTier').hidden=!browseAll;if(!browseAll)$('#poolTier').value='';$('#poolQ').placeholder=browseAll?'Search all cards':'Search this pool';$('#swHint').textContent=browseAll?'Tap a card to see its photos. Swipe right to offer your cards for it, left to pass.':'Tap a card to see its photos. Swipe right if you want it, left to pass.';
  $('#mineBox').innerHTML=browseAll?'Every price<b>Swipe right to offer</b>':`${tLabel(active.tier)} pool<b>${esc(active.name)}</b>`;
  if(browseAll){$('#deck').innerHTML='<div class="empty"><div class="skelcard"></div></div>';const {data:cards,error}=await sb.from('cards').select('*').eq('status','active').neq('owner',user.id).in('region',poolRegions()).order('created_at',{ascending:false}).limit(200);
   if(error){$('#deck').innerHTML='<div class="empty">Could not load cards. Check your connection.</div>';return}
