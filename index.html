@@ -503,6 +503,7 @@ details.sgrp{border:1px solid var(--line);border-radius:14px;background:var(--ca
 <section class="view" id="vSwaps">
   <div class="remind" id="remind2" hidden></div>
   <div id="pmBox"></div>
+  <div id="chainBox"></div>
   <h2 class="sec">Your swaps</h2>
   <div id="matchList"></div>
   <div id="offerBox"></div>
@@ -1372,7 +1373,7 @@ async function loadHistory(){const box=$('#histList');const {data:mine}=await sb
  await namesFor(list.map(m=>m.theirs.owner));
  const unrated=list.filter(m=>!rated.has(m.id)),done=list.filter(m=>rated.has(m.id));histDone=done;
  box.innerHTML=(await Promise.all(unrated.map(swapHTML))).join('')+(done.length?done.map(m=>`<div class="row">${mini(m.theirs)}<div class="t"><b>${esc(m.theirs.name)}</b><small>For your ${esc(m.mine.name)} · ${ulink(m.theirs.owner)} · ${new Date(m.updated_at||m.created_at).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}</small></div><div class="btns" style="flex-direction:column;gap:4px"><button class="sm" data-again="${m.theirs.owner}">Swap again</button><button class="sm" data-thanks="${m.id}">🙏 Say thanks</button><button class="sm" data-shareswap="${m.id}">Share</button></div></div>`).join(''):'')||'<p class="none">Finished swaps show here.</p>'}
-async function loadSwaps(){await sb.rpc('expire_old_offers').then(()=>{},()=>{});loadHistory();loadPerfect();$('#matchList').innerHTML=SKEL;$('#inList').innerHTML='';const {matches,incoming,offersIn,offersOut}=await swapData();remind(matches);
+async function loadSwaps(){await sb.rpc('expire_old_offers').then(()=>{},()=>{});loadHistory();loadPerfect();loadChains();$('#matchList').innerHTML=SKEL;$('#inList').innerHTML='';const {matches,incoming,offersIn,offersOut}=await swapData();remind(matches);
  await loadNotes(matches.map(m=>m.id));
  $('#matchList').innerHTML=matches.length?(await Promise.all(matches.map(swapHTML))).join(''):'<div class="none">No swaps yet.<br><button class="sm p" data-goto="vSwipe" style="margin-top:8px">Start swiping</button></div>';
  $('#inList').innerHTML=incoming.length?incoming.map(l=>`<div class="row">${mini(l.theirs)}<div class="t"><b>@${esc(names[l.theirs.owner]||'trader')}${l.super?' <span class="pill y">★ Super like</span>':''}</b><small>Offers ${esc(l.theirs.name)} (${money(l.theirs.value)}) for your ${esc(l.mine.name)}</small></div><button class="sm p" data-yes="${l.target_card}|${l.my_card}">Swap</button><button class="sm" data-no="${l.target_card}|${l.my_card}">No</button></div>`).join(''):'<p class="none">Nobody yet.</p>';
@@ -1674,6 +1675,23 @@ async function mfaUI(){try{const {data}=await sb.auth.mfa.listFactors();const t=
 $('#mfaBtn').addEventListener('click',async()=>{const on=$('#mfaBtn').dataset.on;if(on){const {error}=await sb.auth.mfa.unenroll({factorId:on});if(error)return toast(error.message);toast('Two-step login turned off');$('#mfaSetup').hidden=true;return mfaUI()}
  const {data,error}=await sb.auth.mfa.enroll({factorType:'totp',friendlyName:'BinderSwap '+Date.now()});if(error)return toast(error.message);mfaFactor=data.id;$('#mfaQr').innerHTML=`<img src="${data.totp.qr_code}" alt="QR code" style="width:180px;height:180px">`;$('#mfaSecret').textContent='Or type this key: '+data.totp.secret;$('#mfaSetup').hidden=false});
 $('#mfaVerify').addEventListener('click',async()=>{const code=$('#mfaCode').value.trim();if(!/^\d{6}$/.test(code))return toast('Enter the 6-digit code');const {error}=await sb.auth.mfa.challengeAndVerify({factorId:mfaFactor,code});if(error)return toast('That code didn\'t work. Try the newest one.');$('#mfaSetup').hidden=true;$('#mfaCode').value='';toast('Two-step login is on');mfaUI()});
+
+// SWAP CHAINS: three traders, each gets a card they want
+async function loadChains(){const box=$('#chainBox');if(!box||!user)return;await sb.rpc('find_chains').then(()=>{},()=>{});const {data}=await sb.rpc('my_chains');const list=data||[];
+ if(!list.length){box.innerHTML='';return}remember(list.flatMap(ch=>ch.cards||[]));
+ box.innerHTML=`<h2 class="sec">Swap chains</h2>`+list.map(ch=>{const i=ch.me-1,cs=ch.cards||[];if(cs.length<3)return '';const mine=cs[i],get=cs[(i+1)%3],to=cs[(i+2)%3],u=x=>'@'+esc(x.username||'trader');const okN=(ch.ok||[]).filter(Boolean).length;
+  let body='';
+  if(ch.status==='proposed')body=`<p class="sub">${okN} of 3 approved.${ch.ok[i]?' Waiting for the others.':''}</p><div class="btns">${ch.ok[i]?'':`<button class="sm p" data-ch="approve" data-c="${ch.id}">Approve</button>`}<button class="sm" data-ch="cancel" data-c="${ch.id}">Cancel</button></div>`;
+  else if(ch.status==='locked'){const myTr=ch.tracking[i],theirTr=ch.tracking[(i+1)%3];
+   body=(myTr?`<p class="note">You posted it. Tracking: ${trackLink(myTr)}</p>`:`<p class="sub">Post your ${esc(mine.name)} to ${u(to)}.</p><button class="sm" data-chaddr="${ch.id}">Show their address</button><div class="track" style="margin-top:6px"><input id="chtr-${ch.id}" maxlength="40" placeholder="Tracking number" autocomplete="off"><button class="sm p" data-ch="posted" data-c="${ch.id}">I've posted it</button></div>`)
+    +(theirTr?`<p class="note">${u(get)} posted your ${esc(get.name)}: ${trackLink(theirTr)}</p>${ch.received[i]?'<p class="sub">You confirmed it arrived ✓</p>':`<button class="sm p" data-ch="received" data-c="${ch.id}">It arrived</button>`}`:`<p class="sub">Waiting for ${u(get)} to post your ${esc(get.name)}.</p>`)}
+  else body=`<p class="sub">${ch.status==='done'?'Chain complete ✓':'Cancelled'}</p>`;
+  return `<div class="swap chain"><p><b>🔗 3-way swap</b></p><div class="row">${mini(mine)}<div class="t"><b>You give ${esc(mine.name)}</b><small>to ${u(to)} · ${money(mine.value)}</small></div></div><div class="row">${mini(get)}<div class="t"><b>You get ${esc(get.name)}</b><small>from ${u(get)} · ${money(get.value)}</small></div></div><p class="tiny">${u(get)} gets ${u(to)}'s ${esc(to.name)}. Everyone gets a card they swiped for.</p>${body}</div>`}).join('')}
+$('#chainBox').addEventListener('click',async e=>{const d=e.target.dataset;
+ if(d.chaddr){const {data}=await sb.rpc('chain_address',{p_chain:d.chaddr});const a=data&&data[0];if(!a)return toast('Address not available yet');$('#listTitle').textContent='Post to @'+a.username;$('#listBody').innerHTML=`<p style="line-height:1.5">${[a.full_name,a.line1,a.line2,a.city,a.postcode].filter(Boolean).map(esc).join('<br>')}</p><p class="tiny">Use tracked postage and keep your receipt.</p>`;$('#listModal').style.display='grid';return}
+ if(!d.ch)return;let tr=null;if(d.ch==='posted'){tr=($('#chtr-'+d.c)||{}).value||'';if(tr.replace(/\s/g,'').length<8)return toast('Enter the full tracking number from your receipt')}
+ if(d.ch==='cancel'&&e.target.dataset.sure!=='1'){e.target.dataset.sure='1';e.target.textContent='Tap again to cancel';return}
+ e.target.disabled=true;const {error}=await sb.rpc('chain_action',{p_chain:d.c,p_action:d.ch,p_tracking:tr});if(error){e.target.disabled=false;return toast(error.message)}toast({approve:'Approved',posted:'Marked as posted',received:'Thanks! Confirmed',cancel:'Chain cancelled'}[d.ch]);loadChains()});
 
 // BATCH 7
 function meetHTML(m,me,them){const a=m[me+'_meet'],b=m[them+'_meet'],who='@'+esc(names[m.theirs.owner]||'trader');
