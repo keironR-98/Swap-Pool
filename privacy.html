@@ -3,21 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="favicon-32.png">
 <title>BinderSwap – Privacy policy</title>
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#101216);--ink:light-dark(#15181d,#eef0f3);--soft:light-dark(#5d6470,#a0a7b2);--line:light-dark(#e1e4e9,#2a2e35);--red:#e3350d;--yel:#ffcb05;--blue:light-dark(#2a75bb,#5aa2e6)}
+:root{color-scheme:light dark;--bg:light-dark(#f6f7f9,#0e1014);--card:light-dark(#fff,#16191f);--ink:light-dark(#14171c,#eceef2);--soft:light-dark(#646b76,#9aa1ac);--line:light-dark(#e4e7ec,#262a32);--acc:light-dark(#2563eb,#5b8def)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif}
-header{background:var(--red);color:#fff;border-bottom:6px solid var(--yel);padding:16px}
-header a{color:#fff;font-weight:700;text-decoration:none}
-main{max-width:720px;margin:0 auto;padding:24px 18px 60px}
-h1{font-size:32px;line-height:1.1;margin:0 0 6px}
-h2{font-size:20px;margin:30px 0 6px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,sans-serif}
+header{border-bottom:1px solid var(--line);padding:14px 16px;background:var(--card)}
+header a{color:var(--ink);font-weight:600;text-decoration:none}
+main{max-width:720px;margin:0 auto;padding:28px 18px 60px}
+h1{font-size:30px;line-height:1.15;margin:0 0 6px;letter-spacing:-.01em}
+h2{font-size:19px;margin:30px 0 6px}
 .meta{color:var(--soft);font-size:14px;margin:0 0 20px}
-.box{background:light-dark(#fff7d6,#2a2410);border-left:5px solid var(--yel);padding:12px 14px;border-radius:8px}
+.box{background:var(--card);border:1px solid var(--line);padding:12px 14px;border-radius:12px}
 table{width:100%;border-collapse:collapse;font-size:15px}
 th,td{text-align:left;vertical-align:top;padding:8px 6px;border-bottom:1px solid var(--line)}
-a{color:var(--blue)}
+a{color:var(--acc)}
 li{margin-bottom:6px}
 @media(max-width:600px){thead{display:none}tr{display:grid;padding:8px 0;border-bottom:1px solid var(--line)}td{border:0;padding:2px 0}td:first-child{font-weight:700}}
 </style>
@@ -26,7 +27,7 @@ li{margin-bottom:6px}
 <header><a href="./">← Back to BinderSwap</a></header>
 <main>
 <h1>Privacy policy</h1>
-<p class="meta">Last updated: 10 December 2026</p>
+<p class="meta">Last updated: 14 December 2026</p>
 
 <div class="box"><strong>The short version:</strong> We collect only what's needed to run swaps. Your postal address is only shown to your swap partner, after you've both approved the swap. We never sell your data.</div>
 
@@ -42,6 +43,11 @@ li{margin-bottom:6px}
 <tr><td>Cards and card photos</td><td>Shown to other users in your price pool so they can decide whether to swap.</td></tr>
 <tr><td>Swipes, matches and swap progress</td><td>To match you with other users and run each swap, including tracking numbers.</td></tr>
 <tr><td>Postal address</td><td>Shown only to your swap partner, and only after you've both approved, so they can post your card.</td></tr>
+<tr><td>Wishlist</td><td>To show you matching cards and send alerts. Other users only ever see a count of how many people want a card, never who.</td></tr>
+<tr><td>Price you paid for a card (optional)</td><td>To work out your profit and loss. Only you can see it.</td></tr>
+<tr><td>Collection value history</td><td>A daily total of your collection's value, to draw your value chart. Only you can see it.</td></tr>
+<tr><td>AI grade results</td><td>Shown on your listing so traders can see the estimated condition.</td></tr>
+<tr><td>Push notification subscription (optional)</td><td>To send alerts about matches, offers, posted cards and wishlist cards, if you turn them on.</td></tr>
 <tr><td>Ratings</td><td>Shown on profiles to help users trust each other.</td></tr>
 <tr><td>Problem reports and any photos you add</td><td>To review and resolve disputes and keep the app safe.</td></tr>
 </tbody>
@@ -52,7 +58,8 @@ li{margin-bottom:6px}
 <ul>
 <li><strong>Other users:</strong> your username, your listed cards and photos, your ratings and how many swaps you've completed.</li>
 <li><strong>Your swap partner only:</strong> your postal address and tracking number, once you've both approved a swap.</li>
-<li><strong>Service providers:</strong> Supabase stores our database, logins and photos on servers in Europe. GitHub hosts the app's web pages. They process data on our behalf and can't use it for their own purposes.</li>
+<li><strong>Service providers:</strong> Supabase stores our database, logins and photos on servers in Europe. GitHub hosts the app's web pages. When you scan a card or ask for an AI grade, that card photo is sent to Google (Gemini) to read it. If you buy BinderSwap Plus, Stripe handles the payment and we never see your card details. They process data on our behalf.</li>
+<li><strong>Price and currency services:</strong> card prices come from the TCGdex card database and exchange rates from public currency services. Your app asks them for prices directly, so they see your IP address like any website, but nothing about your account.</li>
 <li><strong>Authorities:</strong> only if the law requires it, or to help with a fraud investigation.</li>
 </ul>
 <p>Card photos are stored at web addresses that are hard to guess but not password-protected. Don't include personal details in them.</p>
