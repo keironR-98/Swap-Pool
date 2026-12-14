@@ -244,7 +244,7 @@ h2.sec{font-size:22px;margin:28px 0 4px}
 .track{display:flex;gap:8px;margin-bottom:10px}.track input{flex:1;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px;font-size:16px}
 .tabs{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);display:none;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:5}
 .tabs.on{display:flex}
-.tabs div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:100%;max-width:480px}
+.tabs div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;max-width:480px}
 .tab{background:none;border:0;color:var(--soft);min-height:62px;font-size:12px;font-weight:600;display:grid;place-items:center;gap:2px;position:relative}
 .tab svg{width:22px;height:22px}.tab[aria-current=true]{color:var(--red)}
 .tab .n{position:absolute;top:8px;right:calc(50% - 22px);background:var(--red);color:#fff;font-size:11px;min-width:18px;height:18px;border-radius:9px;display:none;place-items:center;padding:0 5px}
@@ -365,6 +365,15 @@ header.top,.top{background:var(--bg)!important;animation:none!important;color:va
 .sheetopts button{font-weight:600;font-size:15px;padding:12px}.sheetopts button[data-del]{color:var(--bad)}
 .colmini{display:flex;justify-content:space-between;align-items:center;width:100%;border:1px solid var(--line);background:var(--card-bg);color:var(--ink);border-radius:12px;padding:10px 12px;margin:0 0 10px;font:600 14px Inter,sans-serif;cursor:pointer}.colmini[hidden]{display:none}
 .ticker[hidden]{display:none!important}.steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:26px 0 6px}.steps3 div{background:var(--card-bg);border:1px solid var(--line);border-radius:14px;padding:12px 8px;text-align:center}.steps3 .ic{display:grid;place-items:center;width:40px;height:40px;margin:0 auto 6px;border-radius:12px;background:light-dark(#e8eefc,#1c2740);color:var(--acc)}.steps3 svg{width:22px;height:22px}.steps3 b{display:block;font-size:14px}.steps3 small{display:block;font-size:12px;color:var(--soft);line-height:1.3;margin-top:2px}
+.skel{display:grid;gap:10px;padding:10px 0}.skel i{display:block;height:64px;border-radius:12px;background:linear-gradient(90deg,var(--line) 0%,var(--card-bg) 50%,var(--line) 100%) 0 0/200% 100%;animation:shim 1.2s linear infinite}.skelcard{width:70%;aspect-ratio:63/88;border-radius:18px;margin:auto;background:linear-gradient(90deg,var(--line) 0%,var(--card-bg) 50%,var(--line) 100%) 0 0/200% 100%;animation:shim 1.2s linear infinite}@keyframes shim{to{background-position:-200% 0}}
+.stockb{position:absolute;top:48px;left:12px;font:600 11px Inter,sans-serif;background:rgba(0,0,0,.55);color:#fff;border-radius:999px;padding:3px 8px}img.ph.stock{object-fit:contain;background:#14171d}
+.fair{display:inline-flex;align-items:center;gap:6px;font:700 11px Inter,sans-serif;background:rgba(255,255,255,.92);color:#16233a;padding:3px 8px;border-radius:999px;margin:4px 4px 0 0}.fbar{display:inline-block;width:38px;height:6px;border-radius:3px;background:#d7dbe2;overflow:hidden}.fbar i{display:block;height:100%}
+.mcards{display:flex;align-items:center;justify-content:center;gap:14px;margin:12px 0 4px}.mcards div{display:grid;justify-items:center;gap:4px}.mcards .mini{width:84px;height:118px;border-radius:10px}.mcards small{color:var(--soft);font-size:12px}.mswap{font-size:26px;color:var(--acc)}
+.mbox.pop{animation:pop .45s cubic-bezier(.2,1.4,.4,1)}@keyframes pop{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}}
+.gs{background:var(--card-bg);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:14px 0 0}.gs b{display:flex;justify-content:space-between}.gs ul{list-style:none;padding:0;margin:8px 0 0}.gs li{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:14px}.gs li i{width:20px;height:20px;border-radius:50%;border:2px solid var(--line);flex:none;display:grid;place-items:center;font-style:normal;font-size:12px}.gs li.d i{background:var(--ok);border-color:var(--ok);color:#fff}.gs li.d span{color:var(--soft);text-decoration:line-through}.gs li button{margin-left:auto}
+.streak{display:inline-flex;align-items:center;gap:4px;font:700 13px Inter,sans-serif;background:light-dark(#fff3e0,#3a2a12);color:light-dark(#b45309,#fbbf24);border-radius:999px;padding:4px 10px}
+.ptr{position:fixed;left:50%;top:8px;transform:translate(-50%,-60px);transition:transform .2s;z-index:40;background:var(--card-bg);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font:600 13px Inter,sans-serif;box-shadow:0 4px 12px rgba(0,0,0,.15)}.ptr.on{transform:translate(-50%,0)}
+.tlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px;margin:8px 0}.tlist div{text-align:center;font-size:12px}.tlist .mini{width:100%;height:auto;aspect-ratio:63/88}.tlist small{display:block;color:var(--soft)}
 .swtools{gap:6px}.swtools button{padding:7px 12px}
 .gpill,.gradeb{background:light-dark(#eef3ff,#1b2744)!important;color:var(--acc)!important}
 
@@ -402,7 +411,7 @@ header.top,.top{background:var(--bg)!important;animation:none!important;color:va
 
 <section class="view" id="vCards">
   <h1 class="big">Your cards</h1>
-  <div class="mseg cseg" role="tablist"><button data-cs="cards" role="tab">Cards</button><button data-cs="value" role="tab">Value</button><button data-cs="add" role="tab">+ Add</button></div>
+  <div class="mseg cseg" role="tablist"><button data-cs="cards" role="tab">Cards</button><button data-cs="wish" role="tab">Wishlist</button><button data-cs="value" role="tab">Value</button><button data-cs="add" role="tab">+ Add</button></div>
   <div class="csec" data-cs="value"><div id="colBox"></div></div>
   <div class="csec" data-cs="cards">
   <button class="colmini" id="colMini" hidden></button>
@@ -435,6 +444,7 @@ header.top,.top{background:var(--bg)!important;animation:none!important;color:va
 
 <section class="view" id="vSwipe">
   <div class="remind" id="remind1" hidden></div>
+  <div id="gsBox"></div>
   <div class="pool"><div class="mseg" role="tablist" aria-label="What to swipe"><button id="modePool" role="tab">My pool</button><button id="modeAll" role="tab">All cards</button></div><div class="mine" id="mineBox"></div></div>
   <div class="filt"><input id="poolQ" placeholder="Search this pool" aria-label="Search this pool"><select id="poolTier" aria-label="Price range" hidden><option value="">Any price</option></select><select id="poolCond" aria-label="Condition"><option value="">Any condition</option><option>Near mint</option><option>Lightly played</option><option>Played</option></select></div>
   <div class="deck" id="deck" aria-live="polite"></div>
@@ -463,7 +473,8 @@ header.top,.top{background:var(--bg)!important;animation:none!important;color:va
 </section>
 
 <section class="view" id="vWish">
-  <h1 class="big">Wishlist</h1>
+  <h1 class="big">Your cards</h1>
+  <div class="mseg cseg wseg" role="tablist"><button data-cs="cards" role="tab">Cards</button><button data-cs="wish" role="tab" aria-selected="true">Wishlist</button><button data-cs="value" role="tab">Value</button><button data-cs="add" role="tab">+ Add</button></div>
   
   <button class="sm" id="wSets" style="margin:0 0 12px">Browse cards by set</button>
   <div class="addwish"><input id="wName" maxlength="60" placeholder="e.g. Umbreon VMAX" aria-label="Card you want"><button class="sm p" id="wAdd">Add</button></div>
@@ -567,9 +578,8 @@ header.top,.top{background:var(--bg)!important;animation:none!important;color:va
 
 <nav class="tabs" id="tabs"><div>
   <button class="tab" data-v="vSwipe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="3" width="12" height="17" rx="2"/><path d="M3 7v12M21 7v12"/></svg>Swipe</button>
-  <button class="tab" data-v="vWish"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>Wishlist<span class="n" id="wBadge"></span></button>
   <button class="tab" data-v="vSwaps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg>Swaps<span class="n" id="nBadge"></span></button>
-  <button class="tab" data-v="vCards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M12 9v6M9 12h6"/></svg>My cards</button>
+  <button class="tab" data-v="vCards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M12 9v6M9 12h6"/></svg>My cards<span class="n" id="wBadge"></span></button>
   <button class="tab" data-v="vProfile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Profile</button>
 </div></nav>
 <div class="modal" id="cardSheet" role="dialog" aria-label="Card options"><div class="mbox left"><div id="csHead"></div><div class="mvopts sheetopts" id="csOpts"></div><button class="link" id="csX" style="width:100%">Close</button></div></div>
@@ -580,7 +590,7 @@ header.top,.top{background:var(--bg)!important;animation:none!important;color:va
 <div class="modal" id="costModal" role="dialog" aria-label="What you paid"><div class="mbox left"><h3>What did you pay for <span id="costTitle"></span>?</h3><p class="sub">Only you can see this.</p><label class="f"><span>Price paid <span class="cursym">£</span></span><input id="costIn" type="number" min="0" step="0.01" inputmode="decimal"></label><p class="msg err" id="costMsg"></p><button class="go" id="costSave">Save</button><button class="link" id="costClear" style="width:100%">Clear price paid</button><button class="link" id="costX" style="width:100%">Cancel</button></div></div>
 <div class="modal" id="gradeModal" role="dialog" aria-label="AI grading insights"><div class="mbox left"><h3>AI grade: <span id="gradeTitle"></span></h3><div id="gradeBody"></div><button class="go" id="gradeGo">Get AI grade</button><button class="link" id="gradeX" style="width:100%">Close</button></div></div>
 <div class="modal" id="setsModal" role="dialog" aria-label="Set tracker"><div class="mbox left wide"><h3>Set tracker</h3><div id="setsBody" class="nlist"></div><button class="link" id="setsX" style="width:100%">Close</button></div></div>
-<div class="modal" id="matchModal" role="dialog" aria-label="It's a swap"><div class="mbox"><h2>It's a match!</h2><p id="mText"></p><button class="go" id="mOk">Inspect and approve</button></div></div>
+<div class="modal" id="matchModal" role="dialog" aria-label="It's a swap"><div class="mbox"><h2>It's a match!</h2><div class="mcards" id="mCards"></div><p id="mText"></p><button class="go" id="mOk">Inspect and approve</button></div></div>
 <div class="modal" id="listModal" role="dialog" aria-label="List"><div class="mbox left"><h3 id="listTitle"></h3><div id="listBody" class="nlist"></div><button class="link" id="listX" style="width:100%">Close</button></div></div>
 <div class="modal" id="repModal2" role="dialog" aria-label="Report a listing"><div class="mbox left"><h3>Report this listing</h3><p class="sub">What's wrong with it? Reports are private.</p><div class="mvopts" id="rlOpts"><button data-r="fake"><b>Looks fake</b></button><button data-r="stolen_photo"><b>Photo copied from the internet</b></button><button data-r="wrong_price"><b>Price is way off</b></button><button data-r="offensive"><b>Offensive</b></button><button data-r="other"><b>Something else</b></button></div><input id="rlText" maxlength="500" placeholder="Anything else? (optional)" style="width:100%;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)"><button class="go" id="rlSend" disabled style="margin-top:10px">Send report</button><button class="link" id="rlX" style="width:100%">Cancel</button></div></div>
 <div class="modal" id="moveModal" role="dialog" aria-label="Move card"><div class="mbox left"><h3>Move <span id="mvTitle"></span></h3><div class="mvopts" id="mvOpts"><button data-to="active"><b>Up for swap</b><small>In the pools. People can swipe on it and make offers.</small></button><button data-to="collection"><b>Collection</b><small>You're keeping it. Only you can see it here.</small></button><button data-to="paused"><b>Paused</b><small>Hidden for now. Move it back whenever you like.</small></button></div><button class="link" id="mvX" style="width:100%">Cancel</button></div></div>
@@ -634,7 +644,8 @@ const PAL=[['#ff7a3d','#7a1f0a'],['#4fb3ff','#0d3a6b'],['#5be38a','#0f4d2a'],['#
 const face=id=>{let h=0;for(const ch of String(id))h=(h*31+ch.charCodeAt(0))>>>0;const p=PAL[h%PAL.length];return `--c:${p[0]};--c2:${p[1]}`};
 const safeUrl=u=>/^https:\/\/[a-z0-9]+\.supabase\.co\//.test(u||'')?u:'';
 const money=v=>{const x=toLocal(v);return cur.sym+x.toFixed(cur.rate===1?(x%1?2:0):(x>=10?0:2))};
-const mini=c=>`<button class="mini" style="${face(c.id)}" data-view="${c.id}" aria-label="See photos of ${esc(c.name)}">${safeUrl(c.photo_url)?`<img src="${esc(c.photo_url)}" alt="">`:''}</button>`;
+const SKEL='<div class="skel" aria-label="Loading"><i></i><i></i><i></i></div>';
+const mini=c=>`<button class="mini" style="${face(c.id)}" data-view="${c.id}" aria-label="See photos of ${esc(c.name)}">${safeUrl(c.photo_url)?`<img src="${esc(c.photo_url)}" alt="">`:(c.tcg_id?`<img data-stock="${esc(c.tcg_id)}" alt="">`:'')}</button>`;
 let user=null,myCards=[],active=null,deck=[],names={},stats={},signup=false,cardCache={},front=null,back=null,rated=new Set();
 const NEW_LIMIT=40,NEW_SWAPS=3;
 const level=n=>n>=25?'Pro trader':n>=3?'Trusted':'New trader';
@@ -646,8 +657,8 @@ let tt;function toast(m,ms){if(/postal address/i.test(m||"")&&typeof openAddr===
 function msg(el,text,ok){el.textContent=text||'';el.className='msg'+(text?(ok?' ok':' err'):'')}
 const remember=cs=>(cs||[]).forEach(c=>cardCache[c.id]=c);
 
-function go(v){for(const s of document.querySelectorAll('.view'))s.classList.toggle('on',s.id===v);for(const t of document.querySelectorAll('.tab'))t.setAttribute('aria-current',t.dataset.v===v);window.scrollTo(0,0);
- if(v==='vSwipe')loadDeck();setTimeout(fillAds,50);if(v==='vSwaps')loadSwaps();if(v==='vCards')renderCards();if(v==='vWish')loadWish();if(v==='vSettings'){loadSettings();pushUI();if($('#addrModal').style.display!=='grid')$('#addrHome').appendChild($('#addrForm'))}if(v==='vAdmin'){loadAdmin();loadAdminPlus()}if(v==='vPlus')loadPlus();if(v==='vProfile'&&!profileOverride)showProfile(user&&names[user.id]);profileOverride=false}
+function go(v){for(const s of document.querySelectorAll('.view'))s.classList.toggle('on',s.id===v);for(const t of document.querySelectorAll('.tab'))t.setAttribute('aria-current',t.dataset.v===v||(t.dataset.v==='vCards'&&(v==='vWish'||v==='vSets')));window.scrollTo(0,0);
+ if(v==='vSwipe'){loadDeck();renderGS()}setTimeout(fillAds,50);if(v==='vSwaps')loadSwaps();if(v==='vCards')renderCards();if(v==='vWish')loadWish();if(v==='vSettings'){loadSettings();pushUI();if($('#addrModal').style.display!=='grid')$('#addrHome').appendChild($('#addrForm'))}if(v==='vAdmin'){loadAdmin();loadAdminPlus()}if(v==='vPlus')loadPlus();if(v==='vProfile'&&!profileOverride)showProfile(user&&names[user.id]);profileOverride=false}
 $('#tabs').addEventListener('click',e=>{const t=e.target.closest('.tab');if(!t)return;go(t.dataset.v)});
 
 // PHOTO VIEWER
@@ -702,12 +713,12 @@ const BADGES=[{ic:'🎉',name:'First swap',why:'Completed a first swap',test:b=>
  {ic:'📮',name:'Perfect packer',why:'Rated "well packed" 5 times',test:b=>b.well_packed>=5},{ic:'⚡',name:'Speedy poster',why:'Rated "fast post" 5 times',test:b=>b.fast_post>=5},{ic:'⭐',name:'Top rated',why:'10+ ratings, all positive',test:b=>b.total>=10&&b.positive===b.total},
  {ic:'📣',name:'Recruiter',why:'3 friends joined and swapped',test:b=>b.referrals>=3},{ic:'🌱',name:'Early member',why:'Joined in BinderSwap\'s first months',test:b=>new Date(b.joined)<new Date('2027-04-01')}];
 let lbData=null,lbTab='month';
-async function openLeaderboard(){$('#listTitle').textContent='Leaderboard';$('#listModal').style.display='grid';const box=$('#listBody');box.innerHTML='<p class="none">Loading…</p>';const {data}=await sb.rpc('leaderboard');lbData=data||{};renderLb()}
+async function openLeaderboard(){$('#listTitle').textContent='Leaderboard';$('#listModal').style.display='grid';const box=$('#listBody');box.innerHTML=SKEL;const {data}=await sb.rpc('leaderboard');lbData=data||{};renderLb()}
 function renderLb(){const box=$('#listBody'),T=[['month','This month'],['alltime','All time'],['rated','Top rated']];const list=(lbData&&lbData[lbTab])||[];
  box.innerHTML=`<div class="lbtabs">${T.map(([k,l])=>`<button data-lb="${k}" class="${k===lbTab?'on':''}">${l}</button>`).join('')}</div>`+(list.length?list.map((r,i)=>`<div class="lbrow"><span class="lbn">${['🥇','🥈','🥉'][i]||i+1}</span><a href="#@${esc(r.username)}" data-lbu="${esc(r.username)}">@${esc(r.username)}</a><b>${lbTab==='rated'?Math.round(r.pos/r.tot*100)+'% · '+r.tot+' ratings':r.n+' swap'+(r.n==1?'':'s')}</b></div>`).join(''):'<p class="none">No swaps yet. Be the first on the board!</p>');
  box.onclick=e=>{const t=e.target.dataset;if(t.lb){lbTab=t.lb;renderLb()}if(t.lbu){$('#listModal').style.display='none'}}}
-async function showProfile(name){const box=$('#profBody');if(!name){box.innerHTML='<p class="none">Loading…</p>';return}
- box.innerHTML='<p class="none">Loading…</p>';const {data,error}=await sb.rpc('public_profile',{p_username:name});const p=data&&data[0];
+async function showProfile(name){const box=$('#profBody');if(!name){box.innerHTML=SKEL;return}
+ box.innerHTML=SKEL;const {data,error}=await sb.rpc('public_profile',{p_username:name});const p=data&&data[0];
  if(error||!p){box.innerHTML=`<h1>Trader not found</h1><p class="since">There's no trader called @${esc(name)}.</p>`;return}
  await plusFor([p.user_id]);names[p.user_id]=p.username;const mine=user&&p.user_id===user.id;const cards=(p.showcase||[]);remember(cards.map(c=>({...c,owner:p.user_id})));
  const pct=p.total?Math.round(p.positive/p.total*100)+'%':'–';
@@ -717,7 +728,7 @@ async function showProfile(name){const box=$('#profBody');if(!name){box.innerHTM
   <p class="lvl">${esc(level(p.swaps))}</p>${plusSet.has(p.user_id)?' <span class="plusb">Plus</span>':''}<div class="badges" id="profBadges"></div><div class="tags ro" id="profTags"></div>${mine?'<div class="invite" id="profInvite"></div>':''}
   <div class="btns"><button class="sm p" id="profShare">Share profile</button><button class="sm" id="profLb">🏆 Leaderboard</button>${user&&!mine?'<button class="sm p" id="profFollow">Follow</button><button class="sm" id="profCards">Their cards</button><button class="sm" id="profBlock">…</button>':''}${mine?'<button class="sm" id="profEdit">Edit showcase</button><button class="sm" id="profPlus">Plus</button><button class="sm" id="profSet">Settings</button>':(user?'':'<button class="sm" id="profJoin">Join to swap</button>')}</div>
   <p class="foot">${mine?'Share your link on TikTok, Instagram or Discord so people can see your top cards.':(user?'':`Join BinderSwap to swap with @${esc(p.username)}.`)}</p>`;
- $('#profLb').onclick=openLeaderboard;
+ $('#profLb').onclick=openLeaderboard;profExtras(p.username,mine);
  sb.rpc('follower_count',{p_username:p.username}).then(({data:n})=>{if(n)$('#profBio').insertAdjacentHTML('afterend',`<p class="since">${n} follower${n==1?'':'s'}</p>`)});
  if($('#profCards'))$('#profCards').onclick=()=>openTraderCards(p.user_id);
  if($('#profFollow')){const fb=$('#profFollow');const set=on=>{fb.dataset.on=on?'1':'';fb.textContent=on?'Following ✓':'Follow';fb.classList.toggle('p',!on)};sb.from('follows').select('followee').eq('followee',p.user_id).maybeSingle().then(({data})=>set(!!data));
@@ -725,7 +736,7 @@ async function showProfile(name){const box=$('#profBody');if(!name){box.innerHTM
  renderFan($('#profShow'),cards,mine?'Tap ★ on a card in My cards':'No showcase yet');
  sb.rpc('user_badges',{p_username:p.username}).then(({data:b})=>{if(!b)return;const got=BADGES.filter(x=>x.test(b));$('#profBio').textContent=b.bio||'';if(mine)$('#profBio').insertAdjacentHTML('beforeend',` <button class="link" id="bioEdit">${b.bio?'Edit':'Add a short bio'}</button>`);if($('#bioEdit'))$('#bioEdit').onclick=async()=>{const v=prompt('Your bio (up to 160 characters). Say what you collect!',b.bio||'');if(v===null)return;const {error}=await sb.rpc('set_bio',{p_bio:v.slice(0,160)});if(error)return toast('Could not save');toast('Bio saved');showProfile(p.username)};
   $('#profBadges').innerHTML=got.length?got.map(x=>`<span class="badge2" title="${esc(x.why)}"><i>${x.ic}</i>${esc(x.name)}</span>`).join(''):(mine?'':'');
-  if(mine&&$('#profInvite')){const link=location.origin+location.pathname+'?ref='+encodeURIComponent(p.username);$('#profInvite').innerHTML=`<b>Invite friends</b><p class="sub">Share your link. When ${b.invited?'they finish':'a friend finishes'} their first swap, it counts towards your Recruiter badge (3 friends).</p><div class="invl"><input readonly value="${esc(link)}"><button class="sm p" id="invShare">Share</button></div><p class="tiny">${b.invited} joined with your link · ${b.referrals} completed a swap</p>`;
+  if(mine&&$('#profInvite')){const link=location.origin+location.pathname+'?ref='+encodeURIComponent(p.username);$('#profInvite').innerHTML=`<b>Invite friends</b><p class="sub">Share your link. When a friend finishes their first swap, you get a free month of Plus.</p><div class="invl"><input readonly value="${esc(link)}"><button class="sm p" id="invShare">Share</button></div><p class="tiny">${b.invited} joined with your link · ${b.referrals} completed a swap</p>`;
    $('#invShare').onclick=async()=>{try{if(navigator.share){await navigator.share({title:'Join me on BinderSwap',text:'Swap trading cards fairly with people near your price. Use my link:',url:link});return}}catch(e){if(e&&e.name==='AbortError')return}try{await navigator.clipboard.writeText(link);toast('Invite link copied')}catch(e){toast('Press and hold the link to copy it')}}}});
  sb.rpc('trader_tags',{p_user:p.user_id}).then(({data})=>{const lab=Object.fromEntries(TAGS);if(data&&data.length)$('#profTags').innerHTML=data.map(t=>`<span class="tagb on">${esc(lab[t.tag]||t.tag)} · ${t.n}</span>`).join('')});
  if($('#profBlock')){const b=$('#profBlock');const set=on=>{b.dataset.on=on?'1':'';b.textContent=on?'Unblock':'Block'};
@@ -771,7 +782,7 @@ $('#vWish').addEventListener('click',async e=>{if(e.target.closest('[data-wtgt]'
   e.target.disabled=true;const {error}=await sb.from('swipes').insert({my_card:mineC.id,target_card:c.id,liked:true});
   if(error&&!/duplicate/i.test(error.message)){e.target.disabled=false;return toast('Could not do that: '+error.message)}
   const {data:m}=await sb.from('matches').select('id').or(`and(card_a.eq.${mineC.id},card_b.eq.${c.id}),and(card_a.eq.${c.id},card_b.eq.${mineC.id})`).limit(1);
-  if(m&&m.length)buzz([60,40,120]);if(m&&m.length)showMatch(`You and @${names[c.owner]||'trader'} want each other's cards: your ${mineC.name} for their ${c.name}. Check their photos, then approve.`);else toast(`Request sent with your ${mineC.name}`);e.target.textContent='Sent';refreshBadge()}});
+  if(m&&m.length)buzz([60,40,120]);if(m&&m.length)showMatch(`You and @${names[c.owner]||'trader'} want each other's cards. Check their photos, then approve.`,mineC,c);else toast(`Request sent with your ${mineC.name}`);e.target.textContent='Sent';refreshBadge()}});
 
 
 // SETTINGS (saved on this device)
@@ -911,7 +922,7 @@ async function loadListReps(){const box=$('#aListReps');const {data,error}=await
  const lab={fake:'Looks fake',stolen_photo:'Copied photo',wrong_price:'Price way off',offensive:'Offensive',other:'Other'};
  box.innerHTML=(data||[]).length?data.map(r=>`<div class="rep"><div class="row">${r.photo_url?`<img src="${esc(r.photo_url)}" alt="" style="width:46px;height:64px;object-fit:cover;border-radius:6px">`:''}<div class="t"><b>${esc(r.card_name)} · ${money(r.card_value)}</b><small>${esc(lab[r.reason]||r.reason)} · by @${esc(r.reporter_name)} · owner @${esc(r.owner_name)}${r.reports_on_card>1?` · ${r.reports_on_card} reports`:''}</small></div></div>${r.details?`<p class="note">${esc(r.details)}</p>`:''}<div class="btns"><button class="sm" data-lrview="${r.card_id}">Photos</button><button class="sm p" data-lr="${r.id}" data-la="remove">Remove card</button><button class="sm" data-lr="${r.id}" data-la="dismiss">Dismiss</button></div></div>`).join(''):'<p class="none">No reported listings.</p>';
  box.onclick=async e=>{const d=e.target.dataset;if(d.lrview){const {data:c}=await sb.from('cards').select('*').eq('id',d.lrview).maybeSingle();if(c)view(c,'front');return}if(!d.lr)return;e.target.disabled=true;const {error}=await sb.rpc('admin_listing_action',{p_report:d.lr,p_action:d.la});if(error)return toast(error.message);toast(d.la==='remove'?'Card removed':'Dismissed');loadListReps()}}
-async function loadAdmin(){loadListReps();$('#aStats').innerHTML='<p class="none">Loading…</p>';$('#aReports').innerHTML='';
+async function loadAdmin(){loadListReps();$('#aStats').innerHTML=SKEL;$('#aReports').innerHTML='';
  const [{data:st,error},{data:reps}]=await Promise.all([sb.rpc('admin_stats'),sb.rpc('admin_reports')]);
  if(error){$('#aStats').innerHTML='<p class="none">Admins only.</p>';return}
  const L=[['users','Traders'],['new_users_7d','New this week'],['active_cards','Cards in pools'],['swaps_done','Swaps done'],['swaps_in_progress','Swaps in progress'],['overdue','Overdue posting'],['open_reports','Open reports'],['banned','Banned']];
@@ -945,6 +956,7 @@ async function loadPlus(){await loadPlan();const box=$('#plusBox');const price=e
  if($('#plusJoin'))$('#plusJoin').onclick=async()=>{const {error}=await sb.from('plus_waitlist').insert({});if(error&&!/duplicate/i.test(error.message))return toast('Could not join: '+error.message);toast("You're on the Plus waitlist");loadPlus()};
  if($('#plusLeave'))$('#plusLeave').onclick=async()=>{await sb.from('plus_waitlist').delete().eq('user_id',user.id);loadPlus()}}
 $('#sPlus').addEventListener('click',()=>go('vPlus'));
+const _loadPlus=loadPlus;loadPlus=async function(){await _loadPlus();const box=$('#plusBox');if(!box||plan.plus)return;let extra='';if(plan.trial)extra+=`<button class="go" id="plusTrial" style="margin-top:10px">Try Plus free for 7 days</button>`;if(plan.founder_slots>0)extra+=`<div class="safe" style="margin-top:10px"><b>Founding traders:</b> the first 100 people to add 10 cards get a year of Plus free. ${plan.founder_slots} spots left.</div>`;box.insertAdjacentHTML('beforeend',extra);if($('#plusTrial'))$('#plusTrial').onclick=async()=>{const {error}=await sb.rpc('start_trial');if(error)return toast(error.message);await loadPlan();toast('Plus is on for 7 days. Enjoy!');loadPlus()}};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&user&&$('#vPlus').classList.contains('on'))loadPlus()});
 async function loadAdminPlus(cmd,val,days){const {data,error}=await sb.rpc('admin_plus',{p_action:cmd||'status',p_value:val||null,p_days:days||30});
  if(error){toast(error.message);return}const live=data.live===true;
@@ -972,7 +984,7 @@ setInterval(()=>{if(!document.hidden){loadTicker();checkWishHits()}},45000);
 try{const rf=new URLSearchParams(location.search).get('ref');if(rf)store.set('sp.ref',rf.slice(0,30))}catch(e){}
 async function setUser(u){if((u&&u.id)===(user&&user.id))return;user=u||null;$('#outBtn').hidden=!user;$('#bellBtn').hidden=!user;if(!user)$('#instBar').hidden=true;$('#tabs').classList.toggle('on',!!user);loadTicker();
  if(!user){myCards=[];active=null;for(const s of document.querySelectorAll('.view'))s.classList.toggle('on',s.id==='vAuth');return}
- await Promise.all([loadCards(),loadAddress(),statsFor([user.id]),namesFor([user.id]),loadWishes(),loadPlan()]);
+ await Promise.all([loadCards(),loadAddress(),statsFor([user.id]),namesFor([user.id]),loadWishes(),loadPlan()]);touchStreak();setTimeout(renderGS,300);
  if(hashProfile())openProfile(hashProfile());else go(location.hash==='#swaps'?'vSwaps':(active?'vSwipe':'vCards'));loadRegion();checkWishHits().then(refreshBadge);maybeOnboard();setTimeout(maybeWhatsNew,1500);setSaved(savedList());const rf=store.get('sp.ref');if(rf){sb.rpc('set_referrer',{p_username:rf}).then(()=>store.set('sp.ref',''))}}
 
 // CARDS
@@ -1169,15 +1181,15 @@ $('#adSave').addEventListener('click',async()=>{const m=$('#adMsg');const row={u
 async function namesFor(ids){const need=[...new Set(ids)].filter(i=>i&&!names[i]);await Promise.all([need.length?sb.from('profiles').select('id,username').in('id',need).then(({data})=>(data||[]).forEach(p=>names[p.id]=p.username)):null,statsFor(ids)])}
 async function loadDeck(){if(!active)browseAll=true;$('#modePool').setAttribute('aria-selected',!browseAll);$('#modeAll').setAttribute('aria-selected',browseAll);$('#poolTier').hidden=!browseAll;if(!browseAll)$('#poolTier').value='';$('#poolQ').placeholder=browseAll?'Search all cards':'Search this pool';$('#swHint').textContent=browseAll?'Tap a card to see its photos. Swipe right to offer your cards for it, left to pass.':'Tap a card to see its photos. Swipe right if you want it, left to pass.';
  $('#mineBox').innerHTML=browseAll?'Every price<b>Swipe right to offer</b>':`${tLabel(active.tier)} pool<b>${esc(active.name)}</b>`;
- if(browseAll){$('#deck').innerHTML='<div class="empty">Loading cards…</div>';const {data:cards,error}=await sb.from('cards').select('*').eq('status','active').neq('owner',user.id).in('region',poolRegions()).order('created_at',{ascending:false}).limit(200);
+ if(browseAll){$('#deck').innerHTML='<div class="empty"><div class="skelcard"></div></div>';const {data:cards,error}=await sb.from('cards').select('*').eq('status','active').neq('owner',user.id).in('region',poolRegions()).order('created_at',{ascending:false}).limit(200);
   if(error){$('#deck').innerHTML='<div class="empty">Could not load cards. Check your connection.</div>';return}
   const seen=new Set(passed());deckAll=(cards||[]).filter(c=>!seen.has(c.id));deckAll.sort((a,b)=>(boosted(b)-boosted(a))||(wished(b)-wished(a)));await plusFor(deckAll.map(c=>c.owner));remember(deckAll);applyFilter();lastSwipe=null;$('#bUndo').disabled=true;await namesFor(deck.map(c=>c.owner));$('#mineBox').innerHTML=`${deckAll.length} card${deckAll.length===1?'':'s'} to see<b>Swipe right to offer</b>`;renderDeck();return}
  $('#deck').innerHTML='<div class="empty">Loading the pool…</div>';
  const [{data:sw},{data:cards,error}]=await Promise.all([sb.from('swipes').select('target_card').eq('my_card',active.id),sb.from('cards').select('*').eq('tier',active.tier).eq('status','active').neq('owner',user.id).in('region',poolRegions()).order('created_at',{ascending:false}).limit(100)]);
  if(error){$('#deck').innerHTML='<div class="empty">Could not load the pool. Check your connection.</div>';return}
  const seen=new Set((sw||[]).map(s=>s.target_card));deckAll=(cards||[]).filter(c=>!seen.has(c.id));$('#mineBox').innerHTML=`${tLabel(active.tier)} pool · ${deckAll.length} new<b>${esc(active.name)}</b>`;deckAll.sort((a,b)=>(boosted(b)-boosted(a))||(wished(b)-wished(a)));await plusFor(deckAll.map(c=>c.owner));remember(deckAll);applyFilter();lastSwipe=null;$('#bUndo').disabled=true;await namesFor(deck.map(c=>c.owner));renderDeck()}
-function vsBadge(c){const d=Number(c.value)-Number(active.value);return `<span class="vsb">${Math.abs(d)<0.5?'Same value as yours':d>0?money(d)+' more than yours':money(-d)+' less than yours'}</span>`}
-function cardHTML(c){const u=safeUrl(c.photo_url);return `<div class="card" style="${face(c.id)}"><div class="face"></div>${u?`<img class="ph" src="${esc(u)}" alt="">`:''}<span class="zoom">Tap for photos</span><span class="cval">${money(c.value)}</span><span class="stamp y">WANT</span><span class="stamp n">PASS</span><div class="cinfo"><h3>${esc(c.name)}</h3>${c.set_name||c.variant?`<p class="cset">${esc(c.set_name||'')}${c.rarity?' · '+esc(c.rarity):''}${c.variant?' · '+VARS[c.variant]:''}</p>`:''}<p>${esc(c.condition)} · @${esc(names[c.owner]||'trader')}</p>${boosted(c)?'<span class="boostb">Boosted</span>':''}${Date.now()-new Date(c.created_at).getTime()<7*864e5?'<span class="newcb">New</span>':''}${!browseAll&&active?vsBadge(c):''}${c.notes?'<span class="notesb">Has notes</span>':''}${c.grade&&c.grade.overall!=null?`<span class="gradeb">AI grade ${esc(String(c.grade.overall))}</span>`:''}${plusSet.has(c.owner)?'<span class="plusb">Plus</span>':''}${wished(c)?'<span class="wishb">On your wishlist</span>':''}${c.tcg_id?`<span class="mktb" data-mkt="${esc(c.tcg_id)}" data-var="${esc(c.variant||'')}" data-val="${c.value}"></span>`:''}<span class="trust">${esc(trust(c.owner))}</span></div></div>`}
+function vsBadge(c){const a=Number(active.value)||0,b=Number(c.value)||0,hi=Math.max(a,b)||1,f=Math.round(Math.min(a,b)/hi*100),d=b-a;const lab=Math.abs(d)<0.5?'Even swap':d>0?`You get ${money(d)} more`:`You give ${money(-d)} more`;const col=f>=85?'var(--ok)':f>=65?'#e0a100':'var(--bad)';return `<span class="fair" title="How even this swap is"><span class="fbar"><i style="width:${f}%;background:${col}"></i></span>${lab}</span>`}
+function cardHTML(c){const u=safeUrl(c.photo_url);return `<div class="card" style="${face(c.id)}"><div class="face"></div>${u?`<img class="ph" src="${esc(u)}" alt="">`:(c.tcg_id?`<img class="ph stock" data-stock="${esc(c.tcg_id)}" alt=""><span class="stockb">Stock image</span>`:'')}<span class="zoom">Tap for photos</span><span class="cval">${money(c.value)}</span><span class="stamp y">WANT</span><span class="stamp n">PASS</span><div class="cinfo"><h3>${esc(c.name)}</h3>${c.set_name||c.variant?`<p class="cset">${esc(c.set_name||'')}${c.rarity?' · '+esc(c.rarity):''}${c.variant?' · '+VARS[c.variant]:''}</p>`:''}<p>${esc(c.condition)} · @${esc(names[c.owner]||'trader')}</p>${boosted(c)?'<span class="boostb">Boosted</span>':''}${Date.now()-new Date(c.created_at).getTime()<7*864e5?'<span class="newcb">New</span>':''}${!browseAll&&active?vsBadge(c):''}${c.notes?'<span class="notesb">Has notes</span>':''}${c.grade&&c.grade.overall!=null?`<span class="gradeb">AI grade ${esc(String(c.grade.overall))}</span>`:''}${plusSet.has(c.owner)?'<span class="plusb">Plus</span>':''}${wished(c)?'<span class="wishb">On your wishlist</span>':''}${c.tcg_id?`<span class="mktb" data-mkt="${esc(c.tcg_id)}" data-var="${esc(c.variant||'')}" data-val="${c.value}"></span>`:''}<span class="trust">${esc(trust(c.owner))}</span></div></div>`}
 function renderDeck(){setTimeout(fillMktBadges,0);const d=$('#deck');d.innerHTML=deck.length?deck.slice(0,3).reverse().map(cardHTML).join(''):'<div class="empty"><div><h3 style="color:var(--ink)">'+(browseAll?"You have seen every card":"No more cards in this pool")+'</h3><p>'+(browseAll?'Check back later as more people add cards.':'Check back later, or look at cards at every price.')+'</p>'+(browseAll?'':'<button class="sm p" id="goAll" style="margin-top:10px">Browse all cards</button>')+'</div></div>';
  const kids=[...d.querySelectorAll('.card')];kids.forEach((k,i)=>{const depth=kids.length-1-i;k.style.transform=`translateY(${depth*10}px) scale(${1-depth*.04})`});if(kids.length)drag(kids[kids.length-1],deck[0]);const ga=$('#goAll');if(ga)ga.onclick=()=>setMode(true)}
 function drag(el,c){let x0=0,dx=0,on=false;
@@ -1188,13 +1200,13 @@ function drag(el,c){let x0=0,dx=0,on=false;
 const savedList=()=>{try{return JSON.parse(store.get('sp.saved')||'[]')}catch(e){return[]}};const setSaved=a=>{store.set('sp.saved',JSON.stringify(a.slice(-60)));$('#savedN').textContent=a.length||''};
 $('#bSave').addEventListener('click',()=>{const c=deck[0];if(!c)return;const el=$('#deck .card:last-child');if(el){el.style.transform='translateY(-600px) scale(.8)';el.style.opacity='0'}setSaved([...savedList().filter(x=>x.id!==c.id),{id:c.id,name:c.name,value:c.value,at:Date.now()}]);deck.shift();buzz(10);toast('Saved for later. Find it in 🔖 Saved.');setTimeout(renderDeck,200)});
 const buzz=p=>{try{if(getSet('motion')!=='off'&&navigator.vibrate)navigator.vibrate(p)}catch(e){}};
-$('#swHist').addEventListener('click',async()=>{$('#listBody').onclick=null;const box=$('#listBody');$('#listModal').style.display='grid';box.innerHTML='<p class="none">Loading…</p>';
+$('#swHist').addEventListener('click',async()=>{$('#listBody').onclick=null;const box=$('#listBody');$('#listModal').style.display='grid';box.innerHTML=SKEL;
  let rows=[];if(!browseAll&&active){$('#listTitle').textContent=`History for your ${active.name}`;const {data:sw}=await sb.from('swipes').select('target_card,liked,created_at').eq('my_card',active.id).order('created_at',{ascending:false}).limit(60);rows=(sw||[]).map(x=>({id:x.target_card,liked:x.liked,at:x.created_at}))}
  else{$('#listTitle').textContent='Cards you passed';rows=passed().slice().reverse().slice(0,60).map(id=>({id,liked:false}))}
  if(!rows.length){box.innerHTML='<p class="none">No swipes yet.</p>';return}const {data:cs}=await sb.from('cards').select('*').in('id',rows.map(r=>r.id));remember(cs||[]);await namesFor((cs||[]).map(c=>c.owner));
  box.innerHTML=rows.map(r=>{const c=cardCache[r.id];if(!c)return'';return `<div class="row">${mini(c)}<div class="t"><b>${esc(c.name)}</b><small>${money(c.value)} · ${ulink(c.owner)}${c.status!=='active'?' · gone':''}</small></div><span class="pill ${r.liked?'m':''}">${r.liked?'Wanted':'Passed'}</span></div>`}).join('')});
 $('#swSaved').addEventListener('click',async()=>{$('#listBody').onclick=null;const list=savedList();const box=$('#listBody');$('#listTitle').textContent='Saved for later';$('#listModal').style.display='grid';
- if(!list.length){box.innerHTML='<p class="none">Nothing saved yet. Tap 🔖 under a card to save it for later.</p>';return}box.innerHTML='<p class="none">Loading…</p>';
+ if(!list.length){box.innerHTML='<p class="none">Nothing saved yet. Tap 🔖 under a card to save it for later.</p>';return}box.innerHTML=SKEL;
  const {data}=await sb.from('cards').select('*').in('id',list.map(x=>x.id));remember(data||[]);await namesFor((data||[]).map(c=>c.owner));const live=new Map((data||[]).filter(c=>c.status==='active').map(c=>[c.id,c]));
  box.innerHTML=list.slice().reverse().map(x=>{const c=live.get(x.id);return `<div class="row">${c?mini(c):'<span class="mini"></span>'}<div class="t"><b>${esc(x.name)}</b><small>${c?`${money(c.value)} · ${esc(c.condition)} · ${ulink(c.owner)}`:'No longer available'}</small></div>${c?`<button class="sm p" data-svoffer="${x.id}" data-from="saved">Offer</button>`:''}<button class="sm" data-svdel="${x.id}" aria-label="Remove">✕</button></div>`}).join('')});
 let busy=false;
@@ -1207,11 +1219,11 @@ async function decide(want){const c=deck[0];if(!c||busy)return;busy=true;buzz(wa
  lastSwipe={c,matched:false,cardId:active.id};$('#bUndo').disabled=false;
  if(want){const {data:m}=await sb.from('matches').select('id').or(`and(card_a.eq.${active.id},card_b.eq.${c.id}),and(card_a.eq.${c.id},card_b.eq.${active.id})`).limit(1);
   if(m&&m.length){lastSwipe.matched=true;$('#bUndo').disabled=true}
-  if(m&&m.length)showMatch(`You and @${names[c.owner]||'trader'} want each other's cards: your ${active.name} for their ${c.name}. Check their photos, then approve.`);else toast(`Request sent to @${names[c.owner]||'trader'}`)}
+  if(m&&m.length)showMatch(`You and @${names[c.owner]||'trader'} want each other's cards. Check their photos, then approve.`,active,c);else toast(`Request sent to @${names[c.owner]||'trader'}`)}
  setTimeout(renderDeck,200);refreshBadge()}
 $('#bYes').addEventListener('click',()=>decide(true));$('#bNo').addEventListener('click',()=>decide(false));
 document.addEventListener('keydown',e=>{if(!$('#vSwipe').classList.contains('on'))return;if(e.key==='ArrowRight')decide(true);if(e.key==='ArrowLeft')decide(false)});
-function showMatch(t){$('#mText').textContent=t;$('#matchModal').style.display='grid'}
+function showMatch(t,mine,theirs){$('#mText').textContent=t;$('#mCards').innerHTML=mine&&theirs?`<div>${mini(mine)}<small>Yours</small></div><span class="mswap">⇄</span><div>${mini(theirs)}<small>Theirs</small></div>`:'';$('#matchModal').style.display='grid';const b=$('#matchModal .mbox');b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}
 $('#mOk').addEventListener('click',()=>{$('#matchModal').style.display='none';go('vSwaps')});
 
 // SWAPS
@@ -1250,7 +1262,7 @@ function timelineHTML(m,me,them,who){const f=t=>t?new Date(t).toLocaleString('en
 const CANCEL=[['changed_mind','Changed my mind'],['photos_wrong','Their photos don\'t match'],['card_damaged','My card got damaged'],['sold_elsewhere','Swapped or sold it elsewhere'],['partner_unresponsive','They\'re not responding'],['other','Something else']];
 function openCancel(btn){$('#listTitle').textContent='Why are you cancelling?';$('#listBody').innerHTML='<p class="sub">This helps us spot problems. The other trader just sees that it was cancelled.</p><div class="mvopts">'+CANCEL.map(([k,l])=>`<button data-cr="${k}"><b>${l}</b></button>`).join('')+'</div>';$('#listModal').style.display='grid';
  $('#listBody').onclick=async e=>{const b=e.target.closest('[data-cr]');if(!b)return;$('#listModal').style.display='none';$('#listBody').onclick=null;const mid=btn.dataset.m;btn.disabled=true;const {error}=await sb.rpc('match_action',{p_match:mid,p_action:'cancel',p_tracking:null});if(error){btn.disabled=false;return toast(error.message)}await sb.rpc('cancel_reason_set',{p_match:mid,p_reason:b.dataset.cr});toast('Swap cancelled. Your card is back in the pool.');await loadCards();loadSwaps()}}
-async function openTraderCards(uid){$('#listTitle').textContent='Their cards';$('#listModal').style.display='grid';const box=$('#listBody');box.innerHTML='<p class="none">Loading…</p>';$('#listBody').onclick=null;
+async function openTraderCards(uid){$('#listTitle').textContent='Their cards';$('#listModal').style.display='grid';const box=$('#listBody');box.innerHTML=SKEL;$('#listBody').onclick=null;
  const {data}=await sb.from('cards').select('*').eq('owner',uid).eq('status','active').order('created_at',{ascending:false}).limit(60);remember(data||[]);await namesFor([uid]);$('#listTitle').textContent=`@${names[uid]||'trader'}'s cards`;
  box.innerHTML=(data||[]).length?data.map(c=>`<div class="row">${mini(c)}<div class="t"><b>${esc(c.name)}</b><small>${money(c.value)} · ${esc(c.condition)}${c.set_name?' · '+esc(c.set_name):''}</small></div><button class="sm p" data-svoffer="${c.id}">Offer</button></div>`).join(''):'<p class="none">They have no cards up for swap right now.</p>'}
 async function swapHTML(m){const me=m.side,them=me==='a'?'b':'a',who='@'+esc(names[m.theirs.owner]||'trader');
@@ -1288,7 +1300,7 @@ async function loadHistory(){const box=$('#histList');const {data:mine}=await sb
  await namesFor(list.map(m=>m.theirs.owner));
  const unrated=list.filter(m=>!rated.has(m.id)),done=list.filter(m=>rated.has(m.id));
  box.innerHTML=(await Promise.all(unrated.map(swapHTML))).join('')+(done.length?done.map(m=>`<div class="row">${mini(m.theirs)}<div class="t"><b>${esc(m.theirs.name)}</b><small>For your ${esc(m.mine.name)} · ${ulink(m.theirs.owner)} · ${new Date(m.updated_at||m.created_at).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}</small></div><button class="sm" data-again="${m.theirs.owner}">Swap again</button></div>`).join(''):'')||'<p class="none">No finished swaps yet.</p>'}
-async function loadSwaps(){loadHistory();loadPerfect();$('#matchList').innerHTML='<p class="none">Loading…</p>';$('#inList').innerHTML='';const {matches,incoming,offersIn,offersOut}=await swapData();remind(matches);
+async function loadSwaps(){loadHistory();loadPerfect();$('#matchList').innerHTML=SKEL;$('#inList').innerHTML='';const {matches,incoming,offersIn,offersOut}=await swapData();remind(matches);
  await loadNotes(matches.map(m=>m.id));
  $('#matchList').innerHTML=matches.length?(await Promise.all(matches.map(swapHTML))).join(''):'<p class="none">No matches yet. Keep swiping.</p>';
  $('#inList').innerHTML=incoming.length?incoming.map(l=>`<div class="row">${mini(l.theirs)}<div class="t"><b>@${esc(names[l.theirs.owner]||'trader')}</b><small>Offers ${esc(l.theirs.name)} (${money(l.theirs.value)}) for your ${esc(l.mine.name)}</small></div><button class="sm p" data-yes="${l.target_card}|${l.my_card}">Swap</button><button class="sm" data-no="${l.target_card}|${l.my_card}">No</button></div>`).join(''):'<p class="none">Nobody yet.</p>';
@@ -1535,11 +1547,38 @@ $('#sbBack').addEventListener('click',()=>{curSet=null;sbFilter='all';$('#sbBack
 $('#sbQ').addEventListener('input',()=>{if(allSets)renderSetList()});
 $('#swSets').addEventListener('click',openSetBrowser);$('#wSets').addEventListener('click',openSetBrowser);
 
+// STOCK IMAGES for cards with no photo
+async function fillStock(){for(const im of document.querySelectorAll('img[data-stock]:not([src])')){const id=im.dataset.stock;im.setAttribute('src','data:,');const d=await tcgFull(id);if(d&&d.image)im.src=d.image+'/low.webp';else im.remove()}}
+new MutationObserver(()=>{clearTimeout(fillStock.t);fillStock.t=setTimeout(fillStock,60)}).observe(document.body,{childList:true,subtree:true});
+// DAILY STREAK + LAST ACTIVE
+let streak=null;async function touchStreak(){const {data}=await sb.rpc('touch_streak');if(!data)return;streak=data;if(data.new_day&&data.streak>1)toast(`🔥 ${data.streak}-day streak! Keep it going tomorrow.`)}
+// GETTING STARTED CHECKLIST
+function renderGS(){const box=$('#gsBox');if(!box||!user)return;if(store.get('sp.gsDone')){box.innerHTML='';return}
+ const steps=[['Add 3 cards',myCards.length>=3,'add'],['Add your postal address',hasAddr,'addr'],['Add a card to your wishlist',wishes.length>0,'wish'],['Turn on swap alerts',typeof Notification!=='undefined'&&Notification.permission==='granted','push']];
+ const done=steps.filter(x=>x[1]).length;if(done===steps.length){store.set('sp.gsDone','1');box.innerHTML='';return}
+ box.innerHTML=`<div class="gs"><b><span>Get started</span><span>${done}/${steps.length}</span></b><ul>${steps.map(([t,d,k])=>`<li class="${d?'d':''}"><i>${d?'✓':''}</i><span>${t}</span>${d?'':`<button class="sm" data-gs="${k}">Go</button>`}</li>`).join('')}</ul></div>`}
+$('#gsBox').addEventListener('click',e=>{const k=e.target.dataset.gs;if(!k)return;if(k==='add'){go('vCards');cardsTab('add')}else if(k==='addr')openAddr();else if(k==='wish')go('vWish');else if(k==='push'){go('vSettings')}});
+// WISHLIST INSIDE MY CARDS
+document.querySelector('.wseg').addEventListener('click',e=>{const b=e.target.closest('[data-cs]');if(!b||b.dataset.cs==='wish')return;go('vCards');cardsTab(b.dataset.cs)});
+// PULL DOWN TO REFRESH
+{const ptr=document.createElement('div');ptr.className='ptr';ptr.textContent='Release to refresh';document.body.appendChild(ptr);let y0=null,pulled=false;
+ addEventListener('touchstart',e=>{y0=(scrollY<=0&&!document.querySelector('.modal[style*="grid"]'))?e.touches[0].clientY:null;pulled=false},{passive:true});
+ addEventListener('touchmove',e=>{if(y0==null)return;pulled=e.touches[0].clientY-y0>90;ptr.classList.toggle('on',pulled)},{passive:true});
+ addEventListener('touchend',()=>{if(pulled){const v=document.querySelector('.view.on');ptr.textContent='Refreshing…';setTimeout(()=>{ptr.classList.remove('on');ptr.textContent='Release to refresh'},800);if(v){if(v.id==='vCards')loadCards().then(()=>renderCards());else go(v.id)}}y0=null;pulled=false})}
+// PROFILE: trade list, active, streak, share wishlist toggle
+async function profExtras(name,mine){const {data:t}=await sb.rpc('public_trade_list',{p_username:name});if(!t)return;const box=$('#profBody');if(!box)return;
+ const sw=t.swapping||[];remember(sw);const html=`${t.active||t.streak>1?`<p class="since">${t.active?'Active '+t.active:''}${t.streak>1?` <span class="streak">🔥 ${t.streak}-day streak</span>`:''}</p>`:''}
+ <h3 class="grp" style="justify-content:center">Up for swap <span>${sw.length}</span></h3>${sw.length?`<div class="tlist">${sw.slice(0,24).map(c=>`<div>${mini(c)}${esc(c.name)}<small>${money(c.value)}</small></div>`).join('')}</div>`:'<p class="sub">Nothing listed right now.</p>'}
+ ${t.wants&&t.wants.length?`<h3 class="grp" style="justify-content:center">Looking for</h3><div class="chips" style="justify-content:center">${t.wants.slice(0,30).map(w=>`<span class="chip" style="padding:6px 12px">${esc(w)}</span>`).join('')}</div>`:''}
+ ${mine?`<div class="set" style="margin-top:10px"><span>Show my wishlist on my profile</span><div class="seg" id="shareWants"><button data-w="0" aria-pressed="${!plan.share_wants}">Off</button><button data-w="1" aria-pressed="${!!plan.share_wants}">On</button></div></div>`:''}`;
+ const after=$('#profShow');if(after)after.insertAdjacentHTML('afterend',`<div id="profTrade">${html}</div>`);
+ if($('#shareWants'))$('#shareWants').onclick=async e=>{const b=e.target.closest('[data-w]');if(!b)return;const on=b.dataset.w==='1';const {error}=await sb.rpc('set_share_wants',{p_on:on});if(error)return toast(error.message);plan.share_wants=on;toast(on?'Your wishlist now shows on your profile':'Wishlist hidden');showProfile(name)}}
+
 // MY CARDS TABS
-function cardsTab(t){for(const b of document.querySelectorAll('.cseg button'))b.setAttribute('aria-selected',b.dataset.cs===t);for(const sec of document.querySelectorAll('.csec'))sec.hidden=sec.dataset.cs!==t;store.set('sp.ctab',t);if(t==='value')renderCollection()}
-document.querySelector('.cseg').addEventListener('click',e=>{const b=e.target.closest('[data-cs]');if(b)cardsTab(b.dataset.cs)});
+function cardsTab(t){if(t==='wish'){go('vWish');return}for(const b of document.querySelectorAll('.cseg button'))b.setAttribute('aria-selected',b.dataset.cs===t);for(const sec of document.querySelectorAll('.csec'))sec.hidden=sec.dataset.cs!==t;store.set('sp.ctab',t);if(t==='value')renderCollection()}
+document.querySelector('.cseg:not(.wseg)').addEventListener('click',e=>{const b=e.target.closest('[data-cs]');if(b)cardsTab(b.dataset.cs)});
 $('#colMini').addEventListener('click',()=>cardsTab('value'));
-cardsTab(store.get('sp.ctab')||'cards');
+{const t=store.get('sp.ctab');cardsTab(t&&t!=='wish'?t:'cards')}
 // ADDRESS: asked once after sign-up, kept in Settings
 let hasAddr=false;
 function openAddr(){$('#addrSlot').appendChild($('#addrForm'));$('#addrModal').style.display='grid'}
